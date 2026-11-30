@@ -1,0 +1,12 @@
+{
+  "meta": { "title": "Talk The Talk", "description": "Chombo cha habari cha Kikristo cha kidijitali: mahubiri, mafundisho, podikasti na hadithi za Biblia." },
+  "nav": { "home": "Nyumbani", "videos": "Video", "preachings": "Mahubiri", "teachings": "Mafundisho", "podcasts": "Podikasti", "bibleStories": "Hadithi za Biblia", "about": "Kuhusu sisi", "support": "Tuunge Mkono", "search": "Tafuta" },
+  "home": { "watch": "Tazama", "featured": "Zilizochaguliwa", "latest": "Video za hivi karibuni", "preachings": "Mahubiri ya kugundua", "teachings": "Mafundisho", "podcasts": "Podikasti", "bibleStories": "Hadithi za Biblia", "seeAll": "Tazama zote", "supportTitle": "Unga mkono huduma", "supportText": "Talk The Talk ipo kwa sababu ya wale wanaoamini huduma hii.", "supportCta": "Jifunze zaidi", "heroFallbackTitle": "Njoo usikilize.", "heroFallbackText": "Mahubiri, mafundisho, podikasti na hadithi za Biblia, kwa Kifaransa, Kiingereza na Kiswahili." },
+  "videos": { "title": "Video", "searchPlaceholder": "Tafuta video", "allTypes": "Aina zote", "allCategories": "Makundi yote", "filter": "Chuja", "results": "matokeo", "empty": "Hakuna maudhui yanayolingana na utafutaji wako.", "unavailable": "Maudhui hayapatikani kwa sasa. Jaribu tena baadaye kidogo.", "previous": "Iliyotangulia", "next": "Inayofuata" },
+  "types": { "video": "Video", "preaching": "Mahubiri", "teaching": "Mafundisho", "podcast": "Podikasti", "bible_story": "Hadithi ya Biblia", "testimony": "Ushuhuda" },
+  "detail": { "originalLanguage": "Lugha asili", "notTranslated": "Kichwa na maelezo havijatafsiriwa: vinaonyeshwa kwa lugha asili.", "aiNotice": "Maudhui yaliyotengenezwa kwa msaada wa AI. Hayachukui nafasi ya Maandiko.", "reference": "Rejea ya Biblia", "speakers": "Wazungumzaji", "related": "Unaweza pia kupenda", "back": "Rudi kwenye video", "subtitles": "Manukuu" },
+  "about": { "title": "Kuhusu sisi", "mission": "Talk The Talk ni chombo cha habari cha Kikristo cha kidijitali kinachofanya mahubiri, mafundisho, podikasti na hadithi za Biblia kupatikana kwa wote.", "founded": "Ilianzishwa na Viens et Viens Church", "contact": "Mawasiliano: yanakuja hivi karibuni." },
+  "support": { "title": "Tuunge Mkono", "text": "Njia za kuunga mkono huduma zitatangazwa hapa zikishathibitishwa. Asante kwa kupendezwa." },
+  "footer": { "rights": "Haki zote zimehifadhiwa.", "founded": "Ilianzishwa na Viens et Viens Church" },
+  "lang": { "label": "Lugha" }
+}

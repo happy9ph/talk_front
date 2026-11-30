@@ -1,0 +1,12 @@
+{
+  "meta": { "title": "Talk The Talk", "description": "Média chrétien numérique : prédications, enseignements, podcasts et histoires bibliques." },
+  "nav": { "home": "Accueil", "videos": "Vidéos", "preachings": "Prédications", "teachings": "Enseignements", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "about": "À propos", "support": "Soutenir", "search": "Rechercher" },
+  "home": { "watch": "Regarder", "featured": "À la une", "latest": "Dernières vidéos", "preachings": "Prédications à découvrir", "teachings": "Enseignements", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "seeAll": "Tout voir", "supportTitle": "Soutenez la mission", "supportText": "Talk The Talk existe grâce à celles et ceux qui croient en cette mission.", "supportCta": "En savoir plus", "heroFallbackTitle": "Viens et écoute.", "heroFallbackText": "Prédications, enseignements, podcasts et histoires bibliques, en français, anglais et kiswahili." },
+  "videos": { "title": "Vidéos", "searchPlaceholder": "Rechercher une vidéo", "allTypes": "Tous les types", "allCategories": "Toutes les catégories", "filter": "Filtrer", "results": "résultats", "empty": "Aucun contenu ne correspond à votre recherche.", "unavailable": "Les contenus sont momentanément indisponibles. Réessayez dans un instant.", "previous": "Précédent", "next": "Suivant" },
+  "types": { "video": "Vidéo", "preaching": "Prédication", "teaching": "Enseignement", "podcast": "Podcast", "bible_story": "Bible Story", "testimony": "Témoignage" },
+  "detail": { "originalLanguage": "Langue originale", "notTranslated": "Titre et description non traduits : affichés dans la langue originale.", "aiNotice": "Contenu créé avec l'aide de l'IA. Il ne remplace pas le texte biblique.", "reference": "Référence biblique", "speakers": "Intervenants", "related": "À découvrir aussi", "back": "Retour aux vidéos", "subtitles": "Sous-titres" },
+  "about": { "title": "À propos", "mission": "Talk The Talk est un média chrétien numérique qui rend accessibles des prédications, des enseignements, des podcasts et des histoires bibliques.", "founded": "Fondé par Viens et Viens Church", "contact": "Contact : à venir." },
+  "support": { "title": "Soutenir", "text": "Les moyens de soutien seront annoncés ici dès leur validation. Merci de votre intérêt pour la mission." },
+  "footer": { "rights": "Tous droits réservés.", "founded": "Fondé par Viens et Viens Church" },
+  "lang": { "label": "Langue" }
+}

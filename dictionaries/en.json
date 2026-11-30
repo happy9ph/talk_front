@@ -1,0 +1,12 @@
+{
+  "meta": { "title": "Talk The Talk", "description": "A digital Christian media: sermons, teachings, podcasts and Bible stories." },
+  "nav": { "home": "Home", "videos": "Videos", "preachings": "Sermons", "teachings": "Teachings", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "about": "About", "support": "Support Us", "search": "Search" },
+  "home": { "watch": "Watch", "featured": "Featured", "latest": "Latest videos", "preachings": "Sermons to discover", "teachings": "Teachings", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "seeAll": "See all", "supportTitle": "Support the mission", "supportText": "Talk The Talk exists thanks to those who believe in this mission.", "supportCta": "Learn more", "heroFallbackTitle": "Come and listen.", "heroFallbackText": "Sermons, teachings, podcasts and Bible stories, in French, English and Kiswahili." },
+  "videos": { "title": "Videos", "searchPlaceholder": "Search videos", "allTypes": "All types", "allCategories": "All categories", "filter": "Filter", "results": "results", "empty": "No content matches your search.", "unavailable": "Content is temporarily unavailable. Please try again shortly.", "previous": "Previous", "next": "Next" },
+  "types": { "video": "Video", "preaching": "Sermon", "teaching": "Teaching", "podcast": "Podcast", "bible_story": "Bible Story", "testimony": "Testimony" },
+  "detail": { "originalLanguage": "Original language", "notTranslated": "Title and description are not translated: shown in the original language.", "aiNotice": "Content created with the help of AI. It does not replace Scripture.", "reference": "Bible reference", "speakers": "Speakers", "related": "You may also like", "back": "Back to videos", "subtitles": "Subtitles" },
+  "about": { "title": "About", "mission": "Talk The Talk is a digital Christian media that makes sermons, teachings, podcasts and Bible stories accessible.", "founded": "Founded by Viens et Viens Church", "contact": "Contact: coming soon." },
+  "support": { "title": "Support Us", "text": "Ways to support the mission will be announced here once validated. Thank you for your interest." },
+  "footer": { "rights": "All rights reserved.", "founded": "Founded by Viens et Viens Church" },
+  "lang": { "label": "Language" }
+}
