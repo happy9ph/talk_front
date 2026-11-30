@@ -17,3 +17,4 @@ npm run build && npm start
 - Pas de pages legales ni de moyens de paiement tant qu'ils ne sont pas valides.
 
 Deploiement : Vercel, variables `NEXT_PUBLIC_API_URL` (URL Render de talk_back) et `NEXT_PUBLIC_SITE_URL`.
+# talk_front
