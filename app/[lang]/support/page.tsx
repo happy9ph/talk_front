@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? { title: getDict(lang).support.title } : {};
+  return isLocale(lang) ? pageMetadata(lang, { title: getDict(lang).support.title, path: "/support" }) : {};
 }
 
 export default async function Page({ params }: { params: Promise<{ lang: string }> }) {

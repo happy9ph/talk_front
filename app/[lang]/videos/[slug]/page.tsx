@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ContentCard from "@/components/ContentCard";
 import { formatDuration, getContent, listContents } from "@/lib/api";
 import { LOCALE_NAMES, getDict, isLocale, type Locale } from "@/lib/i18n";
+import { OG_LOCALE, alternatesFor } from "@/lib/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -11,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const c = await getContent(lang, slug);
   if (!c) return {};
   return {
-    title: c.title, description: c.description.slice(0, 160),
-    openGraph: { title: c.title, description: c.description.slice(0, 160), images: c.thumbnail_url ? [c.thumbnail_url] : [] },
+    title: c.title, description: c.description.slice(0, 160), alternates: alternatesFor(lang, `/videos/${slug}`),
+    openGraph: { title: c.title, description: c.description.slice(0, 160), url: `/${lang}/videos/${slug}`, locale: OG_LOCALE[lang], siteName: "Talk The Talk", type: "video.other", images: c.thumbnail_url ? [c.thumbnail_url] : [] },
   };
 }
 
