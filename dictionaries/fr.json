@@ -1,12 +1,180 @@
 {
-  "meta": { "title": "Talk The Talk", "description": "Média chrétien numérique : prédications, enseignements, podcasts et histoires bibliques." },
-  "nav": { "home": "Accueil", "videos": "Vidéos", "preachings": "Prédications", "teachings": "Enseignements", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "about": "À propos", "support": "Soutenir", "search": "Rechercher" },
-  "home": { "watch": "Regarder", "featured": "À la une", "latest": "Dernières vidéos", "preachings": "Prédications à découvrir", "teachings": "Enseignements", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "seeAll": "Tout voir", "supportTitle": "Soutenez la mission", "supportText": "Talk The Talk existe grâce à celles et ceux qui croient en cette mission.", "supportCta": "En savoir plus", "heroFallbackTitle": "Viens et écoute.", "heroFallbackText": "Prédications, enseignements, podcasts et histoires bibliques, en français, anglais et kiswahili." },
-  "videos": { "title": "Vidéos", "searchPlaceholder": "Rechercher une vidéo", "allTypes": "Tous les types", "allCategories": "Toutes les catégories", "filter": "Filtrer", "results": "résultats", "empty": "Aucun contenu ne correspond à votre recherche.", "unavailable": "Les contenus sont momentanément indisponibles. Réessayez dans un instant.", "previous": "Précédent", "next": "Suivant" },
-  "types": { "video": "Vidéo", "preaching": "Prédication", "teaching": "Enseignement", "podcast": "Podcast", "bible_story": "Bible Story", "testimony": "Témoignage" },
-  "detail": { "originalLanguage": "Langue originale", "notTranslated": "Titre et description non traduits : affichés dans la langue originale.", "aiNotice": "Contenu créé avec l'aide de l'IA. Il ne remplace pas le texte biblique.", "reference": "Référence biblique", "speakers": "Intervenants", "related": "À découvrir aussi", "back": "Retour aux vidéos", "subtitles": "Sous-titres" },
-  "about": { "title": "À propos", "mission": "Talk The Talk est un média chrétien numérique qui rend accessibles des prédications, des enseignements, des podcasts et des histoires bibliques.", "founded": "Fondé par Viens et Viens Church", "contact": "Contact : à venir." },
-  "support": { "title": "Soutenir", "text": "Les moyens de soutien seront annoncés ici dès leur validation. Merci de votre intérêt pour la mission." },
-  "footer": { "rights": "Tous droits réservés.", "founded": "Fondé par Viens et Viens Church" },
-  "lang": { "label": "Langue" }
+  "meta": {
+    "title": "Talk The Talk",
+    "description": "Média chrétien numérique : prédications, enseignements, podcasts et histoires bibliques."
+  },
+  "nav": {
+    "home": "Accueil",
+    "videos": "Vidéos",
+    "preachings": "Prédications",
+    "teachings": "Enseignements",
+    "podcasts": "Podcasts",
+    "bibleStories": "Bible Stories",
+    "about": "À propos",
+    "support": "Soutenir",
+    "search": "Rechercher",
+    "privacy": "Confidentialité",
+    "terms": "Conditions"
+  },
+  "home": {
+    "watch": "Regarder",
+    "featured": "À la une",
+    "latest": "Dernières vidéos",
+    "preachings": "Prédications à découvrir",
+    "teachings": "Enseignements",
+    "podcasts": "Podcasts",
+    "bibleStories": "Bible Stories",
+    "seeAll": "Tout voir",
+    "supportTitle": "Soutenez la mission",
+    "supportText": "Talk The Talk existe grâce à celles et ceux qui croient en cette mission.",
+    "supportCta": "En savoir plus",
+    "heroFallbackTitle": "Viens et écoute.",
+    "heroFallbackText": "Prédications, enseignements, podcasts et histoires bibliques, en français, anglais et kiswahili.",
+    "missionTitle": "Une parole accessible à tous",
+    "missionText": "Talk The Talk rassemble prédications, enseignements, podcasts et histoires bibliques, pour grandir dans la foi, où que vous soyez.",
+    "missionCta": "Découvrir la mission",
+    "categoriesTitle": "Explorer par catégorie"
+  },
+  "videos": {
+    "title": "Vidéos",
+    "searchPlaceholder": "Rechercher une vidéo",
+    "allTypes": "Tous les types",
+    "allCategories": "Toutes les catégories",
+    "filter": "Filtrer",
+    "results": "résultats",
+    "empty": "Aucun contenu ne correspond à votre recherche.",
+    "unavailable": "Les contenus sont momentanément indisponibles. Réessayez dans un instant.",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "types": {
+    "video": "Vidéo",
+    "preaching": "Prédication",
+    "teaching": "Enseignement",
+    "podcast": "Podcast",
+    "bible_story": "Bible Story",
+    "testimony": "Témoignage"
+  },
+  "detail": {
+    "originalLanguage": "Langue originale",
+    "notTranslated": "Titre et description non traduits : affichés dans la langue originale.",
+    "aiNotice": "Contenu créé avec l'aide de l'IA. Il ne remplace pas le texte biblique.",
+    "reference": "Référence biblique",
+    "speakers": "Intervenants",
+    "related": "À découvrir aussi",
+    "back": "Retour aux vidéos",
+    "subtitles": "Sous-titres"
+  },
+  "about": {
+    "title": "À propos",
+    "mission": "Talk The Talk est un média chrétien numérique qui rend accessibles des prédications, des enseignements, des podcasts et des histoires bibliques.",
+    "founded": "Fondé par Viens et Viens Church",
+    "contact": "Contact : à venir."
+  },
+  "support": {
+    "title": "Soutenir",
+    "text": "Les moyens de soutien seront annoncés ici dès leur validation. Merci de votre intérêt pour la mission."
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "founded": "Fondé par Viens et Viens Church",
+    "explore": "Explorer",
+    "legal": "Informations légales"
+  },
+  "lang": {
+    "label": "Langue"
+  },
+  "a11y": {
+    "skip": "Aller au contenu",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "mainNav": "Navigation principale",
+    "searchLabel": "Rechercher sur le site"
+  },
+  "sections": {
+    "preaching": {
+      "title": "Prédications",
+      "description": "Des messages pour nourrir et encourager votre foi."
+    },
+    "teaching": {
+      "title": "Enseignements",
+      "description": "Des enseignements bibliques pour approfondir votre compréhension de la Parole."
+    },
+    "podcast": {
+      "title": "Podcasts",
+      "description": "Des conversations et des réflexions à écouter où que vous soyez."
+    },
+    "bible_story": {
+      "title": "Bible Stories",
+      "description": "Les récits bibliques racontés pour être compris et retenus."
+    }
+  },
+  "search": {
+    "title": "Recherche",
+    "prompt": "Saisissez un mot-clé pour rechercher dans tous les contenus.",
+    "resultsFor": "Résultats pour"
+  },
+  "errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Cette page n'existe pas ou n'est plus disponible.",
+    "backHome": "Retour à l'accueil",
+    "errorTitle": "Une erreur est survenue",
+    "errorText": "Impossible d'afficher cette page pour le moment.",
+    "retry": "Réessayer",
+    "loading": "Chargement…"
+  },
+  "legal": {
+    "provisional": "Version provisoire, à valider par le propriétaire du projet avant publication définitive.",
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "sections": [
+        {
+          "h": "Données collectées",
+          "p": "Le site ne propose ni compte utilisateur ni formulaire d'inscription. Nous ne collectons pas de données personnelles directement."
+        },
+        {
+          "h": "Cookies et stockage",
+          "p": "Le site enregistre un seul cookie fonctionnel, « ttt_lang », qui mémorise votre langue pendant un an. Aucun cookie publicitaire ni outil de mesure d'audience n'est utilisé à ce jour."
+        },
+        {
+          "h": "Vidéos YouTube",
+          "p": "Les vidéos sont intégrées depuis YouTube en mode de confidentialité renforcée (youtube-nocookie.com). Lorsque vous lancez une vidéo, YouTube peut traiter des données selon sa propre politique."
+        },
+        {
+          "h": "Hébergement",
+          "p": "Le site est hébergé par Vercel et son interface de données par Render. Leurs serveurs peuvent journaliser des données techniques (adresse IP, navigateur) pour des raisons de sécurité et de fonctionnement."
+        },
+        {
+          "h": "Contact",
+          "p": "Les coordonnées de contact seront ajoutées ici."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "sections": [
+        {
+          "h": "Objet",
+          "p": "Talk The Talk est un média chrétien numérique qui propose des prédications, des enseignements, des podcasts et des histoires bibliques."
+        },
+        {
+          "h": "Contenus",
+          "p": "Les contenus (vidéos, textes, visuels) appartiennent à leurs auteurs ou à Talk The Talk. Leur reproduction nécessite une autorisation préalable."
+        },
+        {
+          "h": "Contenus créés avec l'IA",
+          "p": "Certains contenus peuvent être créés avec l'aide de l'IA ; ils sont alors signalés. Ils ne remplacent pas le texte biblique."
+        },
+        {
+          "h": "Responsabilité",
+          "p": "Les contenus sont proposés pour l'information et l'édification. Talk The Talk s'efforce d'en assurer l'exactitude, sans garantie d'exhaustivité."
+        },
+        {
+          "h": "Fondation",
+          "p": "Fondé par Viens et Viens Church."
+        }
+      ]
+    }
+  }
 }
