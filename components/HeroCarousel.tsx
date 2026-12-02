@@ -53,7 +53,7 @@ export default function HeroCarousel({ slides, lang, labels }: { slides: Slide[]
         <article key={s.slug} className={`slide${idx === i ? " active" : ""}`} inert={idx !== i} aria-roledescription="slide" aria-label={`${idx + 1} / ${slides.length}`}>
           <Thumb src={s.thumbnail} className="slide-bg" />
           <div className="slide-shade" />
-          <div className="container slide-body">
+          <div className="slide-body">
             <span className="eyebrow"><span className="dot" aria-hidden="true" />{labels.featured} · {s.typeLabel}</span>
             <h1>{s.title}</h1>
             <div className="meta-row">
@@ -67,27 +67,20 @@ export default function HeroCarousel({ slides, lang, labels }: { slides: Slide[]
               <Link className="btn lg" href={`/${lang}/videos/${s.slug}`}><span aria-hidden="true">▶</span> {labels.watch}</Link>
               <ShareButton title={s.title} path={`/${lang}/videos/${s.slug}`} label={labels.share} copiedLabel={labels.copied} />
             </div>
-            {s.categories.length > 0 && (
-              <ul className="tags">{s.categories.map((c) => <li key={c.slug}><Link href={`/${lang}/videos?category=${c.slug}`}>{c.name}</Link></li>)}</ul>
-            )}
           </div>
         </article>
       ))}
       {many && (
-        <div className="hero-ctrl container">
-          <div className="dots" role="group" aria-label={labels.goTo}>
+        <>
+          <button type="button" className="hero-arrow prev" aria-label={labels.prev} onClick={() => go(i - 1)}>‹</button>
+          <button type="button" className="hero-arrow next" aria-label={labels.next} onClick={() => go(i + 1)}>›</button>
+          <div className="hero-dots" role="group" aria-label={labels.goTo}>
             {slides.map((s, idx) => (
               <button key={s.slug} type="button" className={idx === i ? "on" : ""} aria-label={`${labels.goTo} ${idx + 1}`} aria-current={idx === i} onClick={() => go(idx)} />
             ))}
           </div>
-          <div className="arrows">
-            <button type="button" className="icon-btn" aria-label={labels.prev} onClick={() => go(i - 1)}>‹</button>
-            <button type="button" className="icon-btn" aria-label={labels.next} onClick={() => go(i + 1)}>›</button>
-          </div>
-        </div>
-      )}
-      {many && !reduced && (
-        <button type="button" className="sr-only-btn" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? labels.play : labels.pause}</button>
+          {!reduced && <button type="button" className="sr-only-btn" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? labels.play : labels.pause}</button>}
+        </>
       )}
     </section>
   );

@@ -15,16 +15,12 @@
     "search": "Search",
     "privacy": "Privacy",
     "terms": "Terms",
-    "shows": "Shows"
+    "shows": "Shows",
+    "more": "More"
   },
   "home": {
     "watch": "Watch",
     "featured": "Featured",
-    "latest": "Latest videos",
-    "preachings": "Sermons to discover",
-    "teachings": "Teachings",
-    "podcasts": "Podcasts",
-    "bibleStories": "Bible Stories",
     "seeAll": "See all",
     "supportTitle": "Support the mission",
     "supportText": "Talk The Talk exists thanks to those who believe in this mission.",
@@ -34,13 +30,9 @@
     "missionTitle": "A message open to everyone",
     "missionText": "Talk The Talk brings together sermons, teachings, podcasts and Bible stories to help you grow in faith, wherever you are.",
     "missionCta": "Discover the mission",
-    "categoriesTitle": "Browse by category",
-    "browseTitle": "Explore",
-    "browseSub": "Pick where to start.",
     "newest": "Latest release",
     "latestSide": "Latest videos",
-    "followTitle": "Follow us",
-    "followYoutube": "Our YouTube channel"
+    "availableOn": "Talk The Talk is available on:"
   },
   "videos": {
     "title": "Videos",
@@ -100,8 +92,7 @@
     "mainNav": "Main navigation",
     "searchLabel": "Search the site",
     "openSearch": "Open search",
-    "closeSearch": "Close search",
-    "closeMenu2": "Close"
+    "closeSearch": "Close search"
   },
   "sections": {
     "preaching": {
@@ -132,8 +123,7 @@
     "backHome": "Back to home",
     "errorTitle": "Something went wrong",
     "errorText": "This page cannot be displayed right now.",
-    "retry": "Try again",
-    "loading": "Loading…"
+    "retry": "Try again"
   },
   "legal": {
     "provisional": "Provisional version, to be validated by the project owner before final publication.",
@@ -209,7 +199,6 @@
     "video": "video",
     "videos": "videos",
     "empty": "Shows are coming soon.",
-    "back": "All shows",
-    "posterAlt": "Show poster"
+    "back": "All shows"
   }
 }

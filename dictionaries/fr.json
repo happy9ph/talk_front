@@ -15,16 +15,12 @@
     "search": "Rechercher",
     "privacy": "Confidentialité",
     "terms": "Conditions",
-    "shows": "Émissions"
+    "shows": "Émissions",
+    "more": "Plus"
   },
   "home": {
     "watch": "Regarder",
     "featured": "À la une",
-    "latest": "Dernières vidéos",
-    "preachings": "Prédications à découvrir",
-    "teachings": "Enseignements",
-    "podcasts": "Podcasts",
-    "bibleStories": "Bible Stories",
     "seeAll": "Tout voir",
     "supportTitle": "Soutenez la mission",
     "supportText": "Talk The Talk existe grâce à celles et ceux qui croient en cette mission.",
@@ -34,13 +30,9 @@
     "missionTitle": "Une parole accessible à tous",
     "missionText": "Talk The Talk rassemble prédications, enseignements, podcasts et histoires bibliques, pour grandir dans la foi, où que vous soyez.",
     "missionCta": "Découvrir la mission",
-    "categoriesTitle": "Explorer par catégorie",
-    "browseTitle": "Explorer",
-    "browseSub": "Choisissez par où commencer.",
     "newest": "Dernière publication",
     "latestSide": "Dernières vidéos",
-    "followTitle": "Suivez-nous",
-    "followYoutube": "Notre chaîne YouTube"
+    "availableOn": "Talk The Talk est disponible sur :"
   },
   "videos": {
     "title": "Vidéos",
@@ -100,8 +92,7 @@
     "mainNav": "Navigation principale",
     "searchLabel": "Rechercher sur le site",
     "openSearch": "Ouvrir la recherche",
-    "closeSearch": "Fermer la recherche",
-    "closeMenu2": "Fermer"
+    "closeSearch": "Fermer la recherche"
   },
   "sections": {
     "preaching": {
@@ -132,8 +123,7 @@
     "backHome": "Retour à l'accueil",
     "errorTitle": "Une erreur est survenue",
     "errorText": "Impossible d'afficher cette page pour le moment.",
-    "retry": "Réessayer",
-    "loading": "Chargement…"
+    "retry": "Réessayer"
   },
   "legal": {
     "provisional": "Version provisoire, à valider par le propriétaire du projet avant publication définitive.",
@@ -209,7 +199,6 @@
     "video": "vidéo",
     "videos": "vidéos",
     "empty": "Les émissions seront bientôt disponibles.",
-    "back": "Toutes les émissions",
-    "posterAlt": "Affiche de l'émission"
+    "back": "Toutes les émissions"
   }
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import { SECTIONS } from "@/lib/sections";
 import type { Dict, Locale } from "@/lib/i18n";
 
@@ -9,7 +10,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
       <div className="container">
         <div className="fgrid">
           <div>
-            <strong className="brand">Talk <span>The Talk</span></strong>
+            <strong className="brand"><Logo size={32} /><span>Talk <b>The Talk</b></span></strong>
             <p className="fsmall">{dict.meta.description}</p>
           </div>
           <nav aria-label={dict.footer.explore}>

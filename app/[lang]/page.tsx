@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import CategoryTiles from "@/components/CategoryTiles";
 import ContentRail from "@/components/ContentRail";
 import HeroCarousel, { type Slide } from "@/components/HeroCarousel";
+import PlatformsBand, { type Platform } from "@/components/PlatformsBand";
 import PortalSidebar from "@/components/PortalSidebar";
 import ShowsRail from "@/components/ShowsRail";
 import { formatDuration, getHero, getShows, listContents, type Content } from "@/lib/api";
@@ -20,6 +20,16 @@ function toSlide(c: Content, lang: Locale, d: Dict): Slide {
   };
 }
 
+// Plateformes affichees seulement si leur lien est configure (variables publiques, jamais de secret).
+function configuredPlatforms(): Platform[] {
+  const all: Platform[] = [
+    { name: "YouTube", href: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "" },
+    { name: "App Store", href: process.env.NEXT_PUBLIC_IOS_URL ?? "" },
+    { name: "Google Play", href: process.env.NEXT_PUBLIC_ANDROID_URL ?? "" },
+  ];
+  return all.filter((p) => p.href);
+}
+
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -32,7 +42,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <div className="portal-wrap">
-        <div className="container portal">
+        <div className="portal">
           <div className="portal-main">
             {slides.length > 0 ? (
               <HeroCarousel slides={slides} lang={lang} labels={{ featured: d.home.featured, watch: d.home.watch, ...d.hero }} />
@@ -47,27 +57,24 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </section>
             )}
             <ShowsRail shows={shows ?? []} lang={lang} dict={d} />
+            <PlatformsBand platforms={configuredPlatforms()} dict={d} />
           </div>
-          <PortalSidebar latest={latest?.items ?? []} lang={lang} dict={d} youtubeUrl={process.env.NEXT_PUBLIC_YOUTUBE_URL} />
+          <PortalSidebar latest={latest?.items ?? []} lang={lang} dict={d} />
+          <div className="portal-rails">
+            {SECTIONS.map((s, k) => (
+              <ContentRail key={s.slug} title={d.sections[s.type].title} href={`/${lang}/${s.slug}`} items={bySection[k]?.items ?? []} lang={lang} dict={d} />
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="cine">
-        <div className="rails">
-          <ContentRail title={d.home.latest} href={`/${lang}/videos`} items={latest?.items ?? []} lang={lang} dict={d} />
-          <CategoryTiles lang={lang} dict={d} />
-          {SECTIONS.map((s, k) => (
-            <ContentRail key={s.slug} title={d.sections[s.type].title} href={`/${lang}/${s.slug}`} items={bySection[k]?.items ?? []} lang={lang} dict={d} />
-          ))}
+      <section className="mission-panel">
+        <div className="container">
+          <h2>{d.home.missionTitle}</h2>
+          <p>{d.home.missionText}</p>
+          <Link className="btn solid" href={`/${lang}/about`}>{d.home.missionCta}</Link>
         </div>
-        <section className="mission-panel">
-          <div className="container">
-            <h2>{d.home.missionTitle}</h2>
-            <p>{d.home.missionText}</p>
-            <Link className="btn ghost-dark" href={`/${lang}/about`}>{d.home.missionCta}</Link>
-          </div>
-        </section>
-      </div>
+      </section>
     </>
   );
 }

@@ -24,7 +24,7 @@ ESLint n'est pas encore configuré (voir « Points ouverts »).
 |---|---|
 | `NEXT_PUBLIC_API_URL` | URL de l'API `talk_back` (publique, jamais de secret) |
 | `NEXT_PUBLIC_SITE_URL` | URL publique du site (canonical, sitemap, Open Graph) |
-| `NEXT_PUBLIC_YOUTUBE_URL` | Optionnel : lien de la chaîne YouTube (affiche le bloc « Suivez-nous ») |
+| `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_IOS_URL`, `NEXT_PUBLIC_ANDROID_URL` | Optionnels : liens de la bande « disponible sur » (masquée si aucun n'est renseigné) |
 
 La clé YouTube vit **uniquement** côté `talk_back` (variable serveur sur Render).
 
@@ -37,7 +37,7 @@ La clé YouTube vit **uniquement** côté `talk_back` (variable serveur sur Rend
 
 ## Décisions en attente
 - Langue par défaut (`fr` provisoire).
-- Palette verte provisoire (`app/globals.css`) : à confirmer avec le logo.
+- Palette (noir / blanc / gris du logo + vert d'accent, `app/globals.css`) : à confirmer.
 - Pages légales provisoires : à faire valider avant publication.
 - Textes en kiswahili : à faire relire.
 - Aucun Live TV, programme ou grille : hors périmètre du lancement.

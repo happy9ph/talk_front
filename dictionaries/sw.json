@@ -15,16 +15,12 @@
     "search": "Tafuta",
     "privacy": "Faragha",
     "terms": "Masharti",
-    "shows": "Vipindi"
+    "shows": "Vipindi",
+    "more": "Zaidi"
   },
   "home": {
     "watch": "Tazama",
     "featured": "Zilizochaguliwa",
-    "latest": "Video za hivi karibuni",
-    "preachings": "Mahubiri ya kugundua",
-    "teachings": "Mafundisho",
-    "podcasts": "Podikasti",
-    "bibleStories": "Hadithi za Biblia",
     "seeAll": "Tazama zote",
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk ipo kwa sababu ya wale wanaoamini huduma hii.",
@@ -34,13 +30,9 @@
     "missionTitle": "Neno linalopatikana kwa wote",
     "missionText": "Talk The Talk inakusanya mahubiri, mafundisho, podikasti na hadithi za Biblia ili ukue katika imani popote ulipo.",
     "missionCta": "Gundua huduma yetu",
-    "categoriesTitle": "Vinjari kwa kundi",
-    "browseTitle": "Gundua",
-    "browseSub": "Chagua pa kuanzia.",
     "newest": "Toleo jipya zaidi",
     "latestSide": "Video za hivi karibuni",
-    "followTitle": "Tufuate",
-    "followYoutube": "Chaneli yetu ya YouTube"
+    "availableOn": "Talk The Talk inapatikana kwenye:"
   },
   "videos": {
     "title": "Video",
@@ -100,8 +92,7 @@
     "mainNav": "Urambazaji mkuu",
     "searchLabel": "Tafuta kwenye tovuti",
     "openSearch": "Fungua utafutaji",
-    "closeSearch": "Funga utafutaji",
-    "closeMenu2": "Funga"
+    "closeSearch": "Funga utafutaji"
   },
   "sections": {
     "preaching": {
@@ -132,8 +123,7 @@
     "backHome": "Rudi nyumbani",
     "errorTitle": "Hitilafu imetokea",
     "errorText": "Ukurasa huu hauwezi kuonyeshwa kwa sasa.",
-    "retry": "Jaribu tena",
-    "loading": "Inapakia…"
+    "retry": "Jaribu tena"
   },
   "legal": {
     "provisional": "Toleo la muda, linalopaswa kuthibitishwa na mmiliki wa mradi kabla ya kuchapishwa rasmi.",
@@ -209,7 +199,6 @@
     "video": "video",
     "videos": "video",
     "empty": "Vipindi vinakuja hivi karibuni.",
-    "back": "Vipindi vyote",
-    "posterAlt": "Bango la kipindi"
+    "back": "Vipindi vyote"
   }
 }
