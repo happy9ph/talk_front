@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Footer from "@/components/Footer";
@@ -7,6 +7,8 @@ import { LOCALES, getDict, isLocale } from "@/lib/i18n";
 import { OG_LOCALE, alternatesFor } from "@/lib/seo";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const viewport: Viewport = { themeColor: "#07120c", width: "device-width", initialScale: 1 };
 
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
 
