@@ -33,7 +33,9 @@
     "missionTitle": "Une parole accessible à tous",
     "missionText": "Talk The Talk rassemble prédications, enseignements, podcasts et histoires bibliques, pour grandir dans la foi, où que vous soyez.",
     "missionCta": "Découvrir la mission",
-    "categoriesTitle": "Explorer par catégorie"
+    "categoriesTitle": "Explorer par catégorie",
+    "browseTitle": "Explorer",
+    "browseSub": "Choisissez par où commencer."
   },
   "videos": {
     "title": "Vidéos",
@@ -90,7 +92,10 @@
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "mainNav": "Navigation principale",
-    "searchLabel": "Rechercher sur le site"
+    "searchLabel": "Rechercher sur le site",
+    "openSearch": "Ouvrir la recherche",
+    "closeSearch": "Fermer la recherche",
+    "closeMenu2": "Fermer"
   },
   "sections": {
     "preaching": {
@@ -176,5 +181,20 @@
         }
       ]
     }
+  },
+  "hero": {
+    "share": "Partager",
+    "copied": "Lien copié",
+    "prev": "Contenu précédent",
+    "next": "Contenu suivant",
+    "goTo": "Aller au contenu",
+    "pause": "Mettre en pause le défilement",
+    "play": "Reprendre le défilement",
+    "languages": "Langues disponibles",
+    "subtitles": "Sous-titres"
+  },
+  "rail": {
+    "prev": "Faire défiler vers la gauche",
+    "next": "Faire défiler vers la droite"
   }
 }

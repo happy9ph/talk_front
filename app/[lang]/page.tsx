@@ -1,61 +1,66 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Section from "@/components/Section";
-import Thumb from "@/components/Thumb";
-import { getHero, listContents } from "@/lib/api";
-import { getDict, isLocale } from "@/lib/i18n";
+import CategoryTiles from "@/components/CategoryTiles";
+import ContentRail from "@/components/ContentRail";
+import HeroCarousel, { type Slide } from "@/components/HeroCarousel";
+import { formatDuration, getHero, listContents, type Content } from "@/lib/api";
+import { getDict, isLocale, type Dict, type Locale } from "@/lib/i18n";
 import { SECTIONS } from "@/lib/sections";
+
+function toSlide(c: Content, lang: Locale, d: Dict): Slide {
+  const langs = Array.from(new Set([c.original_language, ...c.available_translations]));
+  return {
+    slug: c.slug, title: c.title, description: c.description, thumbnail: c.thumbnail_url,
+    typeLabel: (d.types as Record<string, string>)[c.content_type] ?? c.content_type,
+    duration: formatDuration(c.duration_seconds),
+    date: c.published_at ? new Date(c.published_at).toLocaleDateString(lang, { dateStyle: "medium" }) : "",
+    categories: c.categories, languages: langs, hasSubtitles: c.subtitle_languages.length > 0,
+  };
+}
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
   const [hero, latest, ...bySection] = await Promise.all([
-    getHero(lang), listContents(lang, { limit: 8 }),
-    ...SECTIONS.map((s) => listContents(lang, { type: s.type, limit: 4 })),
+    getHero(lang), listContents(lang, { limit: 12 }),
+    ...SECTIONS.map((s) => listContents(lang, { type: s.type, limit: 10 })),
   ]);
-  const h = hero?.[0];
+  const slides = (hero ?? []).map((c) => toSlide(c, lang, d));
   return (
-    <>
-      <section className="hero dark">
-        <div className="container grid">
-          <div>
-            <span className="eyebrow">{h ? d.home.featured : "Talk The Talk"}</span>
-            <h1>{h ? h.title : d.home.heroFallbackTitle}</h1>
-            <p>{h ? h.description.slice(0, 220) : d.home.heroFallbackText}</p>
-            <Link className="btn" href={h ? `/${lang}/videos/${h.slug}` : `/${lang}/videos`}>▶ {d.home.watch}</Link>
+    <div className="cine">
+      {slides.length > 0 ? (
+        <HeroCarousel slides={slides} lang={lang} labels={{ featured: d.home.featured, watch: d.home.watch, ...d.hero }} />
+      ) : (
+        <section className="hero-stage brand-hero">
+          <div className="container slide-body">
+            <span className="eyebrow"><span className="dot" aria-hidden="true" />Talk The Talk</span>
+            <h1>{d.home.heroFallbackTitle}</h1>
+            <p className="desc">{d.home.heroFallbackText}</p>
+            <div className="cta-row"><Link className="btn lg" href={`/${lang}/videos`}><span aria-hidden="true">▶</span> {d.home.watch}</Link></div>
           </div>
-          <div className="thumb"><Thumb src={h?.thumbnail_url ?? null} className="fill" /></div>
-        </div>
-      </section>
-
-      <section className="block">
+        </section>
+      )}
+      <div className="rails">
+        <ContentRail title={d.home.latest} href={`/${lang}/videos`} items={latest?.items ?? []} lang={lang} dict={d} />
+        <CategoryTiles lang={lang} dict={d} />
+        {SECTIONS.map((s, k) => (
+          <ContentRail key={s.slug} title={d.sections[s.type].title} href={`/${lang}/${s.slug}`} items={bySection[k]?.items ?? []} lang={lang} dict={d} />
+        ))}
+      </div>
+      <section className="mission-panel">
         <div className="container">
-          <div className="head"><h2>{d.home.categoriesTitle}</h2></div>
-          <div className="chips">
-            {SECTIONS.map((s) => <Link key={s.slug} href={`/${lang}/${s.slug}`} className="chip">{d.nav[s.navKey]}</Link>)}
-          </div>
-        </div>
-      </section>
-
-      <Section title={d.home.latest} href={`/${lang}/videos`} items={latest?.items ?? []} lang={lang} dict={d} />
-      {SECTIONS.map((s, i) => (
-        <Section key={s.slug} dark={i % 2 === 0} title={d.sections[s.type].title} href={`/${lang}/${s.slug}`}
-          items={bySection[i]?.items ?? []} lang={lang} dict={d} />
-      ))}
-
-      <section className="block">
-        <div className="container mission">
           <h2>{d.home.missionTitle}</h2>
           <p>{d.home.missionText}</p>
-          <Link className="btn ghost" href={`/${lang}/about`}>{d.home.missionCta}</Link>
+          <Link className="btn ghost-dark" href={`/${lang}/about`}>{d.home.missionCta}</Link>
         </div>
       </section>
-
-      <section className="dark support"><div className="container">
-        <h2>{d.home.supportTitle}</h2><p>{d.home.supportText}</p>
-        <Link className="btn" href={`/${lang}/support`}>{d.home.supportCta}</Link>
-      </div></section>
-    </>
+      <section className="support-band">
+        <div className="container">
+          <h2>{d.home.supportTitle}</h2><p>{d.home.supportText}</p>
+          <Link className="btn" href={`/${lang}/support`}>{d.home.supportCta}</Link>
+        </div>
+      </section>
+    </div>
   );
 }
