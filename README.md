@@ -1,20 +1,42 @@
 # talk_front — site Talk The Talk
 
-Next.js 15 (App Router) + TypeScript. Routes localisees `/fr`, `/en`, `/sw`.
-Consomme l'API `talk_back` via `NEXT_PUBLIC_API_URL` (jamais d'URL ni de cle codee en dur).
+Next.js 16 (App Router) + TypeScript. Routes localisées `/fr`, `/en`, `/sw`.
+Le site consomme l'API `talk_back` (FastAPI) ; il ne contient aucun secret.
 
+## Démarrer
 ```bash
-npm install
+npm ci
 cp .env.example .env.local
 npm run dev        # http://localhost:3000
-npm run build && npm start
 ```
 
-- Textes d'interface : `dictionaries/{fr,en,sw}.json` (le kiswahili est a faire relire).
-- Palette provisoire verte dans `app/globals.css` : a confirmer avec le logo.
-- Langue par defaut (`fr`) et regle de detection (cookie > Accept-Language > defaut) : a valider.
-- Pas d'emissions TV, de Live ni de grille : hors perimetre du lancement.
-- Pas de pages legales ni de moyens de paiement tant qu'ils ne sont pas valides.
+## Contrôles
+```bash
+npm run lint       # typecheck (tsc) + scripts/check-repo.mjs
+npm run build
+```
+`scripts/check-repo.mjs` vérifie que les dictionnaires FR/EN/SW ont les mêmes clés et qu'aucun secret
+n'est exposé (`NEXT_PUBLIC_*` suspect, clé Google, fichier `.env` versionné).
+ESLint n'est pas encore configuré (voir « Points ouverts »).
 
-Deploiement : Vercel, variables `NEXT_PUBLIC_API_URL` (URL Render de talk_back) et `NEXT_PUBLIC_SITE_URL`.
-# talk_front
+## Variables d'environnement
+| Variable | Rôle |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | URL de l'API `talk_back` (publique, jamais de secret) |
+| `NEXT_PUBLIC_SITE_URL` | URL publique du site (canonical, sitemap, Open Graph) |
+
+La clé YouTube vit **uniquement** côté `talk_back` (variable serveur sur Render).
+
+## Structure
+- `app/[lang]/` : pages (accueil, `videos`, sections `preachings|teachings|podcasts|bible-stories`, `search`, `about`, `support`, `privacy`, `terms`).
+- `components/` : Header (menu mobile), Footer, ContentList, ContentCard, etc.
+- `dictionaries/` : textes d'interface FR/EN/SW.
+- `lib/` : client API, i18n, sections éditoriales, SEO.
+- `proxy.ts` : redirection vers la langue (cookie `ttt_lang` > `Accept-Language` > `fr`).
+
+## Décisions en attente
+- Langue par défaut (`fr` provisoire).
+- Palette verte provisoire (`app/globals.css`) : à confirmer avec le logo.
+- Pages légales provisoires : à faire valider avant publication.
+- Textes en kiswahili : à faire relire.
+- Aucun Live TV, programme ou grille : hors périmètre du lancement.

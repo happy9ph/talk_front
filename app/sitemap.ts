@@ -1,17 +1,26 @@
 import type { MetadataRoute } from "next";
-import { LOCALES } from "@/lib/i18n";
 import { API_URL } from "@/lib/api";
+import { LOCALES } from "@/lib/i18n";
+import { SECTIONS } from "@/lib/sections";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
+// Une entree par langue, chacune declarant ses equivalents (hreflang).
+const entries = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
+  LOCALES.map((l) => ({
+    url: `${SITE}/${l}${path}`, lastModified,
+    alternates: { languages: Object.fromEntries(LOCALES.map((x) => [x, `${SITE}/${x}${path}`])) },
+  }));
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries: MetadataRoute.Sitemap = LOCALES.flatMap((l) => ["", "/videos", "/about", "/support"].map((p) => ({ url: `${SITE}/${l}${p}` })));
+  const paths = ["", "/videos", ...SECTIONS.map((s) => `/${s.slug}`), "/about", "/support", "/privacy", "/terms"];
+  const out = paths.flatMap((p) => entries(p));
   try {
     const r = await fetch(`${API_URL}/api/v1/contents?limit=100`, { next: { revalidate: 3600 } });
     if (r.ok) {
-      const { items } = (await r.json()) as { items: { slug: string }[] };
-      for (const l of LOCALES) for (const i of items) entries.push({ url: `${SITE}/${l}/videos/${i.slug}` });
+      const { items } = (await r.json()) as { items: { slug: string; published_at: string | null }[] };
+      for (const i of items) out.push(...entries(`/videos/${i.slug}`, i.published_at ?? undefined));
     }
-  } catch { /* sitemap statique seulement */ }
-  return entries;
+  } catch { /* API indisponible : sitemap statique uniquement */ }
+  return out;
 }
