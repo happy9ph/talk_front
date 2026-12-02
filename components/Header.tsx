@@ -10,8 +10,6 @@ import type { Dict, Locale } from "@/lib/i18n";
 
 export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
   const pathname = usePathname() ?? `/${lang}`;
-  const isHome = pathname === `/${lang}`;
-  const [scrolled, setScrolled] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -21,17 +19,12 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
   const links = [
     { href: `/${lang}`, label: n.home, exact: true },
     { href: `/${lang}/videos`, label: n.videos },
+    { href: `/${lang}/shows`, label: n.shows },
     ...SECTIONS.map((s) => ({ href: `/${lang}/${s.slug}`, label: n[s.navKey] })),
-    { href: `/${lang}/about`, label: n.about },
+    { href: `/${lang}/about`, label: n.about, drawerOnly: true },
   ];
   const isCurrent = (l: { href: string; exact?: boolean }) => (l.exact ? pathname === l.href : pathname === l.href || pathname.startsWith(`${l.href}/`));
 
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
   useEffect(() => { setDrawer(false); setSearch(false); }, [pathname]);
   useEffect(() => {
     if (!search) return;
@@ -57,12 +50,13 @@ export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
-  const transparent = isHome && !scrolled && !drawer && !search;
-  const navLinks = links.map((l) => <Link key={l.href} href={l.href} aria-current={isCurrent(l) ? "page" : undefined}>{l.label}</Link>);
+  const renderLinks = (list: typeof links) => list.map((l) => <Link key={l.href} href={l.href} aria-current={isCurrent(l) ? "page" : undefined}>{l.label}</Link>);
+  const navLinks = renderLinks(links.filter((l) => !("drawerOnly" in l)));  // barre du haut : sans « A propos » (dans le tiroir et le pied de page)
+  const drawerLinks = renderLinks(links);
 
   return (
     <>
-    <header className={`site ${transparent ? "over" : "solid"}`}>
+    <header className="site">
       <div className="container bar">
         <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo /><span>Talk <b>The Talk</b></span></Link>
         <nav className="main" aria-label={dict.a11y.mainNav}>{navLinks}</nav>
