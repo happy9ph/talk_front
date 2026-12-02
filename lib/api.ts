@@ -8,10 +8,12 @@ export type Content = {
   original_language: string; language: string; available_translations: string[];
   subtitle_languages: string[]; published_at: string | null; duration_seconds: number | null;
   bible_reference: string | null; ai_generated: boolean;
+  show: { slug: string; name: string } | null;
   categories: { slug: string; name: string }[]; speakers: { slug: string; name: string }[];
 };
 export type Page = { items: Content[]; total: number; limit: number; offset: number };
 export type Category = { slug: string; name: string };
+export type Show = { slug: string; name: string; description: string; poster_url: string | null; video_count: number };
 
 async function get<T>(path: string, params: Record<string, string | number | undefined> = {}): Promise<T | null> {
   const qs = new URLSearchParams();
@@ -28,6 +30,8 @@ export const listContents = (lang: Locale, p: Record<string, string | number | u
   get<Page>("/contents", { lang, ...p });
 export const getContent = (lang: Locale, slug: string) => get<Content>(`/contents/${encodeURIComponent(slug)}`, { lang });
 export const getHero = (lang: Locale) => get<Content[]>("/hero", { lang });
+export const getShows = (lang: Locale) => get<Show[]>("/shows", { lang });
+export const getShow = (lang: Locale, slug: string) => get<Show>(`/shows/${encodeURIComponent(slug)}`, { lang });
 export const getCategories = (lang: Locale) => get<Category[]>("/categories", { lang });
 
 export function formatDuration(s: number | null): string {

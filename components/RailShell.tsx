@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Piste horizontale avec accroche (snap), defilement tactile natif et fleches sur ecrans a souris. */
-export default function RailShell({ children, prevLabel, nextLabel }: { children: React.ReactNode; prevLabel: string; nextLabel: string }) {
+export default function RailShell({ children, prevLabel, nextLabel, tone = "dark" }: { children: React.ReactNode; prevLabel: string; nextLabel: string; tone?: "dark" | "light" }) {
   const ref = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: false });
 
@@ -28,7 +28,7 @@ export default function RailShell({ children, prevLabel, nextLabel }: { children
   };
 
   return (
-    <div className="rail">
+    <div className={`rail ${tone}`}>
       <button type="button" className="rail-btn prev" aria-label={prevLabel} onClick={() => scroll(-1)} disabled={edges.start}>‹</button>
       <div className="rail-track" ref={ref} onScroll={update}>{children}</div>
       <button type="button" className="rail-btn next" aria-label={nextLabel} onClick={() => scroll(1)} disabled={edges.end}>›</button>

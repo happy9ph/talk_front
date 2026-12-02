@@ -24,11 +24,12 @@ ESLint n'est pas encore configuré (voir « Points ouverts »).
 |---|---|
 | `NEXT_PUBLIC_API_URL` | URL de l'API `talk_back` (publique, jamais de secret) |
 | `NEXT_PUBLIC_SITE_URL` | URL publique du site (canonical, sitemap, Open Graph) |
+| `NEXT_PUBLIC_YOUTUBE_URL` | Optionnel : lien de la chaîne YouTube (affiche le bloc « Suivez-nous ») |
 
 La clé YouTube vit **uniquement** côté `talk_back` (variable serveur sur Render).
 
 ## Structure
-- `app/[lang]/` : pages (accueil, `videos`, sections `preachings|teachings|podcasts|bible-stories`, `search`, `about`, `support`, `privacy`, `terms`).
+- `app/[lang]/` : pages (accueil en portail, `videos`, `shows` et `shows/[slug]` (émissions), sections `preachings|teachings|podcasts|bible-stories`, `search`, `about`, `support`, `privacy`, `terms`).
 - `components/` : Header (menu mobile), Footer, ContentList, ContentCard, etc.
 - `dictionaries/` : textes d'interface FR/EN/SW.
 - `lib/` : client API, i18n, sections éditoriales, SEO.

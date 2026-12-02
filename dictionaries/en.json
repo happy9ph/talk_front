@@ -14,7 +14,8 @@
     "support": "Support Us",
     "search": "Search",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "shows": "Shows"
   },
   "home": {
     "watch": "Watch",
@@ -35,7 +36,11 @@
     "missionCta": "Discover the mission",
     "categoriesTitle": "Browse by category",
     "browseTitle": "Explore",
-    "browseSub": "Pick where to start."
+    "browseSub": "Pick where to start.",
+    "newest": "Latest release",
+    "latestSide": "Latest videos",
+    "followTitle": "Follow us",
+    "followYoutube": "Our YouTube channel"
   },
   "videos": {
     "title": "Videos",
@@ -65,7 +70,8 @@
     "speakers": "Speakers",
     "related": "You may also like",
     "back": "Back to videos",
-    "subtitles": "Subtitles"
+    "subtitles": "Subtitles",
+    "show": "Show"
   },
   "about": {
     "title": "About",
@@ -196,5 +202,14 @@
   "rail": {
     "prev": "Scroll left",
     "next": "Scroll right"
+  },
+  "shows": {
+    "title": "Our shows",
+    "description": "Series to follow a theme, a teacher or a journey, episode after episode.",
+    "video": "video",
+    "videos": "videos",
+    "empty": "Shows are coming soon.",
+    "back": "All shows",
+    "posterAlt": "Show poster"
   }
 }

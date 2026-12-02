@@ -14,7 +14,8 @@
     "support": "Tuunge Mkono",
     "search": "Tafuta",
     "privacy": "Faragha",
-    "terms": "Masharti"
+    "terms": "Masharti",
+    "shows": "Vipindi"
   },
   "home": {
     "watch": "Tazama",
@@ -35,7 +36,11 @@
     "missionCta": "Gundua huduma yetu",
     "categoriesTitle": "Vinjari kwa kundi",
     "browseTitle": "Gundua",
-    "browseSub": "Chagua pa kuanzia."
+    "browseSub": "Chagua pa kuanzia.",
+    "newest": "Toleo jipya zaidi",
+    "latestSide": "Video za hivi karibuni",
+    "followTitle": "Tufuate",
+    "followYoutube": "Chaneli yetu ya YouTube"
   },
   "videos": {
     "title": "Video",
@@ -65,7 +70,8 @@
     "speakers": "Wazungumzaji",
     "related": "Unaweza pia kupenda",
     "back": "Rudi kwenye video",
-    "subtitles": "Manukuu"
+    "subtitles": "Manukuu",
+    "show": "Kipindi"
   },
   "about": {
     "title": "Kuhusu sisi",
@@ -196,5 +202,14 @@
   "rail": {
     "prev": "Sogeza kushoto",
     "next": "Sogeza kulia"
+  },
+  "shows": {
+    "title": "Vipindi vyetu",
+    "description": "Mfululizo wa kufuatilia mada, mwalimu au safari, sehemu baada ya sehemu.",
+    "video": "video",
+    "videos": "video",
+    "empty": "Vipindi vinakuja hivi karibuni.",
+    "back": "Vipindi vyote",
+    "posterAlt": "Bango la kipindi"
   }
 }
