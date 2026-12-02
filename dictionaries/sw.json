@@ -33,7 +33,9 @@
     "missionTitle": "Neno linalopatikana kwa wote",
     "missionText": "Talk The Talk inakusanya mahubiri, mafundisho, podikasti na hadithi za Biblia ili ukue katika imani popote ulipo.",
     "missionCta": "Gundua huduma yetu",
-    "categoriesTitle": "Vinjari kwa kundi"
+    "categoriesTitle": "Vinjari kwa kundi",
+    "browseTitle": "Gundua",
+    "browseSub": "Chagua pa kuanzia."
   },
   "videos": {
     "title": "Video",
@@ -90,7 +92,10 @@
     "openMenu": "Fungua menyu",
     "closeMenu": "Funga menyu",
     "mainNav": "Urambazaji mkuu",
-    "searchLabel": "Tafuta kwenye tovuti"
+    "searchLabel": "Tafuta kwenye tovuti",
+    "openSearch": "Fungua utafutaji",
+    "closeSearch": "Funga utafutaji",
+    "closeMenu2": "Funga"
   },
   "sections": {
     "preaching": {
@@ -176,5 +181,20 @@
         }
       ]
     }
+  },
+  "hero": {
+    "share": "Shiriki",
+    "copied": "Kiungo kimenakiliwa",
+    "prev": "Kipengee kilichotangulia",
+    "next": "Kipengee kinachofuata",
+    "goTo": "Nenda kwenye kipengee",
+    "pause": "Simamisha kusogea",
+    "play": "Endelea kusogea",
+    "languages": "Lugha zinazopatikana",
+    "subtitles": "Manukuu"
+  },
+  "rail": {
+    "prev": "Sogeza kushoto",
+    "next": "Sogeza kulia"
   }
 }
