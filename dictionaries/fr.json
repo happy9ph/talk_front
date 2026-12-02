@@ -14,7 +14,8 @@
     "support": "Soutenir",
     "search": "Rechercher",
     "privacy": "Confidentialité",
-    "terms": "Conditions"
+    "terms": "Conditions",
+    "shows": "Émissions"
   },
   "home": {
     "watch": "Regarder",
@@ -35,7 +36,11 @@
     "missionCta": "Découvrir la mission",
     "categoriesTitle": "Explorer par catégorie",
     "browseTitle": "Explorer",
-    "browseSub": "Choisissez par où commencer."
+    "browseSub": "Choisissez par où commencer.",
+    "newest": "Dernière publication",
+    "latestSide": "Dernières vidéos",
+    "followTitle": "Suivez-nous",
+    "followYoutube": "Notre chaîne YouTube"
   },
   "videos": {
     "title": "Vidéos",
@@ -65,7 +70,8 @@
     "speakers": "Intervenants",
     "related": "À découvrir aussi",
     "back": "Retour aux vidéos",
-    "subtitles": "Sous-titres"
+    "subtitles": "Sous-titres",
+    "show": "Émission"
   },
   "about": {
     "title": "À propos",
@@ -196,5 +202,14 @@
   "rail": {
     "prev": "Faire défiler vers la gauche",
     "next": "Faire défiler vers la droite"
+  },
+  "shows": {
+    "title": "Nos émissions",
+    "description": "Des séries pour suivre un thème, un enseignant ou un parcours, épisode après épisode.",
+    "video": "vidéo",
+    "videos": "vidéos",
+    "empty": "Les émissions seront bientôt disponibles.",
+    "back": "Toutes les émissions",
+    "posterAlt": "Affiche de l'émission"
   }
 }

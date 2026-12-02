@@ -15,6 +15,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
           <nav aria-label={dict.footer.explore}>
             <h2>{dict.footer.explore}</h2>
             <Link href={`/${lang}/videos`}>{n.videos}</Link>
+            <Link href={`/${lang}/shows`}>{n.shows}</Link>
             {SECTIONS.map((s) => <Link key={s.slug} href={`/${lang}/${s.slug}`}>{n[s.navKey]}</Link>)}
             <Link href={`/${lang}/about`}>{n.about}</Link>
             <Link href={`/${lang}/support`}>{n.support}</Link>

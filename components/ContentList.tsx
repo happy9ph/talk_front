@@ -11,16 +11,18 @@ type Props = {
   title: string; intro?: string;
   /** Type impose par la section : le filtre de type est alors masque. */
   fixedType?: string;
+  /** Slug d'emission : ne liste que les contenus de cette emission. */
+  show?: string;
   /** Recherche : n'interroge l'API que si un mot-cle est saisi. */
   requireQuery?: boolean;
 };
 
-export default async function ContentList({ lang, dict, basePath, sp, title, intro, fixedType, requireQuery }: Props) {
+export default async function ContentList({ lang, dict, basePath, sp, title, intro, fixedType, show, requireQuery }: Props) {
   const offset = Math.max(0, Number(sp.offset) || 0);
   const type = fixedType ?? sp.type;
   const skip = requireQuery && !sp.q;
   const [page, cats] = await Promise.all([
-    skip ? Promise.resolve(null) : listContents(lang, { q: sp.q, type, category: sp.category, limit: LIMIT, offset }),
+    skip ? Promise.resolve(null) : listContents(lang, { q: sp.q, type, category: sp.category, show, limit: LIMIT, offset }),
     getCategories(lang),
   ]);
   const link = (o: number) => {
@@ -31,7 +33,7 @@ export default async function ContentList({ lang, dict, basePath, sp, title, int
   };
   return (
     <div className="container detail">
-      <h1>{title}</h1>
+      {title && <h1>{title}</h1>}
       {intro && <p className="meta">{intro}</p>}
       <form className="filters" role="search" method="get" action={basePath}>
         <input type="search" name="q" defaultValue={sp.q} maxLength={100} placeholder={dict.videos.searchPlaceholder} aria-label={dict.videos.searchPlaceholder} />

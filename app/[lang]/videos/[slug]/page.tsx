@@ -36,7 +36,7 @@ export default async function Detail({ params }: { params: Promise<{ lang: strin
             allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowFullScreen loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />
         )}
       </div>
-      <p className="eyebrow" style={{ color: "var(--accent)", marginTop: 20 }}>{typeLabel}</p>
+      <p className="eyebrow" style={{ color: "var(--accent)", marginTop: 20 }}>{typeLabel}{c.show && <> · <Link href={`/${lang}/shows/${c.show.slug}`} className="show-link">{d.detail.show} : {c.show.name}</Link></>}</p>
       <h1 style={{ margin: "4px 0 10px" }}>{c.title}</h1>
       <div className="meta">
         {date && <span>{date}</span>}
