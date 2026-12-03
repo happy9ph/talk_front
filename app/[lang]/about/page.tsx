@@ -1,21 +1,35 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDict, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { pageAlternates } from "@/lib/seo";
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+type P = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? pageMetadata(lang, { title: getDict(lang).about.title, path: "/about" }) : {};
+  if (!isLocale(lang)) return {};
+  const a = getDict(lang).about;
+  return { title: a.title, description: a.mission, alternates: pageAlternates(lang, "/about") };
 }
 
-export default async function Page({ params }: { params: Promise<{ lang: string }> }) {
+export default async function Page({ params }: P) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
+  const a = d.about;
   return (
-    <div className="container detail">
-      <h1>{d.about.title}</h1>
-      <div className="prose"><p>{d.about.mission}</p><p><strong>{d.about.founded}</strong></p><p>{d.about.contact}</p></div>
-    </div>
+    <>
+      <section className="page-hero dark">
+        <div className="container"><p className="eyebrow">{a.founded}</p><h1>{a.title}</h1><p>{a.mission}</p></div>
+      </section>
+      <section className="block">
+        <div className="container three">
+          <div className="tile"><h3>{a.missionTitle}</h3><p>{a.mission}</p></div>
+          <div className="tile"><h3>{a.foundedTitle}</h3><p>{a.founded}</p></div>
+          <div className="tile"><h3>{a.contactTitle}</h3><p>{a.contact}</p><p style={{ marginTop: 14 }}><Link className="btn sm" href={`/${lang}/contact`}>{d.nav.contact}</Link></p></div>
+        </div>
+      </section>
+    </>
   );
 }

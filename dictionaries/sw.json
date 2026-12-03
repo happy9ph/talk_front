@@ -1,204 +1,29 @@
 {
-  "meta": {
-    "title": "Talk The Talk",
-    "description": "Chombo cha habari cha Kikristo cha kidijitali: mahubiri, mafundisho, podikasti na hadithi za Biblia."
+  "meta": { "title": "Talk The Talk", "description": "Chombo cha habari cha Kikristo cha kidijitali: mahubiri, mafundisho, podikasti na hadithi za Biblia." },
+  "a11y": { "skip": "Ruka hadi maudhui", "mainNav": "Urambazaji mkuu", "menu": "Menyu", "loading": "Inapakia…", "prev": "Iliyotangulia", "next": "Inayofuata", "goTo": "Nenda kwenye slaidi", "carousel": "Maudhui yaliyochaguliwa", "scrollLeft": "Sogeza kushoto", "scrollRight": "Sogeza kulia" },
+  "nav": { "home": "Nyumbani", "videos": "Video", "preachings": "Mahubiri", "teachings": "Mafundisho", "podcasts": "Podikasti", "bibleStories": "Hadithi za Biblia", "about": "Kuhusu sisi", "contact": "Mawasiliano", "support": "Tuunge Mkono", "search": "Tafuta" },
+  "home": { "watch": "Tazama", "featured": "Zilizochaguliwa", "formatsTitle": "Gundua kwa aina", "formatsText": "Mahubiri, mafundisho, podikasti na hadithi za Biblia: chagua pa kuanzia.", "latest": "Video za hivi karibuni", "preachings": "Mahubiri ya kugundua", "teachings": "Mafundisho", "podcasts": "Podikasti", "bibleStories": "Hadithi za Biblia", "seeAll": "Tazama zote", "categoriesTitle": "Vinjari kwa mada", "supportTitle": "Unga mkono huduma", "supportText": "Talk The Talk ipo kwa sababu ya wale wanaoamini huduma hii.", "supportCta": "Jifunze zaidi", "heroFallbackTitle": "Njoo usikilize.", "heroFallbackText": "Mahubiri, mafundisho, podikasti na hadithi za Biblia, kwa Kifaransa, Kiingereza na Kiswahili.", "heroAbout": "Gundua Talk The Talk" },
+  "formats": {
+    "preachings": { "title": "Mahubiri", "text": "Ujumbe wa kulisha imani na kuangaza maisha ya kila siku." },
+    "teachings": { "title": "Mafundisho", "text": "Mfululizo wa kuelewa Neno na kukua hatua kwa hatua." },
+    "podcasts": { "title": "Podikasti", "text": "Mazungumzo na mfululizo wa kusikiliza au kutazama." },
+    "bibleStories": { "title": "Hadithi za Biblia", "text": "Hadithi fupi za Biblia, kila moja na rejea yake." }
   },
-  "nav": {
-    "home": "Nyumbani",
-    "videos": "Video",
-    "preachings": "Mahubiri",
-    "teachings": "Mafundisho",
-    "podcasts": "Podikasti",
-    "bibleStories": "Hadithi za Biblia",
-    "about": "Kuhusu sisi",
-    "support": "Tuunge Mkono",
-    "search": "Tafuta",
-    "privacy": "Faragha",
-    "terms": "Masharti",
-    "shows": "Vipindi",
-    "more": "Zaidi"
-  },
-  "home": {
-    "watch": "Tazama",
-    "featured": "Zilizochaguliwa",
-    "seeAll": "Tazama zote",
-    "supportTitle": "Unga mkono huduma",
-    "supportText": "Talk The Talk ipo kwa sababu ya wale wanaoamini huduma hii.",
-    "supportCta": "Jifunze zaidi",
-    "heroFallbackTitle": "Njoo usikilize.",
-    "heroFallbackText": "Mahubiri, mafundisho, podikasti na hadithi za Biblia, kwa Kifaransa, Kiingereza na Kiswahili.",
-    "missionTitle": "Neno linalopatikana kwa wote",
-    "missionText": "Talk The Talk inakusanya mahubiri, mafundisho, podikasti na hadithi za Biblia ili ukue katika imani popote ulipo.",
-    "missionCta": "Gundua huduma yetu",
-    "newest": "Toleo jipya zaidi",
-    "latestSide": "Video za hivi karibuni",
-    "availableOn": "Talk The Talk inapatikana kwenye:"
-  },
-  "videos": {
-    "title": "Video",
-    "searchPlaceholder": "Tafuta video",
-    "allTypes": "Aina zote",
-    "allCategories": "Makundi yote",
-    "filter": "Chuja",
-    "results": "matokeo",
-    "empty": "Hakuna maudhui yanayolingana na utafutaji wako.",
-    "unavailable": "Maudhui hayapatikani kwa sasa. Jaribu tena baadaye kidogo.",
-    "previous": "Iliyotangulia",
-    "next": "Inayofuata"
-  },
-  "types": {
-    "video": "Video",
-    "preaching": "Mahubiri",
-    "teaching": "Mafundisho",
-    "podcast": "Podikasti",
-    "bible_story": "Hadithi ya Biblia",
-    "testimony": "Ushuhuda"
-  },
-  "detail": {
-    "originalLanguage": "Lugha asili",
-    "notTranslated": "Kichwa na maelezo havijatafsiriwa: vinaonyeshwa kwa lugha asili.",
-    "aiNotice": "Maudhui yaliyotengenezwa kwa msaada wa AI. Hayachukui nafasi ya Maandiko.",
-    "reference": "Rejea ya Biblia",
-    "speakers": "Wazungumzaji",
-    "related": "Unaweza pia kupenda",
-    "back": "Rudi kwenye video",
-    "subtitles": "Manukuu",
-    "show": "Kipindi"
-  },
-  "about": {
-    "title": "Kuhusu sisi",
-    "mission": "Talk The Talk ni chombo cha habari cha Kikristo cha kidijitali kinachofanya mahubiri, mafundisho, podikasti na hadithi za Biblia kupatikana kwa wote.",
-    "founded": "Ilianzishwa na Viens et Viens Church",
-    "contact": "Mawasiliano: yanakuja hivi karibuni."
-  },
-  "support": {
-    "title": "Tuunge Mkono",
-    "text": "Njia za kuunga mkono huduma zitatangazwa hapa zikishathibitishwa. Asante kwa kupendezwa."
-  },
-  "footer": {
-    "rights": "Haki zote zimehifadhiwa.",
-    "founded": "Ilianzishwa na Viens et Viens Church",
-    "explore": "Gundua",
-    "legal": "Taarifa za kisheria"
-  },
-  "lang": {
-    "label": "Lugha"
-  },
-  "a11y": {
-    "skip": "Ruka hadi maudhui",
-    "menu": "Menyu",
-    "openMenu": "Fungua menyu",
-    "closeMenu": "Funga menyu",
-    "mainNav": "Urambazaji mkuu",
-    "searchLabel": "Tafuta kwenye tovuti",
-    "openSearch": "Fungua utafutaji",
-    "closeSearch": "Funga utafutaji"
-  },
-  "sections": {
-    "preaching": {
-      "title": "Mahubiri",
-      "description": "Ujumbe wa kulisha na kutia moyo imani yako."
-    },
-    "teaching": {
-      "title": "Mafundisho",
-      "description": "Mafundisho ya Biblia ya kuongeza uelewa wako wa Neno."
-    },
-    "podcast": {
-      "title": "Podikasti",
-      "description": "Mazungumzo na tafakari za kusikiliza popote ulipo."
-    },
-    "bible_story": {
-      "title": "Hadithi za Biblia",
-      "description": "Simulizi za Biblia zinazosimuliwa ili zieleweke na kukumbukwa."
-    }
-  },
-  "search": {
-    "title": "Utafutaji",
-    "prompt": "Andika neno kuu kutafuta maudhui yote.",
-    "resultsFor": "Matokeo ya"
-  },
-  "errors": {
-    "notFoundTitle": "Ukurasa haujapatikana",
-    "notFoundText": "Ukurasa huu haupo au haupatikani tena.",
-    "backHome": "Rudi nyumbani",
-    "errorTitle": "Hitilafu imetokea",
-    "errorText": "Ukurasa huu hauwezi kuonyeshwa kwa sasa.",
-    "retry": "Jaribu tena"
-  },
+  "videos": { "title": "Video", "intro": "Maktaba yote ya Talk The Talk: tafuta, chuja na utazame.", "searchPlaceholder": "Tafuta video", "allTypes": "Aina zote", "allCategories": "Makundi yote", "sortLabel": "Panga", "sortRecent": "Mpya zaidi", "sortFeatured": "Uteuzi wa Talk The Talk", "sortOldest": "Za zamani zaidi", "filter": "Chuja", "reset": "Weka upya", "results": "matokeo", "empty": "Hakuna maudhui yanayolingana na utafutaji wako.", "unavailable": "Maudhui hayapatikani kwa sasa. Jaribu tena baadaye kidogo.", "previous": "Iliyotangulia", "next": "Inayofuata", "speaker": "Mzungumzaji" },
+  "types": { "video": "Video", "preaching": "Mahubiri", "teaching": "Mafundisho", "podcast": "Podikasti", "bible_story": "Hadithi ya Biblia", "testimony": "Ushuhuda" },
+  "detail": { "originalLanguage": "Lugha asili", "notTranslated": "Kichwa na maelezo havijatafsiriwa: vinaonyeshwa kwa lugha asili.", "aiNotice": "Maudhui yaliyotengenezwa kwa msaada wa AI. Hayachukui nafasi ya Maandiko.", "aiBadge": "AI", "reference": "Rejea ya Biblia", "speakers": "Wazungumzaji", "related": "Unaweza pia kupenda", "back": "Rudi kwenye video", "subtitles": "Manukuu", "share": "Shiriki", "shareCopied": "Kiungo kimenakiliwa", "noVideo": "Video haipatikani kwa sasa." },
+  "bible": { "notice": "Maudhui yanapotumia vipengele vilivyotengenezwa na AI, hilo linaonyeshwa kwenye ukurasa wake. Michoro na simulizi havichukui nafasi ya maandiko ya Biblia." },
+  "about": { "title": "Kuhusu sisi", "missionTitle": "Dhamira yetu", "mission": "Talk The Talk ni chombo cha habari cha Kikristo cha kidijitali kinachofanya mahubiri, mafundisho, podikasti na hadithi za Biblia kupatikana kwa wote.", "foundedTitle": "Kanisa letu mwanzilishi", "founded": "Ilianzishwa na Viens et Viens Church", "contactTitle": "Tuandikie", "contact": "Swali, wazo au ushirikiano? Tuandikie." },
+  "contact": { "title": "Mawasiliano", "intro": "Swali, pendekezo au ombi la ushirikiano? Tutakujibu haraka iwezekanavyo.", "emailLabel": "Barua pepe", "pending": "Taarifa za mawasiliano zitachapishwa hapa hivi karibuni.", "partnersTitle": "Wafadhili na washirika", "partnersText": "Shirika, taasisi au kanisa: tuzungumze kuhusu ushirikiano wa uzalishaji au msaada." },
+  "support": { "title": "Tuunge Mkono", "subtitle": "Talk The Talk ni chombo cha habari cha Kikristo cha kidijitali. Msaada wako unatusaidia kutayarisha, kutafsiri na kushiriki maudhui yanayopatikana kwa wote.", "whyTitle": "Msaada wako unawezesha nini", "why1Title": "Kutayarisha", "why1Text": "Kutengeneza na kuchapisha mahubiri, mafundisho, podikasti na hadithi za Biblia zenye ubora.", "why2Title": "Kutafsiri", "why2Text": "Kufanya maudhui yapatikane kwa Kifaransa, Kiingereza na Kiswahili.", "why3Title": "Kudumisha", "why3Text": "Kuendeleza jukwaa, huduma ya mwenyeji na usalama wa tovuti.", "independenceTitle": "Uhuru wa uhariri", "independenceText": "Ufadhili umetenganishwa na uthibitishaji wa uhariri: msaada hautoi udhibiti wowote wa maudhui yanayochapishwa. Maudhui yaliyofadhiliwa, yakiwepo, yanatambulishwa wazi.", "partnersTitle": "Wafadhili na washirika", "partnersText": "Unawakilisha shirika, taasisi au kanisa? Tuzungumze kuhusu ushirikiano wa uzalishaji au msaada.", "partnersCta": "Wasiliana nasi" },
+  "donate": { "title": "Toa mchango", "previewTitle": "Mfano: michango bado haijafunguliwa", "previewText": "Njia za malipo zitawashwa baada ya uthibitisho wa kisheria na wa kifedha. Hakuna malipo yanayoweza kufanywa kwa sasa.", "frequency": "Mzunguko", "once": "Mara moja", "monthly": "Kila mwezi", "amount": "Kiasi", "custom": "Kingine", "customLabel": "Kiasi unachochagua", "method": "Njia ya malipo", "card": "Kadi ya benki", "mobile": "Pesa kwa simu", "bank": "Uhamisho wa benki", "summary": "Msaada wako", "perMonth": "kwa mwezi", "cta": "Endelea kwenye malipo salama", "ctaDisabled": "Inakuja hivi karibuni", "invalidAmount": "Weka kiasi sahihi (kati ya 1 na 100,000).", "redirectNote": "Utaelekezwa kwenye ukurasa salama wa malipo. Talk The Talk haikusanyi wala kuhifadhi taarifa zako za malipo." },
   "legal": {
-    "provisional": "Toleo la muda, linalopaswa kuthibitishwa na mmiliki wa mradi kabla ya kuchapishwa rasmi.",
-    "privacy": {
-      "title": "Sera ya Faragha",
-      "sections": [
-        {
-          "h": "Data tunayokusanya",
-          "p": "Tovuti haina akaunti za watumiaji wala fomu za usajili. Hatukusanyi data binafsi moja kwa moja."
-        },
-        {
-          "h": "Vidakuzi na uhifadhi",
-          "p": "Tovuti huweka kidakuzi kimoja cha kiutendaji, « ttt_lang », kinachokumbuka lugha yako kwa mwaka mmoja. Hakuna vidakuzi vya matangazo wala zana za kupima wageni zinazotumika kwa sasa."
-        },
-        {
-          "h": "Video za YouTube",
-          "p": "Video huingizwa kutoka YouTube kwa hali ya faragha iliyoimarishwa (youtube-nocookie.com). Ukicheza video, YouTube inaweza kuchakata data kulingana na sera yake."
-        },
-        {
-          "h": "Mwenyeji",
-          "p": "Tovuti inapangishwa na Vercel na kiolesura chake cha data na Render. Seva zao zinaweza kuhifadhi kumbukumbu za kiufundi (anwani ya IP, kivinjari) kwa sababu za usalama na uendeshaji."
-        },
-        {
-          "h": "Mawasiliano",
-          "p": "Taarifa za mawasiliano zitaongezwa hapa."
-        }
-      ]
-    },
-    "terms": {
-      "title": "Masharti ya Matumizi",
-      "sections": [
-        {
-          "h": "Madhumuni",
-          "p": "Talk The Talk ni chombo cha habari cha Kikristo cha kidijitali kinachotoa mahubiri, mafundisho, podikasti na hadithi za Biblia."
-        },
-        {
-          "h": "Maudhui",
-          "p": "Maudhui (video, maandishi, picha) ni mali ya waandishi wake au ya Talk The Talk. Kuyanakili kunahitaji ruhusa ya awali."
-        },
-        {
-          "h": "Maudhui yaliyotengenezwa kwa AI",
-          "p": "Baadhi ya maudhui yanaweza kutengenezwa kwa msaada wa AI na huwekewa alama. Hayachukui nafasi ya Maandiko."
-        },
-        {
-          "h": "Uwajibikaji",
-          "p": "Maudhui hutolewa kwa taarifa na kujenga imani. Talk The Talk hujitahidi kuwa sahihi bila kuhakikisha ukamilifu."
-        },
-        {
-          "h": "Waanzilishi",
-          "p": "Ilianzishwa na Viens et Viens Church."
-        }
-      ]
-    }
+    "provisional": "Toleo la muda: maandishi haya yanapaswa kuthibitishwa kisheria kabla ya uzinduzi.",
+    "privacy": { "title": "Sera ya faragha", "intro": "Ukurasa huu unaeleza kwa muda data inayoshughulikiwa na tovuti katika hatua hii ya maendeleo. Hakuna akaunti za watumiaji, matangazo wala zana za kupima hadhira zinazotumika kwa sasa.", "cookiesTitle": "Mapendeleo ya lugha", "cookiesText": "Tovuti inahifadhi chaguo lako la lugha kwenye kuki ya kiutendaji (ttt_lang) inayodumu mwaka mmoja. Haitumiki kwa matangazo.", "youtubeTitle": "Video za YouTube", "youtubeText": "Video huchezwa kupitia kicheza YouTube kilichojumuishwa katika hali ya faragha iliyoimarishwa. Unapoanza video, YouTube inaweza kukusanya data kulingana na masharti na sera yake ya faragha.", "hostingTitle": "Huduma ya mwenyeji na kumbukumbu za kiufundi", "hostingText": "Tovuti na API yake zinahifadhiwa na watoa huduma wa kiufundi wanaoweza kuweka kumbukumbu za kiufundi (anwani ya IP, tarehe, ukurasa ulioombwa) ili kuhakikisha usalama na utendaji mzuri wa huduma.", "contactTitle": "Maswali", "contactText": "Kwa swali lolote kuhusu data yako, tumia ukurasa wa Mawasiliano." },
+    "terms": { "title": "Masharti ya matumizi", "intro": "Masharti ya muda ya matumizi ya tovuti ya Talk The Talk.", "contentTitle": "Maudhui", "contentText": "Maudhui (video, maandishi, picha) yanabaki kuwa mali ya waandishi wake na wenye haki. Yanatolewa kwa matumizi binafsi; kunakili au kusambaza tena kunahitaji idhini ya awali.", "youtubeTitle": "Kucheza kupitia YouTube", "youtubeText": "Video zinasambazwa kupitia YouTube: uchezaji wake unategemea masharti ya matumizi ya YouTube.", "liabilityTitle": "Dhima", "liabilityText": "Maudhui yanatolewa kwa madhumuni ya taarifa na ya kiroho. Tunajitahidi kuthibitisha usahihi wake lakini hatuwezi kuhakikisha kutokuwepo kwa makosa au kukatika kwa huduma." },
+    "notice": { "title": "Taarifa za kisheria", "publisherTitle": "Mchapishaji", "publisherText": "Talk The Talk ni mpango wa Viens et Viens Church. Taarifa kamili za kisheria (jina, anwani, msimamizi wa uchapishaji) zitaongezwa baada ya uthibitisho.", "hostingTitle": "Huduma ya mwenyeji", "hostingText": "Taarifa za huduma ya mwenyeji zitakamilishwa.", "ipTitle": "Mali ya kiakili", "ipText": "Chapa, nembo na maudhui yanayoonyeshwa yanalindwa. Matumizi yoyote yasiyoidhinishwa ni marufuku." }
   },
-  "hero": {
-    "share": "Shiriki",
-    "copied": "Kiungo kimenakiliwa",
-    "prev": "Kipengee kilichotangulia",
-    "next": "Kipengee kinachofuata",
-    "goTo": "Nenda kwenye kipengee",
-    "pause": "Simamisha kusogea",
-    "play": "Endelea kusogea",
-    "languages": "Lugha zinazopatikana",
-    "subtitles": "Manukuu"
-  },
-  "rail": {
-    "prev": "Sogeza kushoto",
-    "next": "Sogeza kulia"
-  },
-  "shows": {
-    "title": "Vipindi vyetu",
-    "description": "Mfululizo wa kufuatilia mada, mwalimu au safari, sehemu baada ya sehemu.",
-    "video": "video",
-    "videos": "video",
-    "empty": "Vipindi vinakuja hivi karibuni.",
-    "back": "Vipindi vyote"
-  }
+  "footer": { "tagline": "Chombo cha habari cha Kikristo cha kidijitali, kwa Kifaransa, Kiingereza na Kiswahili.", "rights": "Haki zote zimehifadhiwa.", "founded": "Ilianzishwa na Viens et Viens Church", "explore": "Gundua", "organisation": "Talk The Talk", "legalTitle": "Taarifa za kisheria", "privacy": "Faragha", "terms": "Masharti ya matumizi", "notice": "Taarifa za kisheria" },
+  "errors": { "title": "Hitilafu imetokea", "text": "Maudhui hayakuweza kupakiwa. Jaribu tena baadaye kidogo.", "retry": "Jaribu tena", "notFoundTitle": "Ukurasa haupatikani", "notFoundText": "Ukurasa ulioombwa haupo au umehamishwa.", "home": "Rudi nyumbani" },
+  "lang": { "label": "Lugha" }
 }

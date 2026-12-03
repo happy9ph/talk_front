@@ -1,87 +1,45 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import ShareButton from "./ShareButton";
-import Thumb from "./Thumb";
-import type { Locale } from "@/lib/i18n";
+import { useEffect, useState } from "react";
 
-export type Slide = {
-  slug: string; title: string; description: string; thumbnail: string | null;
-  typeLabel: string; duration: string; date: string;
-  categories: { slug: string; name: string }[]; languages: string[]; hasSubtitles: boolean;
-};
-export type HeroLabels = {
-  featured: string; watch: string; share: string; copied: string; prev: string; next: string;
-  goTo: string; pause: string; play: string; languages: string; subtitles: string;
-};
+export type Slide = { slug: string; title: string; description: string; image: string | null; tag: string; duration: string };
+type Labels = { region: string; watch: string; prev: string; next: string; goTo: string };
 
-const INTERVAL = 8000;
-
-export default function HeroCarousel({ slides, lang, labels }: { slides: Slide[]; lang: Locale; labels: HeroLabels }) {
+// Carrousel "A la une" alimente par /hero (contenus choisis par l'administration). Pas de defilement automatique
+// si l'utilisateur prefere moins d'animations, ni pendant le survol ou le focus clavier.
+export default function HeroCarousel({ slides, lang, labels }: { slides: Slide[]; lang: string; labels: Labels }) {
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const touchX = useRef<number | null>(null);
-  const many = slides.length > 1;
-
+  const n = slides.length;
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
-    const on = () => setReduced(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  useEffect(() => {
-    if (!many || paused || reduced) return;
-    const t = setInterval(() => setI((v) => (v + 1) % slides.length), INTERVAL);
+    if (n < 2 || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setI((v) => (v + 1) % n), 7000);
     return () => clearInterval(t);
-  }, [many, paused, reduced, slides.length]);
-
-  const go = (n: number) => setI((n + slides.length) % slides.length);
-
+  }, [n, paused]);
+  const s = slides[i] ?? slides[0];
+  if (!s) return null;
+  const go = (k: number) => setI((k + n) % n);
+  const chev = (d: string) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
   return (
-    <section className="hero-stage" aria-roledescription="carousel" aria-label={labels.featured}
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
-      onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }}
-      onTouchEnd={(e) => {
-        if (touchX.current === null || !many) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
-        if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1));
-        touchX.current = null;
-      }}>
-      {slides.map((s, idx) => (
-        <article key={s.slug} className={`slide${idx === i ? " active" : ""}`} inert={idx !== i} aria-roledescription="slide" aria-label={`${idx + 1} / ${slides.length}`}>
-          <Thumb src={s.thumbnail} className="slide-bg" />
-          <div className="slide-shade" />
-          <div className="slide-body">
-            <span className="eyebrow"><span className="dot" aria-hidden="true" />{labels.featured} · {s.typeLabel}</span>
-            <h1>{s.title}</h1>
-            <div className="meta-row">
-              {s.duration && <span>{s.duration}</span>}
-              {s.date && <span>{s.date}</span>}
-              <span className="langs" aria-label={labels.languages}>{s.languages.map((l) => <b key={l}>{l.toUpperCase()}</b>)}</span>
-              {s.hasSubtitles && <span className="badge">{labels.subtitles}</span>}
-            </div>
-            <p className="desc">{s.description}</p>
-            <div className="cta-row">
-              <Link className="btn lg" href={`/${lang}/videos/${s.slug}`}><span aria-hidden="true">▶</span> {labels.watch}</Link>
-              <ShareButton title={s.title} path={`/${lang}/videos/${s.slug}`} label={labels.share} copiedLabel={labels.copied} />
-            </div>
-          </div>
-        </article>
-      ))}
-      {many && (
+    <div className="carousel" role="region" aria-roledescription="carousel" aria-label={labels.region}
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      {s.image && /* eslint-disable-next-line @next/next/no-img-element */ <img key={s.slug} src={s.image} alt="" />}
+      <div className="caption" aria-live={paused ? "polite" : "off"}>
+        <div className="tags"><span className="tag">{s.tag}</span>{s.duration && <span className="tag">{s.duration}</span>}</div>
+        <h2>{s.title}</h2>
+        {s.description && <p className="desc">{s.description}</p>}
+        <Link className="btn" href={`/${lang}/videos/${s.slug}`}>▶ {labels.watch}</Link>
+      </div>
+      {n > 1 && (
         <>
-          <button type="button" className="hero-arrow prev" aria-label={labels.prev} onClick={() => go(i - 1)}>‹</button>
-          <button type="button" className="hero-arrow next" aria-label={labels.next} onClick={() => go(i + 1)}>›</button>
-          <div className="hero-dots" role="group" aria-label={labels.goTo}>
-            {slides.map((s, idx) => (
-              <button key={s.slug} type="button" className={idx === i ? "on" : ""} aria-label={`${labels.goTo} ${idx + 1}`} aria-current={idx === i} onClick={() => go(idx)} />
-            ))}
+          <button type="button" className="car-btn l" aria-label={labels.prev} onClick={() => go(i - 1)}>{chev("m15 6-6 6 6 6")}</button>
+          <button type="button" className="car-btn r" aria-label={labels.next} onClick={() => go(i + 1)}>{chev("m9 6 6 6-6 6")}</button>
+          <div className="dots">
+            {slides.map((x, k) => <button key={x.slug} type="button" aria-label={`${labels.goTo} ${k + 1}`} aria-current={k === i ? "true" : undefined} onClick={() => setI(k)} />)}
           </div>
-          {!reduced && <button type="button" className="sr-only-btn" onClick={() => setPaused((v) => !v)} aria-pressed={paused}>{paused ? labels.play : labels.pause}</button>}
         </>
       )}
-    </section>
+    </div>
   );
 }

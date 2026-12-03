@@ -1,43 +1,36 @@
 # talk_front — site Talk The Talk
 
-Next.js 16 (App Router) + TypeScript. Routes localisées `/fr`, `/en`, `/sw`.
-Le site consomme l'API `talk_back` (FastAPI) ; il ne contient aucun secret.
+Next.js 15 (App Router) + TypeScript. Routes localisées `/fr`, `/en`, `/sw`.
+Consomme l'API `talk_back` via `NEXT_PUBLIC_API_URL` (jamais d'URL ni de clé codée en dur).
 
-## Démarrer
 ```bash
-npm ci
+npm install
 cp .env.example .env.local
 npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-## Contrôles
-```bash
-npm run lint       # typecheck (tsc) + scripts/check-repo.mjs
-npm run build
-```
-`scripts/check-repo.mjs` vérifie que les dictionnaires FR/EN/SW ont les mêmes clés et qu'aucun secret
-n'est exposé (`NEXT_PUBLIC_*` suspect, clé Google, fichier `.env` versionné).
-ESLint n'est pas encore configuré (voir « Points ouverts »).
+## Pages
+Accueil (carrousel « À la une » alimenté par `/hero`, affiches des formats, rangées de contenus), Vidéos, Prédications,
+Enseignements, Podcasts, Bible Stories, détail/lecteur (YouTube nocookie, JSON-LD), À propos, Soutenir, Contact,
+Confidentialité, Conditions, Mentions légales, 404/erreur/chargement.
 
-## Variables d'environnement
-| Variable | Rôle |
-|---|---|
-| `NEXT_PUBLIC_API_URL` | URL de l'API `talk_back` (publique, jamais de secret) |
-| `NEXT_PUBLIC_SITE_URL` | URL publique du site (canonical, sitemap, Open Graph) |
-| `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_IOS_URL`, `NEXT_PUBLIC_ANDROID_URL` | Optionnels : liens de la bande « disponible sur » (masquée si aucun n'est renseigné) |
+## Design
+Mixed (sections claires + sombres) + accent vert, construit autour du logo Talk The Talk (`lib/logoData.ts`, blanc via CSS sur fond sombre).
+Palette provisoire dans `app/globals.css` : à confirmer avec la charte finale. L'identité d'EMCI TV n'est pas reprise.
 
-La clé YouTube vit **uniquement** côté `talk_back` (variable serveur sur Render).
+## Configuration (`.env.example`)
+- `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL` : API et URL publique (SEO, sitemap, canonical).
+- `NEXT_PUBLIC_CONTACT_EMAIL` : vide = « bientôt disponible » sur la page Contact.
+- **Dons désactivés par défaut** (Blueprint 4.9 / 12). Le formulaire n'est qu'un aperçu tant que `NEXT_PUBLIC_DONATIONS_ENABLED=true`
+  **et** `NEXT_PUBLIC_DONATION_URL` (https) ne sont pas fournis. Le site ne saisit ni ne stocke aucune donnée de paiement :
+  il redirige vers la page de paiement hébergée du prestataire. Un vrai checkout (montant imposé, webhooks, reçus) demandera
+  le choix du prestataire, une validation juridique/financière et un endpoint côté `talk_back`.
 
-## Structure
-- `app/[lang]/` : pages (accueil en portail, `videos`, `shows` et `shows/[slug]` (émissions), sections `preachings|teachings|podcasts|bible-stories`, `search`, `about`, `support`, `privacy`, `terms`).
-- `components/` : Header (menu mobile), Footer, ContentList, ContentCard, etc.
-- `dictionaries/` : textes d'interface FR/EN/SW.
-- `lib/` : client API, i18n, sections éditoriales, SEO.
-- `proxy.ts` : redirection vers la langue (cookie `ttt_lang` > `Accept-Language` > `fr`).
+## À valider avant lancement
+- Textes juridiques (`dictionaries/*.json`, section `legal`) : provisoires. Kiswahili : à faire relire par un locuteur natif.
+- Langue par défaut (`fr`) et règle de détection (cookie > Accept-Language > défaut).
+- Moyens de paiement affichés dans l'aperçu (carte, mobile money, virement) : à confirmer.
+- Pas d'émissions TV, de Live ni de grille : hors périmètre du lancement.
 
-## Décisions en attente
-- Langue par défaut (`fr` provisoire).
-- Palette (noir / blanc / gris du logo + vert d'accent, `app/globals.css`) : à confirmer.
-- Pages légales provisoires : à faire valider avant publication.
-- Textes en kiswahili : à faire relire.
-- Aucun Live TV, programme ou grille : hors périmètre du lancement.
+Déploiement : Vercel, variables `NEXT_PUBLIC_*` ci-dessus.

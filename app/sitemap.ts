@@ -1,28 +1,28 @@
 import type { MetadataRoute } from "next";
 import { API_URL } from "@/lib/api";
 import { LOCALES } from "@/lib/i18n";
-import { SECTIONS } from "@/lib/sections";
+import { SITE_URL } from "@/lib/site";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const STATIC = ["", "/videos", "/preachings", "/teachings", "/podcasts", "/bible-stories", "/about", "/support", "/contact", "/privacy", "/terms", "/legal"];
 
-// Une entree par langue, chacune declarant ses equivalents (hreflang).
-const entries = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
+// Une entree par page et par langue, avec les alternates hreflang.
+const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
   LOCALES.map((l) => ({
-    url: `${SITE}/${l}${path}`, lastModified,
-    alternates: { languages: Object.fromEntries(LOCALES.map((x) => [x, `${SITE}/${x}${path}`])) },
+    url: `${SITE_URL}/${l}${path}`,
+    ...(lastModified ? { lastModified } : {}),
+    alternates: { languages: Object.fromEntries(LOCALES.map((x) => [x, `${SITE_URL}/${x}${path}`])) },
   }));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const paths = ["", "/videos", "/shows", ...SECTIONS.map((s) => `/${s.slug}`), "/about", "/support", "/privacy", "/terms"];
-  const out = paths.flatMap((p) => entries(p));
+  const entries: MetadataRoute.Sitemap = STATIC.flatMap((p) => entry(p));
   try {
-    const r = await fetch(`${API_URL}/api/v1/contents?limit=100`, { next: { revalidate: 3600 } });
-    if (r.ok) {
-      const { items } = (await r.json()) as { items: { slug: string; published_at: string | null }[] };
-      for (const i of items) out.push(...entries(`/videos/${i.slug}`, i.published_at ?? undefined));
+    for (let offset = 0, total = 1; offset < total && offset < 1000; offset += 100) {
+      const r = await fetch(`${API_URL}/api/v1/contents?limit=100&offset=${offset}`, { next: { revalidate: 3600 } });
+      if (!r.ok) break;
+      const page = (await r.json()) as { items: { slug: string; published_at: string | null }[]; total: number };
+      total = page.total;
+      for (const i of page.items) entries.push(...entry(`/videos/${i.slug}`, i.published_at ?? undefined));
     }
-    const sr = await fetch(`${API_URL}/api/v1/shows`, { next: { revalidate: 3600 } });
-    if (sr.ok) for (const sh of (await sr.json()) as { slug: string }[]) out.push(...entries(`/shows/${sh.slug}`));
-  } catch { /* API indisponible : sitemap statique uniquement */ }
-  return out;
+  } catch { /* sitemap statique seulement si l'API est indisponible */ }
+  return entries;
 }

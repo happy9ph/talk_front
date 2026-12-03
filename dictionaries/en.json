@@ -1,204 +1,29 @@
 {
-  "meta": {
-    "title": "Talk The Talk",
-    "description": "A digital Christian media: sermons, teachings, podcasts and Bible stories."
+  "meta": { "title": "Talk The Talk", "description": "A digital Christian media: sermons, teachings, podcasts and Bible stories." },
+  "a11y": { "skip": "Skip to content", "mainNav": "Main navigation", "menu": "Menu", "loading": "Loading…", "prev": "Previous", "next": "Next", "goTo": "Go to slide", "carousel": "Featured content", "scrollLeft": "Scroll left", "scrollRight": "Scroll right" },
+  "nav": { "home": "Home", "videos": "Videos", "preachings": "Sermons", "teachings": "Teachings", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "about": "About", "contact": "Contact", "support": "Support Us", "search": "Search" },
+  "home": { "watch": "Watch", "featured": "Featured", "formatsTitle": "Explore by format", "formatsText": "Sermons, teachings, podcasts and Bible stories: choose where to start.", "latest": "Latest videos", "preachings": "Sermons to discover", "teachings": "Teachings", "podcasts": "Podcasts", "bibleStories": "Bible Stories", "seeAll": "See all", "categoriesTitle": "Browse by topic", "supportTitle": "Support the mission", "supportText": "Talk The Talk exists thanks to those who believe in this mission.", "supportCta": "Learn more", "heroFallbackTitle": "Come and listen.", "heroFallbackText": "Sermons, teachings, podcasts and Bible stories, in French, English and Kiswahili.", "heroAbout": "Discover Talk The Talk" },
+  "formats": {
+    "preachings": { "title": "Sermons", "text": "Messages to nourish faith and light up everyday life." },
+    "teachings": { "title": "Teachings", "text": "Series to understand the Word and grow step by step." },
+    "podcasts": { "title": "Podcasts", "text": "Conversations and series to listen to or watch." },
+    "bibleStories": { "title": "Bible Stories", "text": "Short Bible stories, each with its reference." }
   },
-  "nav": {
-    "home": "Home",
-    "videos": "Videos",
-    "preachings": "Sermons",
-    "teachings": "Teachings",
-    "podcasts": "Podcasts",
-    "bibleStories": "Bible Stories",
-    "about": "About",
-    "support": "Support Us",
-    "search": "Search",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "shows": "Shows",
-    "more": "More"
-  },
-  "home": {
-    "watch": "Watch",
-    "featured": "Featured",
-    "seeAll": "See all",
-    "supportTitle": "Support the mission",
-    "supportText": "Talk The Talk exists thanks to those who believe in this mission.",
-    "supportCta": "Learn more",
-    "heroFallbackTitle": "Come and listen.",
-    "heroFallbackText": "Sermons, teachings, podcasts and Bible stories, in French, English and Kiswahili.",
-    "missionTitle": "A message open to everyone",
-    "missionText": "Talk The Talk brings together sermons, teachings, podcasts and Bible stories to help you grow in faith, wherever you are.",
-    "missionCta": "Discover the mission",
-    "newest": "Latest release",
-    "latestSide": "Latest videos",
-    "availableOn": "Talk The Talk is available on:"
-  },
-  "videos": {
-    "title": "Videos",
-    "searchPlaceholder": "Search videos",
-    "allTypes": "All types",
-    "allCategories": "All categories",
-    "filter": "Filter",
-    "results": "results",
-    "empty": "No content matches your search.",
-    "unavailable": "Content is temporarily unavailable. Please try again shortly.",
-    "previous": "Previous",
-    "next": "Next"
-  },
-  "types": {
-    "video": "Video",
-    "preaching": "Sermon",
-    "teaching": "Teaching",
-    "podcast": "Podcast",
-    "bible_story": "Bible Story",
-    "testimony": "Testimony"
-  },
-  "detail": {
-    "originalLanguage": "Original language",
-    "notTranslated": "Title and description are not translated: shown in the original language.",
-    "aiNotice": "Content created with the help of AI. It does not replace Scripture.",
-    "reference": "Bible reference",
-    "speakers": "Speakers",
-    "related": "You may also like",
-    "back": "Back to videos",
-    "subtitles": "Subtitles",
-    "show": "Show"
-  },
-  "about": {
-    "title": "About",
-    "mission": "Talk The Talk is a digital Christian media that makes sermons, teachings, podcasts and Bible stories accessible.",
-    "founded": "Founded by Viens et Viens Church",
-    "contact": "Contact: coming soon."
-  },
-  "support": {
-    "title": "Support Us",
-    "text": "Ways to support the mission will be announced here once validated. Thank you for your interest."
-  },
-  "footer": {
-    "rights": "All rights reserved.",
-    "founded": "Founded by Viens et Viens Church",
-    "explore": "Explore",
-    "legal": "Legal"
-  },
-  "lang": {
-    "label": "Language"
-  },
-  "a11y": {
-    "skip": "Skip to content",
-    "menu": "Menu",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "mainNav": "Main navigation",
-    "searchLabel": "Search the site",
-    "openSearch": "Open search",
-    "closeSearch": "Close search"
-  },
-  "sections": {
-    "preaching": {
-      "title": "Sermons",
-      "description": "Messages to nourish and encourage your faith."
-    },
-    "teaching": {
-      "title": "Teachings",
-      "description": "Bible teachings to deepen your understanding of the Word."
-    },
-    "podcast": {
-      "title": "Podcasts",
-      "description": "Conversations and reflections to listen to wherever you are."
-    },
-    "bible_story": {
-      "title": "Bible Stories",
-      "description": "Bible narratives told to be understood and remembered."
-    }
-  },
-  "search": {
-    "title": "Search",
-    "prompt": "Enter a keyword to search all content.",
-    "resultsFor": "Results for"
-  },
-  "errors": {
-    "notFoundTitle": "Page not found",
-    "notFoundText": "This page does not exist or is no longer available.",
-    "backHome": "Back to home",
-    "errorTitle": "Something went wrong",
-    "errorText": "This page cannot be displayed right now.",
-    "retry": "Try again"
-  },
+  "videos": { "title": "Videos", "intro": "The whole Talk The Talk library: search, filter and watch.", "searchPlaceholder": "Search videos", "allTypes": "All types", "allCategories": "All categories", "sortLabel": "Sort", "sortRecent": "Most recent", "sortFeatured": "Talk The Talk selection", "sortOldest": "Oldest", "filter": "Filter", "reset": "Reset", "results": "results", "empty": "No content matches your search.", "unavailable": "Content is temporarily unavailable. Please try again shortly.", "previous": "Previous", "next": "Next", "speaker": "Speaker" },
+  "types": { "video": "Video", "preaching": "Sermon", "teaching": "Teaching", "podcast": "Podcast", "bible_story": "Bible Story", "testimony": "Testimony" },
+  "detail": { "originalLanguage": "Original language", "notTranslated": "Title and description are not translated: shown in the original language.", "aiNotice": "Content created with the help of AI. It does not replace Scripture.", "aiBadge": "AI", "reference": "Bible reference", "speakers": "Speakers", "related": "You may also like", "back": "Back to videos", "subtitles": "Subtitles", "share": "Share", "shareCopied": "Link copied", "noVideo": "The video is not available right now." },
+  "bible": { "notice": "When a piece of content uses AI-generated elements, this is shown on its page. Illustrations and narrations do not replace the text of Scripture." },
+  "about": { "title": "About", "missionTitle": "Our mission", "mission": "Talk The Talk is a digital Christian media that makes sermons, teachings, podcasts and Bible stories accessible.", "foundedTitle": "Our founding church", "founded": "Founded by Viens et Viens Church", "contactTitle": "Get in touch", "contact": "A question, an idea, a partnership? Write to us." },
+  "contact": { "title": "Contact", "intro": "A question, a suggestion or a partnership proposal? We will get back to you as soon as possible.", "emailLabel": "Email address", "pending": "Contact details will be published here soon.", "partnersTitle": "Sponsors and partners", "partnersText": "Organisation, foundation or church: let's talk about a production or support partnership." },
+  "support": { "title": "Support Us", "subtitle": "Talk The Talk is a digital Christian media. Your support helps us produce, translate and share content that is accessible to everyone.", "whyTitle": "What your support makes possible", "why1Title": "Produce", "why1Text": "Create and publish quality sermons, teachings, podcasts and Bible stories.", "why2Title": "Translate", "why2Text": "Make content accessible in French, English and Kiswahili.", "why3Title": "Sustain", "why3Text": "Keep the platform, its hosting and the site's security running.", "independenceTitle": "Editorial independence", "independenceText": "Funding is separate from editorial validation: support gives no control over published content. Sponsored content, where it exists, is clearly identified.", "partnersTitle": "Sponsors and partners", "partnersText": "Do you represent an organisation, a foundation or a church? Let's talk about a production or support partnership.", "partnersCta": "Contact us" },
+  "donate": { "title": "Make a donation", "previewTitle": "Preview: donations are not open yet", "previewText": "Payment methods will be enabled after legal and financial validation. No payment can be made at the moment.", "frequency": "Frequency", "once": "One time", "monthly": "Monthly", "amount": "Amount", "custom": "Other", "customLabel": "Custom amount", "method": "Payment method", "card": "Bank card", "mobile": "Mobile money", "bank": "Bank transfer", "summary": "Your support", "perMonth": "per month", "cta": "Continue to secure payment", "ctaDisabled": "Coming soon", "invalidAmount": "Enter a valid amount (between 1 and 100,000).", "redirectNote": "You will be redirected to a secure payment page. Talk The Talk does not collect or store your payment details." },
   "legal": {
-    "provisional": "Provisional version, to be validated by the project owner before final publication.",
-    "privacy": {
-      "title": "Privacy Policy",
-      "sections": [
-        {
-          "h": "Data collected",
-          "p": "The site has no user accounts or sign-up forms. We do not directly collect personal data."
-        },
-        {
-          "h": "Cookies and storage",
-          "p": "The site sets a single functional cookie, “ttt_lang”, which remembers your language for one year. No advertising cookies or analytics tools are used at this time."
-        },
-        {
-          "h": "YouTube videos",
-          "p": "Videos are embedded from YouTube in enhanced privacy mode (youtube-nocookie.com). When you play a video, YouTube may process data under its own policy."
-        },
-        {
-          "h": "Hosting",
-          "p": "The site is hosted by Vercel and its data interface by Render. Their servers may log technical data (IP address, browser) for security and operational reasons."
-        },
-        {
-          "h": "Contact",
-          "p": "Contact details will be added here."
-        }
-      ]
-    },
-    "terms": {
-      "title": "Terms of Use",
-      "sections": [
-        {
-          "h": "Purpose",
-          "p": "Talk The Talk is a digital Christian media offering sermons, teachings, podcasts and Bible stories."
-        },
-        {
-          "h": "Content",
-          "p": "Content (videos, texts, visuals) belongs to its authors or to Talk The Talk. Reproduction requires prior permission."
-        },
-        {
-          "h": "AI-assisted content",
-          "p": "Some content may be created with the help of AI and is then labeled as such. It does not replace Scripture."
-        },
-        {
-          "h": "Liability",
-          "p": "Content is provided for information and edification. Talk The Talk strives for accuracy but does not guarantee completeness."
-        },
-        {
-          "h": "Foundation",
-          "p": "Founded by Viens et Viens Church."
-        }
-      ]
-    }
+    "provisional": "Provisional version: this text must be legally validated before launch.",
+    "privacy": { "title": "Privacy policy", "intro": "This page provisionally describes the data processed by the site at this stage of its development. No user accounts, advertising or audience-measurement tools are active at the moment.", "cookiesTitle": "Language preference", "cookiesText": "The site stores your language choice in a functional cookie (ttt_lang) valid for one year. It is not used for advertising.", "youtubeTitle": "YouTube videos", "youtubeText": "Videos are played through the embedded YouTube player in enhanced privacy mode. When you start a video, YouTube may collect data under its own terms and privacy policy.", "hostingTitle": "Hosting and technical logs", "hostingText": "The site and its API are hosted by technical providers that may keep technical logs (IP address, date, requested page) to ensure the security and proper operation of the service.", "contactTitle": "Questions", "contactText": "For any question about your data, please use the Contact page." },
+    "terms": { "title": "Terms of use", "intro": "Provisional terms of use for the Talk The Talk site.", "contentTitle": "Content", "contentText": "Content (videos, texts, images) remains the property of its authors and rights holders. It is provided for personal use; any reproduction or redistribution requires prior authorisation.", "youtubeTitle": "Playback through YouTube", "youtubeText": "Videos are delivered through YouTube: their playback is subject to YouTube's terms of service.", "liabilityTitle": "Liability", "liabilityText": "Content is offered for information and spiritual purposes. We strive to check its accuracy but cannot guarantee the absence of errors or service interruptions." },
+    "notice": { "title": "Legal notice", "publisherTitle": "Publisher", "publisherText": "Talk The Talk is an initiative of Viens et Viens Church. Full legal information (name, address, publication director) will be added after validation.", "hostingTitle": "Hosting", "hostingText": "Hosting information to be completed.", "ipTitle": "Intellectual property", "ipText": "The trademarks, logos and content shown are protected. Any unauthorised use is prohibited." }
   },
-  "hero": {
-    "share": "Share",
-    "copied": "Link copied",
-    "prev": "Previous item",
-    "next": "Next item",
-    "goTo": "Go to item",
-    "pause": "Pause auto-advance",
-    "play": "Resume auto-advance",
-    "languages": "Available languages",
-    "subtitles": "Subtitles"
-  },
-  "rail": {
-    "prev": "Scroll left",
-    "next": "Scroll right"
-  },
-  "shows": {
-    "title": "Our shows",
-    "description": "Series to follow a theme, a teacher or a journey, episode after episode.",
-    "video": "video",
-    "videos": "videos",
-    "empty": "Shows are coming soon.",
-    "back": "All shows"
-  }
+  "footer": { "tagline": "A digital Christian media, in French, English and Kiswahili.", "rights": "All rights reserved.", "founded": "Founded by Viens et Viens Church", "explore": "Explore", "organisation": "Talk The Talk", "legalTitle": "Legal", "privacy": "Privacy", "terms": "Terms of use", "notice": "Legal notice" },
+  "errors": { "title": "Something went wrong", "text": "The content could not be loaded. Please try again shortly.", "retry": "Try again", "notFoundTitle": "Page not found", "notFoundText": "The page you requested does not exist or has been moved.", "home": "Back to home" },
+  "lang": { "label": "Language" }
 }
