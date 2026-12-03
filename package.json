@@ -2,26 +2,7 @@
   "name": "talk_front",
   "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "npm run typecheck && npm run check",
-    "typecheck": "tsc --noEmit",
-    "check": "node scripts/check-repo.mjs"
-  },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
-  },
-  "devDependencies": {
-    "@types/node": "^22.10.5",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "typescript": "5.7.3"
-  },
-  "engines": {
-    "node": ">=20.9.0"
-  }
+  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "lint": "tsc --noEmit" },
+  "dependencies": { "next": "^15.5.9", "react": "^19.2.3", "react-dom": "^19.2.3" },
+  "devDependencies": { "@types/node": "22.10.5", "@types/react": "^19", "@types/react-dom": "^19", "typescript": "5.7.3" }
 }

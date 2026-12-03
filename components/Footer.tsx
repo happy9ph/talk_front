@@ -1,32 +1,39 @@
 import Link from "next/link";
-import { SECTIONS } from "@/lib/sections";
+import Logo from "./Logo";
 import type { Dict, Locale } from "@/lib/i18n";
 
 export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
-  const n = dict.nav;
+  const n = dict.nav, f = dict.footer;
+  const col = (title: string, items: { href: string; label: string }[]) => (
+    <div>
+      <h2>{title}</h2>
+      <ul>{items.map((i) => <li key={i.href}><Link href={i.href}>{i.label}</Link></li>)}</ul>
+    </div>
+  );
   return (
     <footer className="site">
       <div className="container">
-        <div className="fgrid">
+        <div className="cols">
           <div>
-            <strong className="brand">Talk <span>The Talk</span></strong>
-            <p className="fsmall">{dict.meta.description}</p>
+            <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo size={48} /> <span className="wm">Talk <span>The Talk</span></span></Link>
+            <p className="tagline">{f.tagline}</p>
           </div>
-          <nav aria-label={dict.footer.explore}>
-            <h2>{dict.footer.explore}</h2>
-            <Link href={`/${lang}/videos`}>{n.videos}</Link>
-            <Link href={`/${lang}/shows`}>{n.shows}</Link>
-            {SECTIONS.map((s) => <Link key={s.slug} href={`/${lang}/${s.slug}`}>{n[s.navKey]}</Link>)}
-            <Link href={`/${lang}/about`}>{n.about}</Link>
-            <Link href={`/${lang}/support`}>{n.support}</Link>
-          </nav>
-          <nav aria-label={dict.footer.legal}>
-            <h2>{dict.footer.legal}</h2>
-            <Link href={`/${lang}/privacy`}>{n.privacy}</Link>
-            <Link href={`/${lang}/terms`}>{n.terms}</Link>
-          </nav>
+          {col(f.explore, [
+            { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
+            { href: `/${lang}/teachings`, label: n.teachings }, { href: `/${lang}/podcasts`, label: n.podcasts },
+            { href: `/${lang}/bible-stories`, label: n.bibleStories },
+          ])}
+          {col(f.organisation, [
+            { href: `/${lang}/about`, label: n.about }, { href: `/${lang}/support`, label: n.support }, { href: `/${lang}/contact`, label: n.contact },
+          ])}
+          {col(f.legalTitle, [
+            { href: `/${lang}/privacy`, label: f.privacy }, { href: `/${lang}/terms`, label: f.terms }, { href: `/${lang}/legal`, label: f.notice },
+          ])}
         </div>
-        <p className="fsmall fbottom">© {new Date().getFullYear()} Talk The Talk · {dict.footer.founded} · {dict.footer.rights}</p>
+        <div className="bottom">
+          <span>© {new Date().getFullYear()} Talk The Talk. {f.rights}</span>
+          <span>{f.founded}</span>
+        </div>
       </div>
     </footer>
   );

@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LegalPage from "@/components/LegalPage";
 import { getDict, isLocale } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/seo";
+import { pageAlternates } from "@/lib/seo";
 
 type P = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang } = await params;
-  return isLocale(lang) ? pageMetadata(lang, { title: getDict(lang).legal.terms.title, path: "/terms" }) : {};
+  if (!isLocale(lang)) return {};
+  return { title: getDict(lang).legal.terms.title, alternates: pageAlternates(lang, "/terms") };
 }
 
 export default async function Page({ params }: P) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
-  return <LegalPage doc={d.legal.terms} dict={d} />;
+  const l = d.legal.terms;
+  return <LegalPage title={l.title} intro={l.intro} provisional={d.legal.provisional} sections={[{ title: l.contentTitle, text: l.contentText }, { title: l.youtubeTitle, text: l.youtubeText }, { title: l.liabilityTitle, text: l.liabilityText }]} />;
 }

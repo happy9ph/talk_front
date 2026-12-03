@@ -1,101 +1,85 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import LangSwitcher from "./LangSwitcher";
+import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import SearchForm from "./SearchForm";
-import { SECTIONS } from "@/lib/sections";
-import type { Dict, Locale } from "@/lib/i18n";
+import { LOCALES, LOCALE_NAMES, type Dict, type Locale } from "@/lib/i18n";
 
 export default function Header({ lang, dict }: { lang: Locale; dict: Dict }) {
   const pathname = usePathname() ?? `/${lang}`;
-  const [drawer, setDrawer] = useState(false);
-  const [search, setSearch] = useState(false);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLElement>(null);
-  const n = dict.nav;
-
-  const links = [
-    { href: `/${lang}`, label: n.home, exact: true },
-    { href: `/${lang}/videos`, label: n.videos },
-    { href: `/${lang}/shows`, label: n.shows },
-    ...SECTIONS.map((s) => ({ href: `/${lang}/${s.slug}`, label: n[s.navKey] })),
-    { href: `/${lang}/about`, label: n.about, drawerOnly: true },
-  ];
-  const isCurrent = (l: { href: string; exact?: boolean }) => (l.exact ? pathname === l.href : pathname === l.href || pathname.startsWith(`${l.href}/`));
-
-  useEffect(() => { setDrawer(false); setSearch(false); }, [pathname]);
+  const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  useEffect(() => { setOpen(false); setSearchOpen(false); }, [pathname]);
   useEffect(() => {
-    if (!search) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSearch(false);
+    if (!open && !searchOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setSearchOpen(false); } };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [search]);
-  useEffect(() => {
-    if (!drawer) return;
-    document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
-    return () => { document.body.style.overflow = ""; };
-  }, [drawer]);
+  }, [open, searchOpen]);
 
-  // Echap ferme ; Tab reste dans le tiroir (piege a focus minimal).
-  function onDrawerKey(e: React.KeyboardEvent) {
-    if (e.key === "Escape") { setDrawer(false); return; }
-    if (e.key !== "Tab" || !drawerRef.current) return;
-    const f = drawerRef.current.querySelectorAll<HTMLElement>("a[href], button, input, summary");
-    if (!f.length) return;
-    const first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
+  const rest = pathname.replace(new RegExp(`^/${lang}`), "");
+  const n = dict.nav;
+  const links = [
+    { href: `/${lang}`, label: n.home },
+    { href: `/${lang}/videos`, label: n.videos },
+    { href: `/${lang}/preachings`, label: n.preachings },
+    { href: `/${lang}/teachings`, label: n.teachings },
+    { href: `/${lang}/podcasts`, label: n.podcasts },
+    { href: `/${lang}/bible-stories`, label: n.bibleStories },
+    { href: `/${lang}/about`, label: n.about },
+  ];
+  const isActive = (href: string) => (href === `/${lang}` ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
 
-  const renderLinks = (list: typeof links) => list.map((l) => <Link key={l.href} href={l.href} aria-current={isCurrent(l) ? "page" : undefined}>{l.label}</Link>);
-  const navLinks = renderLinks(links.filter((l) => !("drawerOnly" in l)));  // barre du haut : sans « A propos » (dans le tiroir et le pied de page)
-  const drawerLinks = renderLinks(links);
-
+  const searchIcon = <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>;
   return (
-    <>
     <header className="site">
       <div className="container bar">
-        <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo /><span>Talk <b>The Talk</b></span></Link>
-        <nav className="main" aria-label={dict.a11y.mainNav}>{navLinks}</nav>
+        <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk">
+          <Logo size={44} /> <span className="wm">Talk <span>The Talk</span></span>
+        </Link>
+        <div className="nav-wrap" id="site-nav" data-open={open}>
+          <nav className="main" aria-label={dict.a11y.mainNav}>
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</Link>
+            ))}
+          </nav>
+          <form className="search" role="search" action={`/${lang}/videos`} method="get">
+            <input type="search" name="q" placeholder={n.search} aria-label={n.search} maxLength={100} />
+            <button type="submit" aria-label={n.search}>{searchIcon}</button>
+          </form>
+          <Link href={`/${lang}/support`} className="btn drawer-only">{n.support}</Link>
+        </div>
         <div className="actions">
-          <button type="button" className="icon-btn" aria-expanded={search} aria-controls="searchbar"
-            aria-label={search ? dict.a11y.closeSearch : dict.a11y.openSearch} onClick={() => setSearch((v) => !v)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">{search ? <path d="M6 6l12 12M18 6L6 18" /> : <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>}</svg>
-          </button>
-          <div className="lang-desktop"><LangSwitcher lang={lang} label={dict.lang.label} variant="menu" /></div>
-          <Link href={`/${lang}/support`} className="btn sm support-btn">{n.support}</Link>
-          <button type="button" className="icon-btn burger" aria-expanded={drawer} aria-controls="drawer" aria-label={dict.a11y.openMenu} onClick={() => setDrawer(true)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <button type="button" className="search-toggle" aria-expanded={searchOpen} aria-controls="site-search" aria-label={n.search} onClick={() => setSearchOpen((v) => !v)}>{searchIcon}</button>
+          <Link href={`/${lang}/support`} className="btn sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 2.6 5 6 5c2 0 3.4 1.1 4 2.2h4C14.600 6.100 16 5 18 5c3.400 0 5 3.600 3.600 6.800C19.500 16.400 12 21 12 21Z" /></svg>
+            {n.support}
+          </Link>
+          <div className="lang" role="group" aria-label={dict.lang.label}>
+            {LOCALES.map((l) => (
+              <a key={l} href={`/${l}${rest}`} hrefLang={l} lang={l} title={LOCALE_NAMES[l]} aria-current={l === lang ? "true" : undefined}
+                 onClick={() => { document.cookie = `ttt_lang=${l}; path=/; max-age=31536000; samesite=lax`; }}>
+                {l.toUpperCase()}
+              </a>
+            ))}
+          </div>
+          <button type="button" className="toggle" aria-expanded={open} aria-controls="site-nav" aria-label={dict.a11y.menu} onClick={() => setOpen((v) => !v)}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
           </button>
         </div>
       </div>
-      {search && (
-        <div id="searchbar" className="searchbar"><div className="container"><SearchForm lang={lang} dict={dict} autoFocus /></div></div>
+      {searchOpen && (
+        <div className="searchbar" id="site-search">
+          <div className="container">
+            <form className="search" role="search" action={`/${lang}/videos`} method="get">
+              <input type="search" name="q" placeholder={dict.videos.searchPlaceholder} aria-label={n.search} maxLength={100} autoFocus />
+              <button type="submit" aria-label={n.search}>{searchIcon}</button>
+            </form>
+          </div>
+        </div>
       )}
     </header>
-    {drawer && (
-      <>
-        <div className="scrim" onClick={() => setDrawer(false)} aria-hidden="true" />
-        <aside id="drawer" ref={drawerRef} className="drawer" role="dialog" aria-modal="true" aria-label={dict.a11y.menu} onKeyDown={onDrawerKey}>
-          <div className="drawer-head">
-            <span className="brand"><Logo /><span>Talk <b>The Talk</b></span></span>
-            <button ref={closeRef} type="button" className="icon-btn" aria-label={dict.a11y.closeMenu} onClick={() => setDrawer(false)}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
-          </div>
-          <SearchForm lang={lang} dict={dict} />
-          <nav aria-label={dict.a11y.mainNav}>{navLinks}</nav>
-          <Link href={`/${lang}/support`} className="btn block">{n.support}</Link>
-          <div className="drawer-foot">
-            <LangSwitcher lang={lang} label={dict.lang.label} variant="pills" />
-            <div className="legal"><Link href={`/${lang}/privacy`}>{n.privacy}</Link><Link href={`/${lang}/terms`}>{n.terms}</Link></div>
-          </div>
-        </aside>
-      </>
-    )}
-    </>
   );
 }
