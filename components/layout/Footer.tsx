@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Logo from "./Logo";
+import Logo from "@/components/ui/Logo";
 import type { Dict, Locale } from "@/lib/i18n";
 
 export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
@@ -11,28 +11,29 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
     </div>
   );
   return (
-    <footer className="site">
+    <footer className="site-footer">
       <div className="container">
         <div className="cols">
           <div>
-            <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo size={48} /> <span className="wm">Talk <span>The Talk</span></span></Link>
+            <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo size={44} /> <span className="wm">Talk <span>The Talk</span></span></Link>
             <p className="tagline">{f.tagline}</p>
           </div>
           {col(f.explore, [
             { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
             { href: `/${lang}/teachings`, label: n.teachings }, { href: `/${lang}/podcasts`, label: n.podcasts },
-            { href: `/${lang}/bible-stories`, label: n.bibleStories },
+            { href: `/${lang}/bible-stories`, label: n.bibleStories }, { href: `/${lang}/search`, label: n.search },
           ])}
           {col(f.organisation, [
             { href: `/${lang}/about`, label: n.about }, { href: `/${lang}/support`, label: n.support }, { href: `/${lang}/contact`, label: n.contact },
           ])}
           {col(f.legalTitle, [
-            { href: `/${lang}/privacy`, label: f.privacy }, { href: `/${lang}/terms`, label: f.terms }, { href: `/${lang}/legal`, label: f.notice },
+            { href: `/${lang}/privacy`, label: f.privacy }, { href: `/${lang}/terms`, label: f.terms },
+            { href: `/${lang}/cookies`, label: f.cookies }, { href: `/${lang}/legal`, label: f.notice },
           ])}
         </div>
         <div className="bottom">
           <span>© {new Date().getFullYear()} Talk The Talk. {f.rights}</span>
-          <span>{f.founded}</span>
+          <span className="founded">{f.founded}</span>
         </div>
       </div>
     </footer>

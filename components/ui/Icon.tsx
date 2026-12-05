@@ -1,0 +1,40 @@
+import type { ContentType } from "@/lib/types/content";
+
+// Jeu d'icones SVG traits (decoratives : aria-hidden). Un seul fichier pour eviter une dependance d'icones.
+const PATHS = {
+  play: <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none" />,
+  search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  chevronLeft: <path d="m15 6-6 6 6 6" />,
+  chevronRight: <path d="m9 6 6 6-6 6" />,
+  arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  share: <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />,
+  heart: <path d="M12 20s-7-4.4-9-8.8C1.7 8.3 3.3 5 6.4 5c1.9 0 3.1 1 3.9 2h3.4c.8-1 2-2 3.9-2 3.1 0 4.7 3.3 3.4 6.2C19 15.6 12 20 12 20Z" />,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
+  clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>,
+  check: <path d="m5 12 5 5 9-10" />,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
+  sparkle: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />,
+  pray: <path d="M12 3c-1 2-3 5-3 9v6l-4 3M12 3c1 2 3 5 3 9v6l4 3M12 3v15" />,
+  users: <><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6" /></>,
+  video: <><rect x="2" y="5" width="14" height="14" rx="2.5" /><path d="m16 10 6-3.5v11L16 14" /></>,
+  preaching: <><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>,
+  teaching: <path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z" />,
+  podcast: <><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="2" y="15" width="5" height="6" rx="2" /><rect x="17" y="15" width="5" height="6" rx="2" /></>,
+  "bible-story": <><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Z" /><path d="M12 7v6M9 10h6" /></>,
+} as const;
+
+export type IconName = keyof typeof PATHS;
+export const typeIcon = (t: ContentType): IconName => t;
+
+export default function Icon({ name, size = 20, strokeWidth = 1.9, className }: { name: IconName; size?: number; strokeWidth?: number; className?: string }) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth}
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+      {PATHS[name]}
+    </svg>
+  );
+}
