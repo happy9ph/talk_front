@@ -1,55 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import DonationForm from "@/components/DonationForm";
-import { getDict, isLocale } from "@/lib/i18n";
-import { pageAlternates } from "@/lib/seo";
-import { DONATIONS_ENABLED, DONATION_CURRENCY, DONATION_URL } from "@/lib/site";
+import PageHero from "@/components/content/PageHero";
+import Icon, { type IconName } from "@/components/ui/Icon";
+import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 
-type P = { params: Promise<{ lang: string }> };
-
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const s = getDict(lang).support;
-  return { title: s.title, description: s.subtitle, alternates: pageAlternates(lang, "/support") };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const m = await metaLang(params);
+  return m ? pageMetadata(m.lang, "/support", m.d.support.title, m.d.support.subtitle) : {};
 }
 
-export default async function Page({ params }: P) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const d = getDict(lang);
+// Aucune fonctionnalite de paiement ni coordonnee bancaire : les moyens de soutien sont en attente de validation.
+export default async function SupportPage({ params }: LangParams) {
+  const { lang, d } = await resolveLang(params);
   const s = d.support;
-  const why = [{ t: s.why1Title, x: s.why1Text }, { t: s.why2Title, x: s.why2Text }, { t: s.why3Title, x: s.why3Text }];
+  const why = [[s.why1Title, s.why1Text], [s.why2Title, s.why2Text], [s.why3Title, s.why3Text]];
+  const ways: [IconName, string, string][] = [["pray", s.way1Title, s.way1Text], ["share", s.way2Title, s.way2Text], ["users", s.way3Title, s.way3Text]];
   return (
     <>
-      <section className="page-hero dark">
-        <div className="container">
-          <p className="eyebrow">Talk The Talk</p>
-          <h1>{s.title}</h1>
-          <p>{s.subtitle}</p>
-        </div>
-      </section>
+      <PageHero eyebrow="Talk The Talk" title={s.title} intro={s.subtitle} />
       <section className="block">
-        <div className="container split">
-          <div>
-            <h2>{s.whyTitle}</h2>
-            <div className="why">
-              {why.map((w, i) => (
-                <div className="item" key={w.t}><span className="num" aria-hidden="true">{i + 1}</span><div><h3>{w.t}</h3><p>{w.x}</p></div></div>
-              ))}
-            </div>
-          </div>
-          <DonationForm lang={lang} dict={d} enabled={DONATIONS_ENABLED} donationUrl={DONATION_URL} currency={DONATION_CURRENCY} />
+        <div className="container">
+          <div className="section-heading"><div><h2>{s.whyTitle}</h2></div></div>
+          <ol className="why">
+            {why.map(([t, x], i) => <li key={t}><span className="num" aria-hidden="true">{i + 1}</span><div><h3>{t}</h3><p>{x}</p></div></li>)}
+          </ol>
         </div>
       </section>
       <section className="block alt">
-        <div className="container"><div className="prose"><h2 style={{ marginTop: 0 }}>{s.independenceTitle}</h2><p>{s.independenceText}</p></div></div>
-      </section>
-      <section className="dark support-band">
         <div className="container">
-          <h2>{s.partnersTitle}</h2><p>{s.partnersText}</p>
-          <Link className="btn light" href={`/${lang}/contact`}>{s.partnersCta}</Link>
+          <div className="section-heading"><div><h2>{s.waysTitle}</h2></div></div>
+          <p className="notice" role="note">{s.waysPending}</p>
+          <ul className="values">
+            {ways.map(([icon, t, x]) => <li key={t}><span className="format-icon"><Icon name={icon} size={22} /></span><h3>{t}</h3><p>{x}</p></li>)}
+          </ul>
+        </div>
+      </section>
+      <section className="block">
+        <div className="container prose"><h2>{s.independenceTitle}</h2><p>{s.independenceText}</p></div>
+      </section>
+      <section className="block dark cta-row">
+        <div className="container cta-inner">
+          <div><h2>{s.way3Title}</h2><p>{s.way3Text}</p></div>
+          <Link className="btn light" href={`/${lang}/contact`}><Icon name="mail" size={16} />{s.contactCta}</Link>
         </div>
       </section>
     </>

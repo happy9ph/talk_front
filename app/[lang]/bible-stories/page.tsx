@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import CatalogPage, { type SearchParams } from "@/components/CatalogPage";
-import { getDict, isLocale } from "@/lib/i18n";
-import { pageAlternates } from "@/lib/seo";
+import CatalogSection from "@/components/content/CatalogSection";
+import PageHero from "@/components/content/PageHero";
+import Icon from "@/components/ui/Icon";
+import { contentService } from "@/lib/services";
+import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 
-type P = { params: Promise<{ lang: string }>; searchParams: Promise<SearchParams> };
-
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const f = getDict(lang).formats.bibleStories;
-  return { title: f.title, description: f.text, alternates: pageAlternates(lang, "/bible-stories") };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const m = await metaLang(params);
+  return m ? pageMetadata(m.lang, "/bible-stories", m.d.bibleStories.title, m.d.bibleStories.intro) : {};
 }
 
-export default async function Page({ params, searchParams }: P) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const d = getDict(lang);
-  return <CatalogPage lang={lang} dict={d} path="/bible-stories" title={d.formats.bibleStories.title} intro={d.formats.bibleStories.text} fixedType="bible_story" notice={d.bible.notice} sp={await searchParams} />;
+export default async function BibleStoriesPage({ params }: LangParams) {
+  const { lang, d } = await resolveLang(params);
+  const [items, categories] = await Promise.all([contentService.listAll(lang, "bible-story"), contentService.getCategories(lang)]);
+  return (
+    <>
+      <PageHero eyebrow="Talk The Talk" title={d.bibleStories.title} intro={d.bibleStories.intro} compact>
+        <p className="ai-callout" role="note"><Icon name="sparkle" size={18} /> <span>{d.bibleStories.aiNotice}</span></p>
+      </PageHero>
+      <CatalogSection title={d.bibleStories.catalog} lang={lang} dict={d} items={items} categories={categories}
+        filters={["category", "language"]} variant="story" />
+    </>
+  );
 }

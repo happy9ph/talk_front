@@ -1,124 +1,150 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import HeroCarousel, { type Slide } from "@/components/HeroCarousel";
-import Logo from "@/components/Logo";
-import Section from "@/components/Section";
-import { formatDuration, getCategories, getHero, listContents } from "@/lib/api";
-import { getDict, isLocale } from "@/lib/i18n";
-import { typeHref } from "@/lib/routes";
+import Thumb from "@/components/content/Thumb";
+import ContentCard from "@/components/content/ContentCard";
+import HeroCarousel, { type Slide } from "@/components/media/HeroCarousel";
+import ContentRail from "@/components/sections/ContentRail";
+import FeaturedContent from "@/components/sections/FeaturedContent";
+import SupportBanner from "@/components/sections/SupportBanner";
+import Icon from "@/components/ui/Icon";
+import Logo from "@/components/ui/Logo";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { contentHref } from "@/lib/routes";
+import { contentService } from "@/lib/services";
+import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
+import { formatDate, formatDurationLong } from "@/lib/utils/format";
+import { fmt } from "@/lib/utils/text";
 
-const svg = (size: number, children: React.ReactNode) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
-);
-const ICONS = {
-  preachings: (s: number) => svg(s, <><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>),
-  teachings: (s: number) => svg(s, <path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z" />),
-  podcasts: (s: number) => svg(s, <><path d="M4 15v-3a8 8 0 0 1 16 0v3" /><rect x="2" y="15" width="5" height="6" rx="2" /><rect x="17" y="15" width="5" height="6" rx="2" /></>),
-  bibleStories: (s: number) => svg(s, <><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3V3Z" /><path d="M9 7h6" /></>),
-};
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const m = await metaLang(params);
+  return m ? pageMetadata(m.lang, "", undefined, m.d.meta.description) : {};
+}
 
-export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const d = getDict(lang);
-  const [hero, latest, featured, preach, teach, pod, bible, cats] = await Promise.all([
-    getHero(lang), listContents(lang, { limit: 4 }), listContents(lang, { sort: "featured", limit: 8 }),
-    listContents(lang, { type: "preaching", limit: 8 }), listContents(lang, { type: "teaching", limit: 8 }),
-    listContents(lang, { type: "podcast", limit: 8 }), listContents(lang, { type: "bible_story", limit: 8 }), getCategories(lang),
+export default async function Home({ params }: LangParams) {
+  const { lang, d } = await resolveLang(params);
+  const [home, all, series, speakers] = await Promise.all([
+    contentService.getHome(lang), contentService.listAll(lang), contentService.getPodcastSeries(lang), contentService.getSpeakers(lang),
   ]);
-  const types = d.types as Record<string, string>;
-  const slides: Slide[] = (hero ?? []).map((h) => ({
-    slug: h.slug, title: h.title, description: h.description.slice(0, 220), image: h.thumbnail_url,
-    tag: types[h.content_type] ?? h.content_type, duration: formatDuration(h.duration_seconds),
+  const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
+  const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
+  const latest = all.filter((c) => c.type !== "podcast").slice(0, 5);
+  const slides: Slide[] = home.hero.map((c) => ({
+    slug: c.slug, href: contentHref(lang, c.slug), title: c.title, description: c.description, kicker: d.types[c.type],
+    meta: [c.speaker ? spk[c.speaker] : c.bibleReference, formatDate(c.publishedAt, lang, "long"), formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · "),
+    visual: <Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} priority showDuration={false} />,
   }));
-  const formats = [
-    { key: "preachings", href: `/${lang}/preachings`, cls: "p1" }, { key: "teachings", href: `/${lang}/teachings`, cls: "p2" },
-    { key: "podcasts", href: `/${lang}/podcasts`, cls: "p3" }, { key: "bibleStories", href: `/${lang}/bible-stories`, cls: "p4" },
-  ] as const;
+
   return (
     <>
-      <h1 className="sr-only">{d.meta.title}</h1>
-      <section className="home-hero">
-        <div className="container grid">
-          {slides.length > 0 ? (
-            <HeroCarousel slides={slides} lang={lang} labels={{ region: d.a11y.carousel, watch: d.home.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo }} />
-          ) : (
-            <div className="carousel brand-panel">
-              <div className="inner">
-                <Logo size={96} />
-                <h2>{d.home.heroFallbackTitle}</h2>
-                <p>{d.home.heroFallbackText}</p>
-                <div className="tags" style={{ gap: 12 }}>
-                  <Link className="btn" href={`/${lang}/videos`}>▶ {d.home.watch}</Link>
-                  <Link className="btn ghost" href={`/${lang}/about`}>{d.home.heroAbout}</Link>
-                </div>
-              </div>
-            </div>
-          )}
-          <aside className="side">
-            {(latest?.items.length ?? 0) > 0 && (
-              <div className="panel">
-                <h2>{d.home.latest}</h2>
-                <ul className="mini">
-                  {latest!.items.slice(0, 4).map((c) => (
-                    <li key={c.id}>
-                      <Link className="mini-item" href={`/${lang}/videos/${c.slug}`}>
-                        <span className="mi-img">
-                          {c.thumbnail_url && /* eslint-disable-next-line @next/next/no-img-element */ <img src={c.thumbnail_url} alt="" loading="lazy" />}
-                          {c.duration_seconds ? <span className="dur">{formatDuration(c.duration_seconds)}</span> : null}
-                        </span>
-                        <span className="mi-t"><strong>{c.title}</strong><small>{types[c.content_type] ?? c.content_type}</small></span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <div className="panel cta">
-              <h2>{d.home.supportTitle}</h2>
-              <p>{d.home.supportText}</p>
-              <Link className="btn light sm" href={`/${lang}/support`}>{d.nav.support}</Link>
-            </div>
+      <h1 className="sr-only">Talk The Talk — {d.home.missionTitle}</h1>
+
+      {/* Hero editorial (sombre) + dernieres publications */}
+      <section className="home-hero dark">
+        <div className="container home-hero-grid">
+          <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: d.home.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo }} />
+          <aside className="latest-panel" aria-labelledby="latest-title">
+            <h2 id="latest-title">{d.home.latestTitle}</h2>
+            <ol>
+              {latest.map((c) => (
+                <li key={c.id}>
+                  <Link href={contentHref(lang, c.slug)} className="latest-item">
+                    <span className="latest-thumb"><Thumb c={c} typeLabel={d.types[c.type]} /></span>
+                    <span><strong>{c.title}</strong><small>{d.types[c.type]} · {formatDate(c.publishedAt, lang)}</small></span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <Link href={`/${lang}/videos`} className="see-all">{d.home.seeAll} <Icon name="arrowRight" size={16} /></Link>
           </aside>
         </div>
       </section>
 
+      {/* Formats */}
       <section className="block">
         <div className="container">
-          <div className="head"><div><h2>{d.home.formatsTitle}</h2><p className="meta" style={{ margin: "6px 0 0" }}>{d.home.formatsText}</p></div></div>
-          <div className="posters">
-            {formats.map((f) => (
-              <Link key={f.key} href={f.href} className={`poster ${f.cls}`}>
-                <span className="bg" aria-hidden="true">{ICONS[f.key](190)}</span>
-                <span className="pi">{ICONS[f.key](26)}</span>
-                <span><h3>{d.formats[f.key].title}</h3><p>{d.formats[f.key].text}</p><span className="go">{d.home.seeAll} →</span></span>
+          <div className="formats">
+            {([
+              ["preaching", "preachings", d.home.preachings, d.home.preachingsText],
+              ["teaching", "teachings", d.home.teachings, d.home.teachingsText],
+              ["podcast", "podcasts", d.home.podcasts, d.home.podcastsText],
+              ["bible-story", "bible-stories", d.home.bibleStories, d.home.bibleStoriesText],
+            ] as const).map(([type, path, title, text]) => (
+              <Link key={type} href={`/${lang}/${path}`} className="format">
+                <span className="format-icon"><Icon name={type} size={24} /></span>
+                <span className="format-text"><strong>{title}</strong><small>{text}</small></span>
+                <Icon name="arrowRight" size={18} className="format-go" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <Section alt title={d.videos.sortFeatured} href={`/${lang}/videos?sort=featured`} items={featured?.items ?? []} lang={lang} dict={d} />
-      <Section dark title={d.home.preachings} href={typeHref(lang, "preaching")} items={preach?.items ?? []} lang={lang} dict={d} />
-      <Section title={d.home.teachings} href={typeHref(lang, "teaching")} items={teach?.items ?? []} lang={lang} dict={d} />
-      <Section alt title={d.home.podcasts} href={typeHref(lang, "podcast")} items={pod?.items ?? []} lang={lang} dict={d} />
-      <Section dark title={d.home.bibleStories} href={typeHref(lang, "bible_story")} items={bible?.items ?? []} lang={lang} dict={d} />
+      {home.featured && <FeaturedContent c={home.featured} lang={lang} dict={d} eyebrow={d.home.featuredEyebrow} speakerName={home.featured.speaker ? spk[home.featured.speaker] : undefined} />}
 
-      {cats && cats.length > 0 && (
-        <section className="block">
-          <div className="container">
-            <div className="head"><h2>{d.home.categoriesTitle}</h2></div>
-            <div className="chips">{cats.map((c) => <Link key={c.slug} className="chip" href={`/${lang}/videos?category=${c.slug}`}>{c.name}</Link>)}</div>
-          </div>
-        </section>
-      )}
+      <ContentRail title={d.home.preachings} text={d.home.preachingsText} href={`/${lang}/preachings`} items={byType("preaching")} lang={lang} dict={d} speakers={spk} />
 
-      <section className="dark support-band">
+      <section className="block alt">
         <div className="container">
-          <h2>{d.home.supportTitle}</h2><p>{d.home.supportText}</p>
-          <Link className="btn light" href={`/${lang}/support`}>{d.home.supportCta}</Link>
+          <SectionHeading title={d.home.teachings} text={d.home.teachingsText} href={`/${lang}/teachings`} linkLabel={d.home.seeAll} />
+          <div className="cards three-up">{byType("teaching", 3).map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} speakerName={c.speaker ? spk[c.speaker] : undefined} />)}</div>
         </div>
       </section>
+
+      <section className="block">
+        <div className="container">
+          <SectionHeading title={d.home.podcasts} text={d.home.podcastsText} href={`/${lang}/podcasts`} linkLabel={d.home.seeAll} />
+          <div className="series-grid">
+            {series.map((s) => (
+              <article key={s.slug} className={`series-card tone-${s.tone}`}>
+                <div className="series-head">
+                  <span className="format-icon"><Icon name="podcast" size={22} /></span>
+                  <div><h3>{s.title}</h3><p>{fmt(d.podcasts.episodes, { count: s.episodes.length })}</p></div>
+                </div>
+                <p className="series-desc">{s.description}</p>
+                <ol className="episode-list">
+                  {s.episodes.slice(0, 3).map((e) => (
+                    <li key={e.id}><Link href={contentHref(lang, e.slug)}><span className="ep-n">{e.episode}</span><span>{e.title}</span><small>{formatDurationLong(e.durationSeconds)}</small></Link></li>
+                  ))}
+                </ol>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ContentRail tone="dark" title={d.home.bibleStories} text={d.home.bibleStoriesText} href={`/${lang}/bible-stories`} items={byType("bible-story")} lang={lang} dict={d} variant="story" />
+
+      {/* Selections editoriales */}
+      <section className="block">
+        <div className="container">
+          <SectionHeading title={d.home.selectionsTitle} text={d.home.selectionsText} />
+          <div className="collections">
+            {home.collections.map((col) => (
+              <article key={col.slug} className="collection">
+                <h3>{col.title}</h3>
+                <p>{col.description}</p>
+                <div className="rows compact">{col.items.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="row" />)}</div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Mission */}
+      <section className="block alt mission">
+        <div className="container mission-grid">
+          <Logo size={110} />
+          <div>
+            <p className="eyebrow">{d.home.missionEyebrow}</p>
+            <h2>{d.home.missionTitle}</h2>
+            <p className="lede">{d.home.missionText}</p>
+            <p className="founded-note">{d.footer.founded}</p>
+            <Link href={`/${lang}/about`} className="btn ghost">{d.home.missionCta}</Link>
+          </div>
+        </div>
+      </section>
+
+      <SupportBanner title={d.home.supportTitle} text={d.home.supportText} cta={d.home.supportCta} href={`/${lang}/support`} />
     </>
   );
 }
