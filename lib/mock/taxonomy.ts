@@ -46,9 +46,15 @@ export const MOCK_SERIES: { slug: string; title: LocalizedText; description: Loc
 ];
 
 // Emissions officielles (noms fournis par Talk The Talk). Les accroches et descriptions sont PROVISOIRES, a valider.
-export const MOCK_SHOWS: { slug: string; title: string; tagline: LocalizedText; description: LocalizedText; tone: number }[] = [
+// playlistId / videos : donnees OFFICIELLES (chaine YouTube « Talk the talk Podcast VVCL », @TalkthetalkPodcastVVCL),
+// fournies par Talk The Talk le 5 decembre 2026 et verifiees via oEmbed. Ce ne sont pas des donnees de demonstration.
+export const MOCK_SHOWS: {
+  slug: string; title: string; tagline: LocalizedText; description: LocalizedText; tone: number; category: string; schedule?: LocalizedText;
+  playlistId?: string; videos?: { youtubeId: string; title: string }[];
+}[] = [
   {
-    slug: "come-close-to-god", title: "Come Close to God", tone: 1,
+    slug: "come-close-to-god", title: "Come Close to God", tone: 1, category: "prayer",
+    playlistId: "PLPL-7jXiqStw", videos: [{ youtubeId: "KMVwUG03p7w", title: "Come Close to God with Sister Abigael" }],
     tagline: t("Prière, adoration et intimité avec Dieu", "Prayer, worship and intimacy with God", "Maombi, kuabudu na ukaribu na Mungu"),
     description: t(
       "Une émission pour apprendre à s'approcher de Dieu au quotidien, par la prière, l'adoration et la méditation de la Parole.",
@@ -57,7 +63,8 @@ export const MOCK_SHOWS: { slug: string; title: string; tagline: LocalizedText; 
     ),
   },
   {
-    slug: "do-it-anyway", title: "Do It Anyway", tone: 3,
+    slug: "do-it-anyway", title: "Do It Anyway", tone: 3, category: "hope",
+    playlistId: "PLO53BrQR1Tlg", videos: [{ youtubeId: "gtvLWngdXIg", title: "Do It Anyway: The Renewal of Intelligence with Bro Rodrigue" }],
     tagline: t("Persévérer et avancer dans la foi", "Persevering and moving forward in faith", "Kuvumilia na kusonga mbele katika imani"),
     description: t(
       "Des messages et des témoignages pour continuer à faire le bien et à croire, même quand c'est difficile.",
@@ -66,7 +73,8 @@ export const MOCK_SHOWS: { slug: string; title: string; tagline: LocalizedText; 
     ),
   },
   {
-    slug: "bridging-the-gap", title: "Bridging the Gap", tone: 2,
+    slug: "bridging-the-gap", title: "Bridging the Gap", tone: 2, category: "family",
+    playlistId: "PLOAzAeTcvJkY", videos: [{ youtubeId: "xGKadgEURZo", title: "Bridging the Gap with Papa Francis" }],
     tagline: t("Relier les générations et les cultures", "Connecting generations and cultures", "Kuunganisha vizazi na tamaduni"),
     description: t(
       "Une émission qui crée des ponts entre générations, familles et cultures autour de la foi.",

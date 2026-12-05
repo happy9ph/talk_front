@@ -9,3 +9,6 @@ export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 export const DEMO_YOUTUBE_ID = process.env.NEXT_PUBLIC_DEMO_YOUTUBE_ID || "GQI72THyO5I";
 /** Coordonnees de contact publiques : vides tant qu'elles ne sont pas validees. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+/** Chaine YouTube officielle (playlists des emissions). */
+export const CHANNEL_NAME = "Talk the talk Podcast VVCL";
+export const CHANNEL_URL = "https://www.youtube.com/@TalkthetalkPodcastVVCL";

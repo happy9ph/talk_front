@@ -46,7 +46,14 @@ export type Content = Omit<LocalizedContent, "title" | "description"> & { title:
 
 export type Category = { slug: string; name: string };
 export type Speaker = { slug: string; name: string; role: string; isDemo: boolean };
-export type Show = { slug: string; title: string; tagline: string; description: string; tone: number; image?: string; episodes: Content[] };
+/** Emission. `schedule` (horaire de diffusion) et `image`/`logo` restent vides tant que l'equipe ne les a pas fournis. */
+export type Show = {
+  slug: string; title: string; tagline: string; description: string; tone: number; category: Category;
+  schedule?: string; image?: string; logo?: string; episodes: Content[];
+  /** Playlist YouTube officielle de l'emission et ses videos (titres officiels). */
+  playlistId?: string; videos: OfficialVideo[];
+};
+export type OfficialVideo = { youtubeId: string; title: string };
 export type PodcastSeries = { slug: string; title: string; description: string; tone: number; episodes: Content[] };
 export type Collection = { slug: string; title: string; description: string; items: Content[] };
 
