@@ -1,12 +1,24 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Icon from "@/components/ui/Icon";
+import { getDict, localeFromPath } from "@/lib/i18n";
 
-// Le composant not-found ne recoit pas la langue : message volontairement trilingue, lien vers "/" (redirige selon la langue choisie).
+// not-found ne recoit pas les parametres : la langue est deduite du chemin.
 export default function NotFound() {
+  const lang = localeFromPath(usePathname() ?? "");
+  const e = getDict(lang).errors;
   return (
-    <div className="container detail" style={{ textAlign: "center", padding: "96px 20px" }}>
-      <p className="eyebrow">404</p>
-      <h1>Page introuvable · Page not found · Ukurasa haupatikani</h1>
-      <p style={{ marginTop: 24 }}><Link href="/" className="btn">Talk The Talk</Link></p>
-    </div>
+    <section className="not-found">
+      <div className="container">
+        <p className="nf-code" aria-hidden="true">404</p>
+        <h1>{e.notFoundTitle}</h1>
+        <p>{e.notFoundText}</p>
+        <div className="state-actions">
+          <Link href={`/${lang}`} className="btn">{e.home}</Link>
+          <Link href={`/${lang}/search`} className="btn ghost"><Icon name="search" size={16} />{e.search}</Link>
+        </div>
+      </div>
+    </section>
   );
 }

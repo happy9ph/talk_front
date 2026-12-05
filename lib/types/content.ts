@@ -1,0 +1,67 @@
+// Contrats de donnees frontend. Ces types decrivent ce que l'interface consomme, independamment de la source
+// (donnees de demonstration aujourd'hui, API FastAPI demain). Voir docs/API_CONTRACTS.md.
+
+export const LOCALES = ["fr", "en", "sw"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+/** Texte disponible dans les trois langues du site. */
+export type LocalizedText = Record<Locale, string>;
+
+export const CONTENT_TYPES = ["video", "preaching", "teaching", "podcast", "bible-story"] as const;
+export type ContentType = (typeof CONTENT_TYPES)[number];
+
+/** Contenu tel que la source le fournit (non resolu dans une langue). */
+export type LocalizedContent = {
+  id: string;
+  slug: string;
+  type: ContentType;
+  title: LocalizedText;
+  description: LocalizedText;
+  /** Image distante (miniature officielle). Absente : l'interface dessine une vignette graphique. */
+  thumbnail?: string;
+  /** Variante graphique de la vignette de remplacement (0-5). */
+  tone: number;
+  categories: string[];
+  /** Langue originale de la prise de parole ou de l'enregistrement. */
+  language: Locale;
+  subtitles?: Locale[];
+  durationSeconds?: number;
+  publishedAt: string;
+  speaker?: string;
+  youtubeId?: string;
+  audioUrl?: string;
+  series?: string;
+  episode?: number;
+  bibleReference?: string;
+  aiGenerated?: boolean;
+  featured?: boolean;
+  /** true pour toute donnee fictive : l'interface l'affiche clairement. */
+  isDemo: boolean;
+};
+
+/** Contenu resolu dans la langue d'affichage : c'est ce que recoivent les composants. */
+export type Content = Omit<LocalizedContent, "title" | "description"> & { title: string; description: string };
+
+export type Category = { slug: string; name: string };
+export type Speaker = { slug: string; name: string; role: string; isDemo: boolean };
+export type PodcastSeries = { slug: string; title: string; description: string; tone: number; episodes: Content[] };
+export type Collection = { slug: string; title: string; description: string; items: Content[] };
+
+export const SORTS = ["recent", "oldest", "title", "duration"] as const;
+export type SortKey = (typeof SORTS)[number];
+
+export type ContentQuery = {
+  q?: string;
+  type?: ContentType;
+  category?: string;
+  language?: Locale;
+  speaker?: string;
+  series?: string;
+  sort?: SortKey;
+  page?: number;
+  pageSize?: number;
+};
+
+export type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
+export type Paginated<T> = { items: T[]; pagination: Pagination };
+export type SearchResult = Paginated<Content> & { query: string; countsByType: Partial<Record<ContentType, number>> };

@@ -1,0 +1,71 @@
+// Implementation de DEMONSTRATION du ContentService : lit les donnees locales de lib/mock, sans reseau ni backend.
+import { MOCK_CONTENTS, MOCK_HOME } from "@/lib/mock/contents";
+import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
+import type { Content, ContentType, Locale, LocalizedContent } from "@/lib/types/content";
+import type { ContentService } from "./content-service";
+import { countByType, filterContents, queryContents, sortContents } from "./query";
+
+const resolve = (c: LocalizedContent, l: Locale): Content => ({ ...c, title: c.title[l], description: c.description[l] });
+const all = (l: Locale) => sortContents(MOCK_CONTENTS.map((c) => resolve(c, l)));
+const bySlugs = (l: Locale, slugs: string[]) =>
+  slugs.map((s) => MOCK_CONTENTS.find((c) => c.slug === s)).filter((c): c is LocalizedContent => !!c).map((c) => resolve(c, l));
+
+/** Termes supplementaires pour la recherche : noms des themes et des intervenants. */
+const searchExtra = (l: Locale) => (c: Content) => [
+  ...c.categories.map((slug) => MOCK_CATEGORIES.find((x) => x.slug === slug)?.name[l] ?? ""),
+  MOCK_SPEAKERS.find((s) => s.slug === c.speaker)?.name ?? "",
+];
+
+export const mockContentService: ContentService = {
+  async listAll(l, type?: ContentType) {
+    return type ? all(l).filter((c) => c.type === type) : all(l);
+  },
+  async list(l, query = {}) {
+    return queryContents(all(l), query, l, searchExtra(l));
+  },
+  async getBySlug(l, slug) {
+    const c = MOCK_CONTENTS.find((x) => x.slug === slug);
+    return c ? resolve(c, l) : null;
+  },
+  async getRelated(l, content, limit = 4) {
+    const others = all(l).filter((c) => c.id !== content.id);
+    const score = (c: Content) =>
+      (c.series && c.series === content.series ? 4 : 0) + (c.type === content.type ? 2 : 0) +
+      c.categories.filter((x) => content.categories.includes(x)).length;
+    return others.map((c) => ({ c, s: score(c) })).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.c);
+  },
+  async getCategories(l) {
+    return MOCK_CATEGORIES.map((c) => ({ slug: c.slug, name: c.name[l] }));
+  },
+  async getSpeakers(l) {
+    return MOCK_SPEAKERS.map((s) => ({ slug: s.slug, name: s.name, role: s.role[l], isDemo: true }));
+  },
+  async getPodcastSeries(l) {
+    return MOCK_SERIES.map((s) => ({
+      slug: s.slug, title: s.title[l], description: s.description[l], tone: s.tone,
+      episodes: all(l).filter((c) => c.series === s.slug).sort((a, b) => (a.episode ?? 0) - (b.episode ?? 0)),
+    }));
+  },
+  async getHome(l) {
+    return {
+      hero: bySlugs(l, MOCK_HOME.heroSlugs),
+      featured: bySlugs(l, [MOCK_HOME.featuredSlug])[0] ?? null,
+      collections: MOCK_HOME.collections.map((c) => ({ slug: c.slug, title: c.title[l], description: c.description[l], items: bySlugs(l, c.slugs) })),
+    };
+  },
+  async search(l, query) {
+    const q = query.q?.trim() ?? "";
+    const matched = filterContents(all(l), { q, category: query.category, language: query.language }, searchExtra(l));
+    const res = queryContents(matched, { ...query, q: undefined }, l);
+    return { ...res, query: q, countsByType: countByType(matched) };
+  },
+  async listSlugs() {
+    return MOCK_CONTENTS.map((c) => ({ slug: c.slug, publishedAt: c.publishedAt }));
+  },
+};
+
+/** Termes de recherche supplementaires, exposes pour la recherche cote client. */
+export const mockSearchIndex = (l: Locale) => {
+  const extra = searchExtra(l);
+  return Object.fromEntries(all(l).map((c) => [c.id, extra(c).join(" ")]));
+};

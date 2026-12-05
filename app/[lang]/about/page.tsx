@@ -1,33 +1,54 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getDict, isLocale } from "@/lib/i18n";
-import { pageAlternates } from "@/lib/seo";
+import PageHero from "@/components/content/PageHero";
+import Icon, { type IconName } from "@/components/ui/Icon";
+import Logo from "@/components/ui/Logo";
+import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 
-type P = { params: Promise<{ lang: string }> };
-
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const a = getDict(lang).about;
-  return { title: a.title, description: a.mission, alternates: pageAlternates(lang, "/about") };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const m = await metaLang(params);
+  return m ? pageMetadata(m.lang, "/about", m.d.about.title, m.d.about.intro) : {};
 }
 
-export default async function Page({ params }: P) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const d = getDict(lang);
+export default async function AboutPage({ params }: LangParams) {
+  const { lang, d } = await resolveLang(params);
   const a = d.about;
+  const values: [IconName, string, string][] = [
+    ["teaching", a.v1Title, a.v1Text], ["globe", a.v2Title, a.v2Text], ["sparkle", a.v3Title, a.v3Text], ["info", a.v4Title, a.v4Text],
+  ];
   return (
     <>
-      <section className="page-hero dark">
-        <div className="container"><p className="eyebrow">{a.founded}</p><h1>{a.title}</h1><p>{a.mission}</p></div>
+      <PageHero eyebrow={a.founded} title={a.title} intro={a.intro} />
+      <section className="block">
+        <div className="container mv-grid">
+          <div className="mv"><p className="eyebrow">{a.missionTitle}</p><p className="mv-text">{a.mission}</p></div>
+          <div className="mv"><p className="eyebrow">{a.visionTitle}</p><p className="mv-text">{a.vision}</p></div>
+        </div>
+      </section>
+      <section className="block alt">
+        <div className="container story-grid">
+          <div><h2>{a.storyTitle}</h2><p className="lede">{a.story}</p></div>
+          <div className="founder-card">
+            <Logo size={72} />
+            <h3>{a.foundedTitle}</h3>
+            <p className="founded-note">{d.footer.founded}</p>
+            <p>{a.foundedText}</p>
+          </div>
+        </div>
       </section>
       <section className="block">
-        <div className="container three">
-          <div className="tile"><h3>{a.missionTitle}</h3><p>{a.mission}</p></div>
-          <div className="tile"><h3>{a.foundedTitle}</h3><p>{a.founded}</p></div>
-          <div className="tile"><h3>{a.contactTitle}</h3><p>{a.contact}</p><p style={{ marginTop: 14 }}><Link className="btn sm" href={`/${lang}/contact`}>{d.nav.contact}</Link></p></div>
+        <div className="container">
+          <div className="section-heading"><div><h2>{a.valuesTitle}</h2></div></div>
+          <ul className="values">
+            {values.map(([icon, t, x]) => <li key={t}><span className="format-icon"><Icon name={icon} size={22} /></span><h3>{t}</h3><p>{x}</p></li>)}
+          </ul>
+          <p className="muted small-note">{a.teamPending}</p>
+        </div>
+      </section>
+      <section className="block dark cta-row">
+        <div className="container cta-inner">
+          <div><h2>{a.contactTitle}</h2><p>{a.contact}</p></div>
+          <Link className="btn light" href={`/${lang}/contact`}><Icon name="mail" size={16} />{a.contactCta}</Link>
         </div>
       </section>
     </>

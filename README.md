@@ -1,36 +1,75 @@
-# talk_front — site Talk The Talk
+# talk_front — Talk The Talk Web
 
-Next.js 15 (App Router) + TypeScript. Routes localisées `/fr`, `/en`, `/sw`.
-Consomme l'API `talk_back` via `NEXT_PUBLIC_API_URL` (jamais d'URL ni de clé codée en dur).
+Frontend du média chrétien **Talk The Talk** (fondé par Viens et Viens Church).
+Next.js 15 (App Router) · React 19 · TypeScript · CSS natif (design system centralisé). Trois langues : `fr`, `en`, `sw`.
+
+> **Version de démonstration.** Le site fonctionne sans backend ni réseau, avec des données fictives centralisées
+> et clairement signalées (bandeau, badges « Démo », `noindex`). Le raccordement à FastAPI fera l'objet d'une mission séparée.
+
+## Démarrer
 
 ```bash
-npm install
-cp .env.example .env.local
-npm run dev        # http://localhost:3000
-npm run build && npm start
+npm ci
+cp .env.example .env.local   # facultatif
+npm run dev                  # http://localhost:3000 -> redirige vers /fr, /en ou /sw
 ```
 
-## Pages
-Accueil (carrousel « À la une » alimenté par `/hero`, affiches des formats, rangées de contenus), Vidéos, Prédications,
-Enseignements, Podcasts, Bible Stories, détail/lecteur (YouTube nocookie, JSON-LD), À propos, Soutenir, Contact,
-Confidentialité, Conditions, Mentions légales, 404/erreur/chargement.
+| Script | Rôle |
+|---|---|
+| `npm run lint` | ESLint (next/core-web-vitals + TypeScript) puis `tsc --noEmit` |
+| `npm test` | Tests unitaires Vitest (recherche/filtres/tri/pagination, données, dictionnaires, validation) |
+| `npm run check` | Parité des dictionnaires et absence de secrets exposés |
+| `npm run build` | Build de production (toutes les pages pré-générées : 132 pages) |
+
+## Architecture
+
+```
+app/[lang]/            routes localisées (accueil, videos, videos/[slug], preachings, teachings, podcasts,
+                       bible-stories, search, about, support, contact, privacy, terms, cookies, legal, 404, error)
+components/
+  layout/              Header, Footer
+  navigation/          LanguageSwitcher, SearchBar
+  content/             ContentCard (3 variantes), Thumb, ContentExplorer, CatalogSection, PageHero, LegalPage
+  media/               VideoPlayer (façade YouTube), HeroCarousel, ShareButton
+  sections/            ContentRail, Rail, FeaturedContent, SupportBanner
+  search/              SearchView
+  forms/               ContactForm
+  ui/                  Icon, SectionHeading, Breadcrumbs, Pagination, States (Empty/Loading/Error), Logo
+lib/
+  types/content.ts     contrats de données (Content, Category, Speaker, PodcastSeries, Collection, Pagination...)
+  mock/                DONNÉES DE DÉMONSTRATION (contenus, thèmes, intervenants, séries, config éditoriale de l'accueil)
+  services/            interface ContentService, implémentation mock, fonctions pures query.ts, point d'entrée index.ts
+  api/                 client HTTP prêt pour FastAPI (non utilisé) — voir docs/API_CONTRACTS.md
+  i18n.ts, seo.ts, config.ts, routes.ts, utils/
+dictionaries/          fr.json, en.json, sw.json (mêmes clés, vérifiées par les tests)
+```
+
+- **Pages → services → données** : les pages n'importent jamais `lib/mock` ; elles passent par `contentService`.
+  Remplacer la source de données ne demande pas de réécrire les pages (voir `docs/API_CONTRACTS.md`).
+- **État d'interface dans l'URL** : recherche, filtres, tri et page (`?q=&category=&page=`) sont partageables
+  et conservés par le sélecteur de langue.
+- **i18n** : routes `/fr`, `/en`, `/sw` ; le middleware choisit la langue (cookie `ttt_lang` > Accept-Language > défaut configurable).
+  Toutes les chaînes d'interface sont dans `dictionaries/`.
 
 ## Design
-Mixed (sections claires + sombres) + accent vert, construit autour du logo Talk The Talk (`lib/logoData.ts`, blanc via CSS sur fond sombre).
-Palette provisoire dans `app/globals.css` : à confirmer avec la charte finale. L'identité d'EMCI TV n'est pas reprise.
+
+Direction **Mixed + Green** : espaces clairs (bibliothèques, formulaires, pages institutionnelles) et espaces sombres
+(hero, sélections, lecteur, Bible Stories). Le vert sert d'accent (boutons, état actif, indicateurs). Tokens (couleurs,
+typographie Fraunces/Inter, espacements, rayons, ombres, breakpoints) en tête de `app/globals.css`.
+Les vignettes des contenus de démonstration sont des compositions graphiques locales (aucune image tierce).
 
 ## Configuration (`.env.example`)
-- `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL` : API et URL publique (SEO, sitemap, canonical).
-- `NEXT_PUBLIC_CONTACT_EMAIL` : vide = « bientôt disponible » sur la page Contact.
-- **Dons désactivés par défaut** (Blueprint 4.9 / 12). Le formulaire n'est qu'un aperçu tant que `NEXT_PUBLIC_DONATIONS_ENABLED=true`
-  **et** `NEXT_PUBLIC_DONATION_URL` (https) ne sont pas fournis. Le site ne saisit ni ne stocke aucune donnée de paiement :
-  il redirige vers la page de paiement hébergée du prestataire. Un vrai checkout (montant imposé, webhooks, reçus) demandera
-  le choix du prestataire, une validation juridique/financière et un endpoint côté `talk_back`.
 
-## À valider avant lancement
-- Textes juridiques (`dictionaries/*.json`, section `legal`) : provisoires. Kiswahili : à faire relire par un locuteur natif.
-- Langue par défaut (`fr`) et règle de détection (cookie > Accept-Language > défaut).
-- Moyens de paiement affichés dans l'aperçu (carte, mobile money, virement) : à confirmer.
-- Pas d'émissions TV, de Live ni de grille : hors périmètre du lancement.
+`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL` (réservé, non utilisé),
+`NEXT_PUBLIC_DEMO_YOUTUBE_ID`, `NEXT_PUBLIC_CONTACT_EMAIL`. **Jamais de secret dans une variable `NEXT_PUBLIC_*`.**
 
-Déploiement : Vercel, variables `NEXT_PUBLIC_*` ci-dessus.
+## Hors périmètre de cette version
+
+Backend, authentification, paiements et dons en ligne, administration, publication par des partenaires,
+Live TV / émissions / grille de programmation.
+
+## À valider
+
+- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili par un locuteur natif.
+- Moyens de soutien autorisés, coordonnées de contact officielles, présentation de l'équipe.
+- Vidéo YouTube de démonstration (`NEXT_PUBLIC_DEMO_YOUTUBE_ID`).

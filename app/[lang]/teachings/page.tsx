@@ -1,21 +1,47 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import CatalogPage, { type SearchParams } from "@/components/CatalogPage";
-import { getDict, isLocale } from "@/lib/i18n";
-import { pageAlternates } from "@/lib/seo";
+import Link from "next/link";
+import CatalogSection from "@/components/content/CatalogSection";
+import ContentCard from "@/components/content/ContentCard";
+import PageHero from "@/components/content/PageHero";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { contentService } from "@/lib/services";
+import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 
-type P = { params: Promise<{ lang: string }>; searchParams: Promise<SearchParams> };
-
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const f = getDict(lang).formats.teachings;
-  return { title: f.title, description: f.text, alternates: pageAlternates(lang, "/teachings") };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const m = await metaLang(params);
+  return m ? pageMetadata(m.lang, "/teachings", m.d.teachings.title, m.d.teachings.intro) : {};
 }
 
-export default async function Page({ params, searchParams }: P) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const d = getDict(lang);
-  return <CatalogPage lang={lang} dict={d} path="/teachings" title={d.formats.teachings.title} intro={d.formats.teachings.text} fixedType="teaching" sp={await searchParams} />;
+export default async function TeachingsPage({ params }: LangParams) {
+  const { lang, d } = await resolveLang(params);
+  const [items, categories, speakers] = await Promise.all([
+    contentService.listAll(lang, "teaching"), contentService.getCategories(lang), contentService.getSpeakers(lang),
+  ]);
+  const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
+  // Selection : contenus mis en avant d'abord, puis les parcours d'initiation.
+  const selection = [...items.filter((c) => c.featured), ...items.filter((c) => !c.featured)].slice(0, 3);
+  const cats = categories.map((k) => ({ ...k, count: items.filter((c) => c.categories.includes(k.slug)).length })).filter((k) => k.count > 0);
+  return (
+    <>
+      <PageHero eyebrow="Talk The Talk" title={d.teachings.title} intro={d.teachings.intro} compact />
+      <section className="block">
+        <div className="container">
+          <SectionHeading title={d.teachings.selection} />
+          <div className="cards three-up">{selection.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} speakerName={c.speaker ? spk[c.speaker] : undefined} />)}</div>
+        </div>
+      </section>
+      <section className="block dark">
+        <div className="container">
+          <SectionHeading title={d.teachings.categoriesTitle} />
+          <ul className="theme-grid">
+            {cats.map((k) => (
+              <li key={k.slug}><Link href={`/${lang}/teachings?category=${k.slug}#catalog`}><strong>{k.name}</strong><small>{k.count}</small></Link></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <CatalogSection title={d.teachings.catalog} lang={lang} dict={d} items={items} categories={categories} speakers={speakers}
+        filters={["category", "speaker", "language"]} />
+    </>
+  );
 }

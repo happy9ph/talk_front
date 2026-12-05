@@ -1,8 +1,13 @@
-// Type de contenu (API) -> rubrique dediee du site. Les types sans rubrique retombent sur /videos.
-export const TYPE_PATH: Record<string, string> = {
-  preaching: "preachings",
-  teaching: "teachings",
-  podcast: "podcasts",
-  bible_story: "bible-stories",
+import type { ContentType, Locale } from "@/lib/types/content";
+
+// Rubrique de chaque type de contenu. Le detail de tout contenu est servi par /[lang]/videos/[slug].
+export const TYPE_SECTION: Record<ContentType, string> = {
+  video: "videos", preaching: "preachings", teaching: "teachings", podcast: "podcasts", "bible-story": "bible-stories",
 };
-export const typeHref = (lang: string, type: string) => `/${lang}/${TYPE_PATH[type] ?? "videos"}`;
+export const sectionHref = (lang: Locale, type: ContentType) => `/${lang}/${TYPE_SECTION[type]}`;
+export const contentHref = (lang: Locale, slug: string) => `/${lang}/videos/${slug}`;
+
+export const STATIC_PATHS = [
+  "", "/videos", "/preachings", "/teachings", "/podcasts", "/bible-stories", "/search",
+  "/about", "/support", "/contact", "/privacy", "/terms", "/cookies", "/legal",
+];

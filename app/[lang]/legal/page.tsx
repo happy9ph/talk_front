@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import LegalPage from "@/components/LegalPage";
-import { getDict, isLocale } from "@/lib/i18n";
-import { pageAlternates } from "@/lib/seo";
+import LegalPage from "@/components/content/LegalPage";
+import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 
-type P = { params: Promise<{ lang: string }> };
-
-export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  return { title: getDict(lang).legal.notice.title, alternates: pageAlternates(lang, "/legal") };
+export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
+  const m = await metaLang(params);
+  return m ? pageMetadata(m.lang, "/legal", m.d.legal.notice.title, m.d.legal.notice.intro) : {};
 }
 
-export default async function Page({ params }: P) {
-  const { lang } = await params;
-  if (!isLocale(lang)) notFound();
-  const d = getDict(lang);
-  const l = d.legal.notice;
-  return <LegalPage title={l.title} provisional={d.legal.provisional} sections={[{ title: l.publisherTitle, text: l.publisherText }, { title: l.hostingTitle, text: l.hostingText }, { title: l.ipTitle, text: l.ipText }]} />;
+export default async function Page({ params }: LangParams) {
+  const { d } = await resolveLang(params);
+  return <LegalPage block={d.legal.notice} provisional={d.legal.provisional} />;
 }
