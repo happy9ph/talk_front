@@ -1,15 +1,23 @@
 import type { ReactNode } from "react";
 
-// En-tete de page sombre (espaces immersifs du design "Mixed"). Les pages de contenu le gardent court.
-export default function PageHero({ eyebrow, title, intro, children, compact }: { eyebrow?: string; title: string; intro?: string; children?: ReactNode; compact?: boolean }) {
+export type HeroVariant = "catalog" | "preachings" | "teachings" | "podcasts" | "stories" | "about" | "support" | "quiet";
+
+// En-tete de page. Chaque rubrique a sa propre ambiance (fond, composition, typographie)
+// dans la meme famille de marque : bleu ardoise, IBM Plex, grille commune.
+export default function PageHero({ eyebrow, title, intro, children, variant = "quiet", aside }: {
+  eyebrow?: string; title: string; intro?: string; children?: ReactNode; variant?: HeroVariant; aside?: ReactNode; compact?: boolean;
+}) {
   return (
-    <section className={`page-hero dark${compact ? " compact" : ""}`}>
-      <div className="container">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
-        {intro && <p className="lede">{intro}</p>}
-        {children}
+    <section className={`page-hero ph-${variant}`}>
+      <div className="container ph-inner">
+        <div className="ph-text">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h1>{title}</h1>
+          {intro && <p className="lede">{intro}</p>}
+        </div>
+        {aside && <div className="ph-aside">{aside}</div>}
       </div>
+      {children && <div className="container ph-extra">{children}</div>}
     </section>
   );
 }

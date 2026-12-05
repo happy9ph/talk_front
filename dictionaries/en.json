@@ -30,11 +30,10 @@
     "contact": "Contact",
     "support": "Support Us",
     "search": "Search",
-    "shows": "Shows"
-  },
-  "lang": {
-    "label": "Language",
-    "switchTo": "View the site in"
+    "shows": "Shows",
+    "all": "All",
+    "formats": "Video formats",
+    "more": "More"
   },
   "lang": {
     "label": "Language",
@@ -42,11 +41,8 @@
   },
   "home": {
     "watch": "Watch",
-    "discover": "Discover",
-    "heroAbout": "Who we are",
     "featuredEyebrow": "Editor's pick",
     "latestTitle": "Latest videos",
-    "latestText": "The most recent releases across every format.",
     "preachings": "Sermons",
     "preachingsText": "Messages to strengthen faith and shed light on everyday life.",
     "teachings": "Teachings",
@@ -56,8 +52,6 @@
     "bibleStories": "Bible Stories",
     "bibleStoriesText": "Short Bible stories, each with its reference.",
     "seeAll": "See all",
-    "selectionsTitle": "Editorial selections",
-    "selectionsText": "Pathways curated by the Talk The Talk team.",
     "missionEyebrow": "Our mission",
     "missionTitle": "Speak the Word, and live it.",
     "missionText": "Talk The Talk brings together carefully chosen Christian content and makes it available in three languages, so that everyone can discover, understand and share the faith.",
@@ -65,22 +59,7 @@
     "supportTitle": "Support the mission",
     "supportText": "Talk The Talk grows thanks to those who believe in this mission.",
     "supportCta": "Ways to support us",
-    "nowLabel": "Featured",
-    "showsTitle": "Our shows",
-    "todayTitle": "New on Talk The Talk",
-    "promoLabel": "Information",
-    "promo1Title": "Has Talk The Talk touched you?",
-    "promo1Text": "Your testimony can strengthen someone's faith.",
-    "promo1Cta": "Send my testimony",
-    "promo2Title": "Three languages, one message",
-    "promo2Text": "Français, English, Kiswahili: switch the site's language at any time.",
-    "promo2Cta": "Explore the library",
-    "langBandTitle": "Talk The Talk, available in three languages",
-    "langBandText": "Content and interface are available in French, English and Kiswahili.",
-    "langBandCta": "Explore all videos",
-    "series": "Series",
-    "episodesShort": "{count} episodes",
-    "contents": "{count} items"
+    "showsTitle": "Our shows"
   },
   "catalog": {
     "searchPlaceholder": "Search a title, theme or passage…",

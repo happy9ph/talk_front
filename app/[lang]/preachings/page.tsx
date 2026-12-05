@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CatalogSection from "@/components/content/CatalogSection";
 import ContentCard from "@/components/content/ContentCard";
+import FormatNav from "@/components/navigation/FormatNav";
 import PageHero from "@/components/content/PageHero";
 import FeaturedContent from "@/components/sections/FeaturedContent";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -24,7 +25,9 @@ export default async function PreachingsPage({ params }: LangParams) {
   const pageSpeakers = speakers.filter((s) => items.some((c) => c.speaker === s.slug));
   return (
     <>
-      <PageHero title={d.preachings.title} intro={d.preachings.intro} compact />
+      <PageHero variant="preachings" title={d.preachings.title} intro={d.preachings.intro}>
+        <FormatNav lang={lang} d={d} current="preachings" />
+      </PageHero>
       {hero && <FeaturedContent c={hero} lang={lang} dict={d} eyebrow={d.home.featuredEyebrow} speakerName={hero.speaker ? spk[hero.speaker] : undefined} />}
       <section className="block">
         <div className="container split-2">

@@ -8,7 +8,7 @@ export default function Thumb({ c, typeLabel, demoLabel, aiLabel, priority, show
   c: Content; typeLabel: string; demoLabel?: string; aiLabel?: string; priority?: boolean; showDuration?: boolean; variant?: "card" | "hero";
 }) {
   return (
-    <div className={`thumb tone-${c.tone % 6} thumb-${variant}`}>
+    <div className={`thumb tone-${c.tone % 6} thumb-${variant} type-${c.type}`}>
       {c.thumbnail ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img src={c.thumbnail} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />

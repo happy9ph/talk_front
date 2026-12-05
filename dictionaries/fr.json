@@ -30,11 +30,10 @@
     "contact": "Contact",
     "support": "Soutenir",
     "search": "Rechercher",
-    "shows": "Émissions"
-  },
-  "lang": {
-    "label": "Langue",
-    "switchTo": "Afficher le site en"
+    "shows": "Émissions",
+    "all": "Tout",
+    "formats": "Formats vidéo",
+    "more": "Plus"
   },
   "lang": {
     "label": "Langue",
@@ -42,11 +41,8 @@
   },
   "home": {
     "watch": "Regarder",
-    "discover": "Découvrir",
-    "heroAbout": "Qui sommes-nous ?",
     "featuredEyebrow": "Sélection de la rédaction",
     "latestTitle": "Dernières vidéos",
-    "latestText": "Les publications les plus récentes, tous formats confondus.",
     "preachings": "Prédications",
     "preachingsText": "Des messages pour nourrir la foi et éclairer le quotidien.",
     "teachings": "Enseignements",
@@ -56,8 +52,6 @@
     "bibleStories": "Bible Stories",
     "bibleStoriesText": "Des histoires bibliques courtes, chacune avec sa référence.",
     "seeAll": "Tout voir",
-    "selectionsTitle": "Sélections éditoriales",
-    "selectionsText": "Des parcours composés par l'équipe Talk The Talk.",
     "missionEyebrow": "Notre mission",
     "missionTitle": "Dire la Parole, et la vivre.",
     "missionText": "Talk The Talk rassemble des contenus chrétiens choisis avec soin et les rend accessibles en trois langues, pour que chacun puisse découvrir, comprendre et partager la foi.",
@@ -65,22 +59,7 @@
     "supportTitle": "Soutenir la mission",
     "supportText": "Talk The Talk grandit grâce à celles et ceux qui croient en cette mission.",
     "supportCta": "Comment nous soutenir",
-    "nowLabel": "À la une",
-    "showsTitle": "Nos émissions",
-    "todayTitle": "Nouveautés sur Talk The Talk",
-    "promoLabel": "Informations",
-    "promo1Title": "Talk The Talk vous a touché ?",
-    "promo1Text": "Votre témoignage peut fortifier la foi de quelqu'un.",
-    "promo1Cta": "Envoyer mon témoignage",
-    "promo2Title": "Trois langues, un même message",
-    "promo2Text": "Français, English, Kiswahili : choisissez la langue du site à tout moment.",
-    "promo2Cta": "Explorer la bibliothèque",
-    "langBandTitle": "Talk The Talk, disponible en trois langues",
-    "langBandText": "Les contenus et l'interface sont proposés en français, en anglais et en kiswahili.",
-    "langBandCta": "Explorer toutes les vidéos",
-    "series": "Série",
-    "episodesShort": "{count} épisodes",
-    "contents": "{count} contenus"
+    "showsTitle": "Nos émissions"
   },
   "catalog": {
     "searchPlaceholder": "Rechercher un titre, un thème, un passage…",

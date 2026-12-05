@@ -8,16 +8,28 @@ import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import type { HeaderDict, Locale } from "@/lib/i18n";
 
+// En-tete volontairement court : 4 entrees. Predications, enseignements et Bible Stories sont regroupes
+// sous "Videos" (sous-navigation sur ces pages), le reste vit dans le menu mobile et le pied de page.
 export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict }) {
   const pathname = usePathname() ?? `/${lang}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const searchBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLDivElement>(null);
 
-  // Fermeture apres navigation.
-  useEffect(() => { setMenuOpen(false); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
 
-  // Menu mobile : Echap pour fermer, focus place dans le menu puis rendu au bouton, defilement de la page bloque.
+  useEffect(() => {
+    if (!searchOpen) return;
+    searchRef.current?.querySelector("input")?.focus();
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setSearchOpen(false); searchBtnRef.current?.focus(); } };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [searchOpen]);
+
+  // Menu mobile : Echap pour fermer, focus piege dans le menu puis rendu au bouton, defilement de la page bloque.
   useEffect(() => {
     if (!menuOpen) return;
     const drawer = drawerRef.current;
@@ -37,53 +49,67 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   }, [menuOpen]);
 
   const n = dict.nav;
+  const p = (s: string) => `/${lang}${s}`;
+  const under = (...paths: string[]) => paths.some((s) => pathname === p(s) || pathname.startsWith(`${p(s)}/`));
   const links = [
-    { href: `/${lang}/shows`, label: n.shows },
-    { href: `/${lang}/videos`, label: n.videos },
-    { href: `/${lang}/preachings`, label: n.preachings },
-    { href: `/${lang}/teachings`, label: n.teachings },
-    { href: `/${lang}/podcasts`, label: n.podcasts },
-    { href: `/${lang}/bible-stories`, label: n.bibleStories },
-    { href: `/${lang}/about`, label: n.about },
+    { href: p("/shows"), label: n.shows, active: under("/shows") },
+    { href: p("/videos"), label: n.videos, active: under("/videos", "/preachings", "/teachings", "/bible-stories") },
+    { href: p("/podcasts"), label: n.podcasts, active: under("/podcasts") },
+    { href: p("/about"), label: n.about, active: under("/about") },
   ];
-  const isActive = (href: string) => (href === `/${lang}` ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
+  const secondary = [
+    { href: p("/preachings"), label: n.preachings }, { href: p("/teachings"), label: n.teachings },
+    { href: p("/bible-stories"), label: n.bibleStories }, { href: p("/contact"), label: n.contact },
+  ];
 
   return (
     <header className="site-header">
       <div className="container bar">
-        <Link href={`/${lang}`} className="brand" aria-label={`Talk The Talk — ${n.home}`}>
-          <Logo size={40} /> <span className="wm">Talk <span>The Talk</span></span>
+        <Link href={p("")} className="brand" aria-label={`Talk The Talk — ${n.home}`}>
+          <Logo size={34} /> <span className="wm">Talk The Talk</span>
         </Link>
         <nav className="main-nav" aria-label={dict.a11y.mainNav}>
-          {links.map((l) => <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</Link>)}
+          {links.map((l) => <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}>{l.label}</Link>)}
         </nav>
         <div className="actions">
-          <div className="desktop-only header-searchbox"><SearchBar lang={lang} placeholder={n.search} label={n.search} /></div>
-          <div className="desktop-only"><LanguageSwitcher lang={lang} label={dict.lang.label} switchTo={dict.lang.switchTo} /></div>
-          <Link href={`/${lang}/support`} className="btn sm support-btn"><Icon name="heart" size={15} />{n.support}</Link>
-          <button ref={toggleRef} type="button" className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
-            aria-label={menuOpen ? dict.a11y.closeMenu : dict.a11y.menu} onClick={() => setMenuOpen((v) => !v)}>
-            <Icon name={menuOpen ? "close" : "menu"} size={21} strokeWidth={2.1} />
+          <button ref={searchBtnRef} type="button" className="icon-btn" aria-expanded={searchOpen} aria-controls="header-search"
+            aria-label={n.search} onClick={() => setSearchOpen((v) => !v)}>
+            <Icon name={searchOpen ? "close" : "search"} size={19} strokeWidth={2} />
           </button>
+          <div className="desktop-only"><LanguageSwitcher lang={lang} label={dict.lang.label} switchTo={dict.lang.switchTo} /></div>
+          <Link href={p("/support")} className="btn sm support-btn">{n.support}</Link>
+          <button ref={toggleRef} type="button" className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
+            aria-label={menuOpen ? dict.a11y.closeMenu : dict.a11y.menu} onClick={() => { setSearchOpen(false); setMenuOpen((v) => !v); }}>
+            <Icon name={menuOpen ? "close" : "menu"} size={21} strokeWidth={2} />
+          </button>
+        </div>
+      </div>
+
+      <div className="header-search" id="header-search" ref={searchRef} hidden={!searchOpen}>
+        <div className="container">
+          <SearchBar lang={lang} placeholder={dict.search.placeholder} label={n.search} onDone={() => setSearchOpen(false)} />
         </div>
       </div>
 
       <div className="mobile-menu" id="mobile-menu" ref={drawerRef} hidden={!menuOpen}>
         <div className="container">
-          <SearchBar lang={lang} placeholder={dict.search.placeholder} label={n.search} onDone={() => setMenuOpen(false)} />
           <nav aria-label={dict.a11y.mainNav}>
-            <ul>
-              {[{ href: `/${lang}`, label: n.home }, ...links].map((l) => (
-                <li key={l.href}><Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{l.label}</Link></li>
+            <ul className="mm-main">
+              {links.map((l) => (
+                <li key={l.href}><Link href={l.href} aria-current={l.active ? "page" : undefined} onClick={() => setMenuOpen(false)}>{l.label}</Link></li>
               ))}
-              <li><Link href={`/${lang}/contact`} onClick={() => setMenuOpen(false)}>{n.contact}</Link></li>
+            </ul>
+            <ul className="mm-secondary">
+              {secondary.map((l) => (
+                <li key={l.href}><Link href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={() => setMenuOpen(false)}>{l.label}</Link></li>
+              ))}
             </ul>
           </nav>
-          <Link href={`/${lang}/support`} className="btn btn-block" onClick={() => setMenuOpen(false)}><Icon name="heart" size={16} />{n.support}</Link>
           <div className="mobile-lang">
             <span>{dict.lang.label}</span>
             <LanguageSwitcher lang={lang} label={dict.lang.label} switchTo={dict.lang.switchTo} variant="list" />
           </div>
+          <Link href={p("/support")} className="btn btn-block" onClick={() => setMenuOpen(false)}>{n.support}</Link>
         </div>
       </div>
     </header>

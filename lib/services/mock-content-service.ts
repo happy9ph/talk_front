@@ -5,9 +5,12 @@ import type { Content, ContentType, Locale, LocalizedContent, Show } from "@/lib
 import type { ContentService } from "./content-service";
 import { countByType, filterContents, queryContents, sortContents } from "./query";
 
-const resolve = (c: LocalizedContent, l: Locale): Content => ({
-  ...c, title: c.title[l], description: c.description[l], showTitle: MOCK_SHOWS.find((s) => s.slug === c.show)?.title,
-});
+// Identite visuelle : un episode prend la couleur de son emission (ou de sa serie de podcasts).
+const resolve = (c: LocalizedContent, l: Locale): Content => {
+  const show = MOCK_SHOWS.find((s) => s.slug === c.show);
+  const series = MOCK_SERIES.find((s) => s.slug === c.series);
+  return { ...c, tone: show?.tone ?? series?.tone ?? c.tone, title: c.title[l], description: c.description[l], showTitle: show?.title };
+};
 const all = (l: Locale) => sortContents(MOCK_CONTENTS.map((c) => resolve(c, l)));
 const bySlugs = (l: Locale, slugs: string[]) =>
   slugs.map((s) => MOCK_CONTENTS.find((c) => c.slug === s)).filter((c): c is LocalizedContent => !!c).map((c) => resolve(c, l));

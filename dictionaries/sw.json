@@ -30,11 +30,10 @@
     "contact": "Mawasiliano",
     "support": "Tuunge Mkono",
     "search": "Tafuta",
-    "shows": "Vipindi"
-  },
-  "lang": {
-    "label": "Lugha",
-    "switchTo": "Tazama tovuti kwa"
+    "shows": "Vipindi",
+    "all": "Zote",
+    "formats": "Aina za video",
+    "more": "Zaidi"
   },
   "lang": {
     "label": "Lugha",
@@ -42,11 +41,8 @@
   },
   "home": {
     "watch": "Tazama",
-    "discover": "Gundua",
-    "heroAbout": "Sisi ni nani",
     "featuredEyebrow": "Chaguo la wahariri",
     "latestTitle": "Video mpya",
-    "latestText": "Machapisho mapya zaidi ya aina zote.",
     "preachings": "Mahubiri",
     "preachingsText": "Jumbe za kuimarisha imani na kuangaza maisha ya kila siku.",
     "teachings": "Mafundisho",
@@ -56,8 +52,6 @@
     "bibleStories": "Hadithi za Biblia",
     "bibleStoriesText": "Hadithi fupi za Biblia, kila moja na rejea yake.",
     "seeAll": "Tazama zote",
-    "selectionsTitle": "Uteuzi wa wahariri",
-    "selectionsText": "Mfululizo ulioandaliwa na timu ya Talk The Talk.",
     "missionEyebrow": "Dhamira yetu",
     "missionTitle": "Kulisema Neno, na kuliishi.",
     "missionText": "Talk The Talk inakusanya maudhui ya Kikristo yaliyochaguliwa kwa uangalifu na kuyafanya yapatikane kwa lugha tatu, ili kila mtu aweze kugundua, kuelewa na kushiriki imani.",
@@ -65,22 +59,7 @@
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk inakua kwa sababu ya wale wanaoamini huduma hii.",
     "supportCta": "Njia za kutuunga mkono",
-    "nowLabel": "Zilizochaguliwa",
-    "showsTitle": "Vipindi vyetu",
-    "todayTitle": "Mapya kwenye Talk The Talk",
-    "promoLabel": "Taarifa",
-    "promo1Title": "Je, Talk The Talk imekugusa?",
-    "promo1Text": "Ushuhuda wako unaweza kuimarisha imani ya mtu mwingine.",
-    "promo1Cta": "Tuma ushuhuda wangu",
-    "promo2Title": "Lugha tatu, ujumbe mmoja",
-    "promo2Text": "Français, English, Kiswahili: badilisha lugha ya tovuti wakati wowote.",
-    "promo2Cta": "Gundua maktaba",
-    "langBandTitle": "Talk The Talk, inapatikana kwa lugha tatu",
-    "langBandText": "Maudhui na tovuti vinapatikana kwa Kifaransa, Kiingereza na Kiswahili.",
-    "langBandCta": "Gundua video zote",
-    "series": "Mfululizo",
-    "episodesShort": "Vipindi {count}",
-    "contents": "Maudhui {count}"
+    "showsTitle": "Vipindi vyetu"
   },
   "catalog": {
     "searchPlaceholder": "Tafuta kichwa, mada au kifungu…",

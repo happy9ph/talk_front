@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, Inter } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Footer from "@/components/layout/Footer";
@@ -9,11 +9,13 @@ import { LOCALES, getDict, headerDict, isLocale } from "@/lib/i18n";
 import { DATA_SOURCE } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
-const condensed = Barlow_Condensed({ subsets: ["latin", "latin-ext"], weight: ["600", "700", "800"], variable: "--font-condensed", display: "swap" });
+// Une seule superfamille (IBM Plex) : sans pour l'interface, serif pour les titres editoriaux, condensed pour les surtitres et visuels.
+const sans = IBM_Plex_Sans({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], variable: "--font-plex-sans", display: "swap" });
+const serif = IBM_Plex_Serif({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], style: ["normal", "italic"], variable: "--font-plex-serif", display: "swap" });
+const condensed = IBM_Plex_Sans_Condensed({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-plex-condensed", display: "swap" });
 
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
-export const viewport: Viewport = { themeColor: "#0a130e", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#101826", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -34,7 +36,7 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
   return (
-    <html lang={lang} className={`${inter.variable} ${condensed.variable}`}>
+    <html lang={lang} className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
       <body>
         <a className="skip" href="#main">{d.a11y.skip}</a>
         {DATA_SOURCE === "mock" && <div className="demo-strip" role="note">{d.meta.demoNotice}</div>}
