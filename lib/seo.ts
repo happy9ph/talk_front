@@ -29,9 +29,9 @@ export function pageMetadata(lang: Locale, path: string, title: string | undefin
       ...(extra.openGraph ?? {}),
     },
     twitter: { card: "summary_large_image", title: title ?? APP_NAME, description },
-    // Mode demonstration : noindex sur chaque page, meme si une page redefinit ses metadonnees.
-    ...(DATA_SOURCE === "mock" ? { robots: { index: false, follow: true } } : {}),
     ...Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "openGraph")),
+    // Mode demonstration : noindex sur chaque page, place en dernier pour qu'aucune page ne puisse le lever.
+    ...(DATA_SOURCE === "mock" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

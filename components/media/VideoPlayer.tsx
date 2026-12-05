@@ -40,7 +40,7 @@ export default function VideoPlayer({ youtubeId, title, labels, poster }: { yout
 
   if (state === "error") {
     return (
-      <div className="player">
+      <div className="player is-error">
         {poster}
         <div className="player-overlay static" role="status">
           <span className="playbtn lg muted"><Icon name="info" size={28} /></span>

@@ -460,3 +460,11 @@ main:focus { outline: none; }
 @media (max-width: 520px) { .stories { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .card-story .card-title { font-size: .95rem; } }
 .player-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .player-actions .btn.ghost { color: #fff; }
+.player-overlay .playbtn { flex-shrink: 0; }
+.player.is-error .art-label, .player.is-error .art-icon { display: none; }
+.player.is-error .player-overlay { background: rgba(4, 8, 6, .62); }
+@media (max-width: 600px) {
+  .player.is-error .player-overlay { gap: 10px; padding: 14px; }
+  .player.is-error .playbtn { display: none; }
+  .player.is-error .player-note { font-size: .8rem; line-height: 1.4; }
+}
