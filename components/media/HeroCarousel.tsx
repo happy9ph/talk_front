@@ -9,7 +9,7 @@ type PlayerLabels = { play: string; note: string; unavailable: string; openOnYou
 type Labels = { region: string; watch: string; prev: string; next: string; goTo: string; player: PlayerLabels };
 
 // "A la une" : un programme a la fois, grand visuel + texte lisible a cote (jamais superpose a l'image).
-// La video est affichee directement (lecteur YouTube, sans lecture automatique).
+// La video s'affiche avec sa miniature officielle ; le lecteur YouTube se charge au clic.
 // Pas de rotation automatique : le visiteur choisit dans le sommaire numerote.
 export default function HeroCarousel({ slides, labels }: { slides: Slide[]; labels: Labels }) {
   const [i, setI] = useState(0);
@@ -20,7 +20,7 @@ export default function HeroCarousel({ slides, labels }: { slides: Slide[]; labe
       <div className="hero-stage">
         {s.youtubeId ? (
           <div className="hero-visual hero-video" key={s.slug}>
-            <VideoPlayer mode="direct" youtubeId={s.youtubeId} playlistId={s.playlistId} title={s.title} poster={s.visual} labels={labels.player} />
+            <VideoPlayer cover={!s.demoNote} youtubeId={s.youtubeId} playlistId={s.playlistId} title={s.title} poster={s.visual} labels={labels.player} />
           </div>
         ) : (
           <Link href={s.href} className="hero-visual" key={s.slug} tabIndex={-1} aria-hidden="true">

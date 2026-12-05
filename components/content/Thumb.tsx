@@ -1,4 +1,5 @@
-import { ytThumb } from "@/lib/utils/youtube";
+import YtImage from "@/components/media/YtImage";
+import { ytIdFromThumb, ytThumb } from "@/lib/utils/youtube";
 import type { Content } from "@/lib/types/content";
 import { formatDuration } from "@/lib/utils/format";
 
@@ -13,9 +14,9 @@ export default function Thumb({ c, typeLabel, demoLabel, aiLabel, priority, show
   const src = c.thumbnail ?? (!c.isDemo && c.youtubeId ? ytThumb(c.youtubeId) : undefined);
   return (
     <div className={`thumb tone-${c.tone % 6} thumb-${variant} type-${c.type}`}>
-      {src ? (
+      {src && ytIdFromThumb(src) ? <YtImage id={ytIdFromThumb(src)!} priority={priority} /> : src ? (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={src} className={src.includes("i.ytimg.com") ? "yt" : undefined} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
+        <img src={src} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
       ) : (
         <div className="tc" aria-hidden="true">
           <span className="tc-kicker">{c.showTitle ?? typeLabel}</span>

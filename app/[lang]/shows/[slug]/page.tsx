@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Thumb from "@/components/content/Thumb";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YtImage from "@/components/media/YtImage";
 import ShowArt from "@/components/shows/ShowArt";
 import ShowHeader from "@/components/shows/ShowHeader";
 import Icon from "@/components/ui/Icon";
@@ -10,7 +11,6 @@ import { getDict, isLocale } from "@/lib/i18n";
 import { contentHref } from "@/lib/routes";
 import { CHANNEL_NAME } from "@/lib/config";
 import { contentService } from "@/lib/services";
-import { ytThumb } from "@/lib/utils/youtube";
 import { pageMetadata } from "@/lib/seo";
 import { formatDate, formatDuration } from "@/lib/utils/format";
 import { fmt } from "@/lib/utils/text";
@@ -54,8 +54,7 @@ export default async function ShowPage({ params }: P) {
                       className="ep ep-official" target="_blank" rel="noopener noreferrer">
                       <span className="ep-thumb">
                         <span className="thumb">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img src={ytThumb(v.youtubeId)} className="yt" alt="" loading="lazy" decoding="async" />
+                          <YtImage id={v.youtubeId} />
                           <span className="thumb-badges"><span className="badge official">{d.shows.official}</span></span>
                         </span>
                       </span>
@@ -87,8 +86,8 @@ export default async function ShowPage({ params }: P) {
           <aside className="show-card-info" aria-label={show.title}>
             <div className="sci-media">
               {lead?.youtubeId ? (
-                <VideoPlayer mode="direct" youtubeId={lead.youtubeId} playlistId={officialLead ? show.playlistId : undefined} title={lead.title}
-                  poster={<ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
+                <VideoPlayer youtubeId={lead.youtubeId} cover={!!officialLead} playlistId={officialLead ? show.playlistId : undefined} title={lead.title}
+                  poster={officialLead ? <span className="thumb"><YtImage id={lead.youtubeId} priority /></span> : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
                   labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: lead.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry }} />
               ) : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
             </div>

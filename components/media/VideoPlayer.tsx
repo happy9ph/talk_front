@@ -11,12 +11,12 @@ type Labels = { play: string; note: string; unavailable: string; openOnYoutube: 
 // Apres le clic, le lecteur integre (youtube-nocookie) est surveille via son protocole postMessage :
 // si YouTube signale une erreur (video supprimee, privee, integration interdite) ou ne repond pas,
 // un etat de repli propre remplace le lecteur casse. Aucun telechargement ni rehebergement.
-// mode "direct" : le lecteur YouTube est affiche tout de suite (sans lecture automatique), comme sur une chaine.
-export default function VideoPlayer({ youtubeId, title, labels, poster, mode = "facade", playlistId }: {
-  youtubeId: string; title: string; labels: Labels; poster: React.ReactNode; mode?: "facade" | "direct"; playlistId?: string;
+// cover : l'affiche est la miniature officielle de la video. Elle reste visible tant que la video ne joue pas,
+// avec un simple bouton lecture (sans voile ni texte par-dessus l'image).
+export default function VideoPlayer({ youtubeId, title, labels, poster, cover = false, playlistId }: {
+  youtubeId: string; title: string; labels: Labels; poster: React.ReactNode; cover?: boolean; playlistId?: string;
 }) {
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">(mode === "direct" ? "loading" : "idle");
-  const [autoplay, setAutoplay] = useState(mode !== "direct");
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const frame = useRef<HTMLIFrameElement>(null);
   const id = encodeURIComponent(youtubeId);
 
@@ -50,7 +50,7 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, mode = "
           <span className="playbtn lg muted"><Icon name="info" size={28} /></span>
           <span className="player-note">{labels.unavailable}</span>
           <span className="player-actions">
-            <button type="button" className="btn sm" onClick={() => { setAutoplay(true); setState("loading"); }}>{labels.retry}</button>
+            <button type="button" className="btn sm" onClick={() => setState("loading")}>{labels.retry}</button>
             <a className="btn ghost sm" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">{labels.openOnYoutube}</a>
           </span>
         </div>
@@ -59,20 +59,20 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, mode = "
   }
 
   return (
-    <div className="player">
+    <div className={`player${cover ? " has-cover" : ""}`}>
       {state === "idle" ? (
-        <button type="button" className="player-facade" onClick={() => { setAutoplay(true); setState("loading"); }} aria-label={`${labels.play} : ${title}`}>
+        <button type="button" className="player-facade" onClick={() => setState("loading")} aria-label={`${labels.play} : ${title}`}>
           {poster}
           <span className="player-overlay">
             <span className="playbtn lg"><Icon name="play" size={30} /></span>
-            <span className="player-note">{labels.note}</span>
+            {cover ? <span className="sr-only">{labels.note}</span> : <span className="player-note">{labels.note}</span>}
           </span>
         </button>
       ) : (
         <iframe
           ref={frame}
           title={title}
-          src={`${ORIGIN}/embed/${id}?autoplay=${autoplay ? 1 : 0}${playlistId ? `&list=${encodeURIComponent(playlistId)}` : ""}&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin)}`}
+          src={`${ORIGIN}/embed/${id}?autoplay=1${playlistId ? `&list=${encodeURIComponent(playlistId)}` : ""}&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin)}`}
           allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"

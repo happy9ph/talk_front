@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
+import YtImage from "@/components/media/YtImage";
 import HeroCarousel, { type Slide } from "@/components/media/HeroCarousel";
 import Rail from "@/components/sections/Rail";
-import ShowArt from "@/components/shows/ShowArt";
 import ShowCard from "@/components/shows/ShowCard";
 import { CHANNEL_NAME, SLOGAN } from "@/lib/config";
 import Icon from "@/components/ui/Icon";
@@ -36,7 +36,7 @@ export default async function Home({ params }: LangParams) {
   const official: Slide[] = shows.filter((s) => s.videos.length).map((s) => ({
     slug: `show-${s.slug}`, href: `/${lang}/shows/${s.slug}`, title: s.videos[0].title, description: s.description, kicker: s.title,
     meta: [d.shows.official, CHANNEL_NAME].join(" · "), youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId,
-    visual: <ShowArt title={s.title} kicker={d.detail.show} tone={s.tone} image={s.image} ratio="wide" />,
+    visual: <span className="thumb"><YtImage id={s.videos[0].youtubeId} priority /></span>,
   }));
   const demoSlides: Slide[] = home.hero.map((c) => ({
     slug: c.slug, href: contentHref(lang, c.slug), title: c.title, description: c.description, kicker: c.showTitle ?? d.types[c.type],
