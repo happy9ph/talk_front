@@ -6,6 +6,7 @@ import LanguageSwitcher from "@/components/navigation/LanguageSwitcher";
 import SearchBar from "@/components/navigation/SearchBar";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
+import { SLOGAN } from "@/lib/config";
 import type { HeaderDict, Locale } from "@/lib/i18n";
 
 // En-tete volontairement court : 4 entrees. Predications, enseignements et Bible Stories sont regroupes
@@ -66,7 +67,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
     <header className="site-header">
       <div className="container bar">
         <Link href={p("")} className="brand" aria-label={`Talk The Talk — ${n.home}`}>
-          <Logo size={34} /> <span className="wm">Talk The Talk</span>
+          <Logo size={34} /> <span className="wm">Talk The Talk<small lang="en">{SLOGAN}</small></span>
         </Link>
         <nav className="main-nav" aria-label={dict.a11y.mainNav}>
           {links.map((l) => <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}>{l.label}</Link>)}

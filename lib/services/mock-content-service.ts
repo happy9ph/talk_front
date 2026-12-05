@@ -3,6 +3,7 @@ import { MOCK_CONTENTS, MOCK_HOME } from "@/lib/mock/contents";
 import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SHOWS, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
 import type { Content, ContentType, Locale, LocalizedContent, Show } from "@/lib/types/content";
 import type { ContentService } from "./content-service";
+import { ytThumb } from "@/lib/utils/youtube";
 import { countByType, filterContents, queryContents, sortContents } from "./query";
 
 // Identite visuelle : un episode prend la couleur de son emission (ou de sa serie de podcasts).
@@ -16,7 +17,11 @@ const bySlugs = (l: Locale, slugs: string[]) =>
   slugs.map((s) => MOCK_CONTENTS.find((c) => c.slug === s)).filter((c): c is LocalizedContent => !!c).map((c) => resolve(c, l));
 
 const toShow = (s: (typeof MOCK_SHOWS)[number], l: Locale): Show => ({
-  slug: s.slug, title: s.title, tagline: s.tagline[l], description: s.description[l], tone: s.tone,
+  slug: s.slug, title: s.title, tagline: s.tagline[l], description: s.description[l], tone: s.tone, schedule: s.schedule?.[l],
+  playlistId: s.playlistId, videos: s.videos ?? [],
+  // Visuel : miniature officielle de la premiere video de l'emission (tant qu'aucune affiche n'est fournie).
+  image: s.videos?.[0] ? ytThumb(s.videos[0].youtubeId) : undefined,
+  category: { slug: s.category, name: MOCK_CATEGORIES.find((k) => k.slug === s.category)?.name[l] ?? s.category },
   episodes: all(l).filter((c) => c.show === s.slug),
 });
 

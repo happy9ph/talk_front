@@ -1,3 +1,4 @@
+import { ytThumb } from "@/lib/utils/youtube";
 import type { Content } from "@/lib/types/content";
 import { formatDuration } from "@/lib/utils/format";
 
@@ -7,11 +8,14 @@ import { formatDuration } from "@/lib/utils/format";
 export default function Thumb({ c, typeLabel, demoLabel, aiLabel, priority, showDuration = true, variant = "card" }: {
   c: Content; typeLabel: string; demoLabel?: string; aiLabel?: string; priority?: boolean; showDuration?: boolean; variant?: "card" | "hero";
 }) {
+  // Contenu reel avec une video YouTube et sans miniature fournie : miniature officielle de la video.
+  // Les contenus de demonstration gardent leur carton (ils partagent tous la meme video de test).
+  const src = c.thumbnail ?? (!c.isDemo && c.youtubeId ? ytThumb(c.youtubeId) : undefined);
   return (
     <div className={`thumb tone-${c.tone % 6} thumb-${variant} type-${c.type}`}>
-      {c.thumbnail ? (
+      {src ? (
         /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={c.thumbnail} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
+        <img src={src} className={src.includes("i.ytimg.com") ? "yt" : undefined} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
       ) : (
         <div className="tc" aria-hidden="true">
           <span className="tc-kicker">{c.showTitle ?? typeLabel}</span>

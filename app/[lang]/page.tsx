@@ -4,7 +4,9 @@ import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
 import HeroCarousel, { type Slide } from "@/components/media/HeroCarousel";
 import Rail from "@/components/sections/Rail";
+import ShowArt from "@/components/shows/ShowArt";
 import ShowCard from "@/components/shows/ShowCard";
+import { CHANNEL_NAME, SLOGAN } from "@/lib/config";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contentHref } from "@/lib/routes";
@@ -30,20 +32,37 @@ export default async function Home({ params }: LangParams) {
   const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
   const heroSlugs = new Set(home.hero.map((c) => c.slug));
   const latest = all.filter((c) => c.type !== "podcast" && !heroSlugs.has(c.slug)).slice(0, 4);
-  const slides: Slide[] = home.hero.map((c) => ({
+  // A la une : les videos officielles des emissions (chaine YouTube de Talk The Talk), puis la selection de demonstration.
+  const official: Slide[] = shows.filter((s) => s.videos.length).map((s) => ({
+    slug: `show-${s.slug}`, href: `/${lang}/shows/${s.slug}`, title: s.videos[0].title, description: s.description, kicker: s.title,
+    meta: [d.shows.official, CHANNEL_NAME].join(" · "), youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId,
+    visual: <ShowArt title={s.title} kicker={d.detail.show} tone={s.tone} image={s.image} ratio="wide" />,
+  }));
+  const demoSlides: Slide[] = home.hero.map((c) => ({
     slug: c.slug, href: contentHref(lang, c.slug), title: c.title, description: c.description, kicker: c.showTitle ?? d.types[c.type],
     meta: [c.speaker ? spk[c.speaker] : c.bibleReference, formatDate(c.publishedAt, lang, "long"), formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · "),
     visual: <Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} priority showDuration={false} variant="hero" />,
+    youtubeId: c.youtubeId, demoNote: c.isDemo && c.youtubeId ? d.detail.demoVideo : undefined,
   }));
+  const slides = official.length ? official : demoSlides;
+  const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: official.length ? d.detail.videoUnavailable : d.detail.demoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry };
 
   return (
     <>
-      <h1 className="sr-only">Talk The Talk — {h.missionTitle}</h1>
+      <h1 className="sr-only">Talk The Talk — {SLOGAN}</h1>
 
       <section className="home-hero">
         <div className="container">
-          <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo }} />
+          <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo, player: playerLabels }} />
         </div>
+      </section>
+
+      <section className="home-facts" aria-label="Talk The Talk">
+        <ul className="container">
+          <li><Icon name="video" size={22} /><span><strong>{fmt(h.factShows, { count: shows.length })}</strong><small>{h.factShowsText}</small></span></li>
+          <li><Icon name="globe" size={22} /><span><strong>{h.factLangs}</strong><small>{h.factLangsText}</small></span></li>
+          <li><Icon name="heart" size={22} /><span><strong>{h.factFree}</strong><small>{h.factFreeText}</small></span></li>
+        </ul>
       </section>
 
       <section className="block home-shows">
@@ -111,7 +130,8 @@ export default async function Home({ params }: LangParams) {
         <div className="container mission-grid">
           <div>
             <p className="eyebrow">{h.missionEyebrow}</p>
-            <h2>{h.missionTitle}</h2>
+            <h2 className="slogan" lang="en">{SLOGAN}.</h2>
+            <p className="mission-sub">{h.missionTitle}</p>
             <p className="lede">{h.missionText}</p>
             <p className="founded-note">{d.footer.founded}</p>
             <Link href={`/${lang}/about`} className="btn ghost">{h.missionCta}</Link>
