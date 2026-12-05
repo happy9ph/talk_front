@@ -22,7 +22,7 @@ export default async function PodcastsPage({ params }: LangParams) {
   ]);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.podcasts.title} intro={d.podcasts.intro} compact />
+      <PageHero title={d.podcasts.title} intro={d.podcasts.intro} compact />
       <section className="block">
         <div className="container">
           <SectionHeading title={d.podcasts.seriesTitle} />

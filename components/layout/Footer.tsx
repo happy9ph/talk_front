@@ -19,7 +19,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             <p className="tagline">{f.tagline}</p>
           </div>
           {col(f.explore, [
-            { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
+            { href: `/${lang}/shows`, label: n.shows }, { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
             { href: `/${lang}/teachings`, label: n.teachings }, { href: `/${lang}/podcasts`, label: n.podcasts },
             { href: `/${lang}/bible-stories`, label: n.bibleStories }, { href: `/${lang}/search`, label: n.search },
           ])}

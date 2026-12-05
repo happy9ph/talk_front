@@ -9,7 +9,7 @@ export default function LegalPage({ block, provisional }: { block: LegalBlock; p
   for (let i = 1; block[`s${i}Title`]; i++) sections.push({ title: block[`s${i}Title`], text: block[`s${i}Text`] });
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={block.title} compact />
+      <PageHero title={block.title} compact />
       <div className="container page-body">
         <div className="prose">
           <p className="notice" role="note">{provisional}</p>

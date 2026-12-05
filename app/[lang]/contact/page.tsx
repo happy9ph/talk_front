@@ -15,7 +15,7 @@ export default async function ContactPage({ params }: LangParams) {
   const c = d.contact;
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={c.title} intro={c.intro} compact />
+      <PageHero title={c.title} intro={c.intro} compact />
       <section className="block">
         <div className="container contact-grid">
           <div className="form-card">

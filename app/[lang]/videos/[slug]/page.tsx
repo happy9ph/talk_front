@@ -52,7 +52,7 @@ export default async function DetailPage({ params }: P) {
   const section = NAV_KEY[c.type];
   const typeLabel = d.types[c.type];
   const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
-  const poster = <Thumb c={c} typeLabel={typeLabel} showDuration={false} priority />;
+  const poster = <Thumb c={c} typeLabel={typeLabel} showDuration={false} priority variant="hero" />;
 
   // Donnees structurees : uniquement pour un contenu reel (jamais pour les donnees de demonstration).
   const jsonLd = !c.isDemo && c.youtubeId ? {
@@ -105,6 +105,7 @@ export default async function DetailPage({ params }: P) {
             <div><dt>{d.detail.published}</dt><dd>{formatDate(c.publishedAt, lang, "long")}</dd></div>
             {c.durationSeconds ? <div><dt>{d.detail.duration}</dt><dd>{formatDurationLong(c.durationSeconds)}</dd></div> : null}
             {speaker && <div><dt>{d.detail.speaker}</dt><dd><Link href={`/${lang}/preachings?speaker=${speaker.slug}#catalog`}>{speaker.name}</Link><small>{speaker.role}</small></dd></div>}
+            {c.show && c.showTitle && <div><dt>{d.detail.show}</dt><dd><Link href={`/${lang}/shows/${c.show}`}>{c.showTitle}</Link></dd></div>}
             {serie && <div><dt>{d.detail.series}</dt><dd><Link href={`/${lang}/podcasts`}>{serie.title}</Link></dd></div>}
             <div><dt>{d.detail.originalLanguage}</dt><dd>{LOCALE_NAMES[c.language]}</dd></div>
             {c.subtitles?.length ? <div><dt>{d.detail.subtitles}</dt><dd>{c.subtitles.map((l) => LOCALE_NAMES[l]).join(", ")}</dd></div> : null}

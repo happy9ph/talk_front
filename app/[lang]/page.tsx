@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Thumb from "@/components/content/Thumb";
 import ContentCard from "@/components/content/ContentCard";
+import Thumb from "@/components/content/Thumb";
 import HeroCarousel, { type Slide } from "@/components/media/HeroCarousel";
-import ContentRail from "@/components/sections/ContentRail";
-import FeaturedContent from "@/components/sections/FeaturedContent";
-import SupportBanner from "@/components/sections/SupportBanner";
+import NowStrip from "@/components/portal/NowStrip";
+import PosterCard from "@/components/portal/PosterCard";
+import PromoBanner from "@/components/portal/PromoBanner";
+import TodayList from "@/components/portal/TodayList";
+import Rail from "@/components/sections/Rail";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { contentHref } from "@/lib/routes";
 import { contentService } from "@/lib/services";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
@@ -20,104 +23,100 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
   return m ? pageMetadata(m.lang, "", undefined, m.d.meta.description) : {};
 }
 
+// Accueil "portail" : colonne principale (carrousel + affiches des formats) et colonne laterale
+// (a la une, soutien, informations, nouveautes), puis rangees de contenus dans des encadres blancs.
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
+  const h = d.home;
   const [home, all, series, speakers] = await Promise.all([
     contentService.getHome(lang), contentService.listAll(lang), contentService.getPodcastSeries(lang), contentService.getSpeakers(lang),
   ]);
   const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
   const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
-  const latest = all.filter((c) => c.type !== "podcast").slice(0, 5);
+  const count = (t: string) => all.filter((c) => c.type === t).length;
+  const latest = all.filter((c) => c.type !== "podcast").slice(0, 4);
   const slides: Slide[] = home.hero.map((c) => ({
     slug: c.slug, href: contentHref(lang, c.slug), title: c.title, description: c.description, kicker: d.types[c.type],
     meta: [c.speaker ? spk[c.speaker] : c.bibleReference, formatDate(c.publishedAt, lang, "long"), formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · "),
-    visual: <Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} priority showDuration={false} />,
+    visual: <Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} priority showDuration={false} variant="hero" />,
   }));
+  const shows = await contentService.getShows(lang);
+  const posters = [
+    ...shows.map((s) => ({ href: `/${lang}/shows/${s.slug}`, title: s.title, kicker: d.detail.show, meta: fmt(d.shows.episodes, { count: s.episodes.length }), tone: s.tone })),
+    ...series.map((s) => ({ href: `/${lang}/podcasts#series-${s.slug}`, title: s.title, kicker: d.types.podcast, meta: fmt(h.episodesShort, { count: s.episodes.length }), tone: s.tone + 1 })),
+    { href: `/${lang}/bible-stories`, title: d.nav.bibleStories, kicker: d.home.bibleStories, meta: fmt(h.contents, { count: count("bible-story") }), tone: 4 },
+  ];
 
   return (
-    <>
-      <h1 className="sr-only">Talk The Talk — {d.home.missionTitle}</h1>
+    <div className="portal-page">
+      <h1 className="sr-only">Talk The Talk — {h.missionTitle}</h1>
 
-      {/* Hero editorial (sombre) + dernieres publications */}
-      <section className="home-hero dark">
-        <div className="container home-hero-grid">
-          <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: d.home.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo }} />
-          <aside className="latest-panel" aria-labelledby="latest-title">
-            <h2 id="latest-title">{d.home.latestTitle}</h2>
-            <ol>
-              {latest.map((c) => (
-                <li key={c.id}>
-                  <Link href={contentHref(lang, c.slug)} className="latest-item">
-                    <span className="latest-thumb"><Thumb c={c} typeLabel={d.types[c.type]} /></span>
-                    <span><strong>{c.title}</strong><small>{d.types[c.type]} · {formatDate(c.publishedAt, lang)}</small></span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-            <Link href={`/${lang}/videos`} className="see-all">{d.home.seeAll} <Icon name="arrowRight" size={16} /></Link>
-          </aside>
-        </div>
-      </section>
-
-      {/* Formats */}
-      <section className="block">
-        <div className="container">
-          <div className="formats">
-            {([
-              ["preaching", "preachings", d.home.preachings, d.home.preachingsText],
-              ["teaching", "teachings", d.home.teachings, d.home.teachingsText],
-              ["podcast", "podcasts", d.home.podcasts, d.home.podcastsText],
-              ["bible-story", "bible-stories", d.home.bibleStories, d.home.bibleStoriesText],
-            ] as const).map(([type, path, title, text]) => (
-              <Link key={type} href={`/${lang}/${path}`} className="format">
-                <span className="format-icon"><Icon name={type} size={24} /></span>
-                <span className="format-text"><strong>{title}</strong><small>{text}</small></span>
-                <Icon name="arrowRight" size={18} className="format-go" />
-              </Link>
-            ))}
+      <div className="container portal">
+        <div className="portal-main">
+          <div className="portal-box hero-box">
+            <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo }} />
+            <div className="shows">
+              <div className="box-head"><h2 className="box-title">{h.showsTitle}</h2><Link href={`/${lang}/shows`} className="see-all">{h.seeAll} →</Link></div>
+              <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
+                {posters.map((p) => <PosterCard key={p.href} href={p.href} title={p.title} kicker={p.kicker} caption={p.title} meta={p.meta} tone={p.tone} />)}
+              </Rail>
+            </div>
           </div>
         </div>
-      </section>
 
-      {home.featured && <FeaturedContent c={home.featured} lang={lang} dict={d} eyebrow={d.home.featuredEyebrow} speakerName={home.featured.speaker ? spk[home.featured.speaker] : undefined} />}
+        <aside className="portal-side" aria-label={h.nowLabel}>
+          {home.featured && <NowStrip c={home.featured} lang={lang} label={h.nowLabel} typeLabel={d.types[home.featured.type]} />}
+          <section className="side-card support-card">
+            <h2>{h.supportTitle}</h2>
+            <span className="support-art" aria-hidden="true"><Logo size={64} /><Icon name="heart" size={40} /></span>
+            <p>{h.supportText}</p>
+            <Link href={`/${lang}/support`} className="btn">{h.supportCta}</Link>
+          </section>
+          <PromoBanner label={h.promoLabel} prev={d.a11y.prev} next={d.a11y.next} items={[
+            { title: h.promo1Title, text: h.promo1Text, cta: h.promo1Cta, href: `/${lang}/contact`, icon: "mail" },
+            { title: h.promo2Title, text: h.promo2Text, cta: h.promo2Cta, href: `/${lang}/videos`, icon: "globe" },
+          ]} />
+          <TodayList title={h.todayTitle} items={latest} lang={lang} dict={d} more={{ href: `/${lang}/videos`, label: h.seeAll }} />
+        </aside>
+      </div>
 
-      <ContentRail title={d.home.preachings} text={d.home.preachingsText} href={`/${lang}/preachings`} items={byType("preaching")} lang={lang} dict={d} speakers={spk} />
+      <div className="container portal-sections">
+        <section className="portal-box">
+          <SectionHeading title={h.preachings} text={h.preachingsText} href={`/${lang}/preachings`} linkLabel={h.seeAll} />
+          <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
+            {byType("preaching").map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} speakerName={c.speaker ? spk[c.speaker] : undefined} />)}
+          </Rail>
+        </section>
 
-      <section className="block alt">
-        <div className="container">
-          <SectionHeading title={d.home.teachings} text={d.home.teachingsText} href={`/${lang}/teachings`} linkLabel={d.home.seeAll} />
-          <div className="cards three-up">{byType("teaching", 3).map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} speakerName={c.speaker ? spk[c.speaker] : undefined} />)}</div>
-        </div>
-      </section>
-
-      <section className="block">
-        <div className="container">
-          <SectionHeading title={d.home.podcasts} text={d.home.podcastsText} href={`/${lang}/podcasts`} linkLabel={d.home.seeAll} />
-          <div className="series-grid">
+        <div className="portal-two">
+          <section className="portal-box">
+            <SectionHeading title={h.teachings} text={h.teachingsText} href={`/${lang}/teachings`} linkLabel={h.seeAll} />
+            <div className="rows">{byType("teaching", 4).map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="row" speakerName={c.speaker ? spk[c.speaker] : undefined} />)}</div>
+          </section>
+          <section className="portal-box">
+            <SectionHeading title={h.podcasts} text={h.podcastsText} href={`/${lang}/podcasts`} linkLabel={h.seeAll} />
             {series.map((s) => (
-              <article key={s.slug} className={`series-card tone-${s.tone}`}>
-                <div className="series-head">
-                  <span className="format-icon"><Icon name="podcast" size={22} /></span>
-                  <div><h3>{s.title}</h3><p>{fmt(d.podcasts.episodes, { count: s.episodes.length })}</p></div>
-                </div>
-                <p className="series-desc">{s.description}</p>
+              <div key={s.slug} className="mini-series">
+                <h3>{s.title}</h3>
                 <ol className="episode-list">
                   {s.episodes.slice(0, 3).map((e) => (
                     <li key={e.id}><Link href={contentHref(lang, e.slug)}><span className="ep-n">{e.episode}</span><span>{e.title}</span><small>{formatDurationLong(e.durationSeconds)}</small></Link></li>
                   ))}
                 </ol>
-              </article>
+              </div>
             ))}
-          </div>
+          </section>
         </div>
-      </section>
 
-      <ContentRail tone="dark" title={d.home.bibleStories} text={d.home.bibleStoriesText} href={`/${lang}/bible-stories`} items={byType("bible-story")} lang={lang} dict={d} variant="story" />
+        <section className="portal-box dark">
+          <SectionHeading title={h.bibleStories} text={h.bibleStoriesText} href={`/${lang}/bible-stories`} linkLabel={h.seeAll} />
+          <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
+            {byType("bible-story").map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="story" />)}
+          </Rail>
+        </section>
 
-      {/* Selections editoriales */}
-      <section className="block">
-        <div className="container">
-          <SectionHeading title={d.home.selectionsTitle} text={d.home.selectionsText} />
+        <section className="portal-box">
+          <SectionHeading title={h.selectionsTitle} text={h.selectionsText} />
           <div className="collections">
             {home.collections.map((col) => (
               <article key={col.slug} className="collection">
@@ -127,24 +126,32 @@ export default async function Home({ params }: LangParams) {
               </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Mission */}
-      <section className="block alt mission">
-        <div className="container mission-grid">
-          <Logo size={110} />
-          <div>
-            <p className="eyebrow">{d.home.missionEyebrow}</p>
-            <h2>{d.home.missionTitle}</h2>
-            <p className="lede">{d.home.missionText}</p>
-            <p className="founded-note">{d.footer.founded}</p>
-            <Link href={`/${lang}/about`} className="btn ghost">{d.home.missionCta}</Link>
+        <section className="portal-box lang-band">
+          <h2>{h.langBandTitle}</h2>
+          <p>{h.langBandText}</p>
+          <ul className="lang-logos">
+            {LOCALES.map((l) => (
+              <li key={l}><Link href={`/${l}`} hrefLang={l} lang={l} aria-current={l === lang ? "true" : undefined}><span>{l.toUpperCase()}</span>{LOCALE_NAMES[l]}</Link></li>
+            ))}
+          </ul>
+          <Link href={`/${lang}/videos`} className="btn">{h.langBandCta} <Icon name="arrowRight" size={16} /></Link>
+        </section>
+
+        <section className="portal-box mission">
+          <div className="mission-grid">
+            <Logo size={96} />
+            <div>
+              <p className="eyebrow">{h.missionEyebrow}</p>
+              <h2>{h.missionTitle}</h2>
+              <p className="lede">{h.missionText}</p>
+              <p className="founded-note">{d.footer.founded}</p>
+              <Link href={`/${lang}/about`} className="btn ghost">{h.missionCta}</Link>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <SupportBanner title={d.home.supportTitle} text={d.home.supportText} cta={d.home.supportCta} href={`/${lang}/support`} />
-    </>
+        </section>
+      </div>
+    </div>
   );
 }

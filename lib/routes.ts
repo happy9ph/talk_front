@@ -8,6 +8,6 @@ export const sectionHref = (lang: Locale, type: ContentType) => `/${lang}/${TYPE
 export const contentHref = (lang: Locale, slug: string) => `/${lang}/videos/${slug}`;
 
 export const STATIC_PATHS = [
-  "", "/videos", "/preachings", "/teachings", "/podcasts", "/bible-stories", "/search",
+  "", "/shows", "/shows/come-close-to-god", "/shows/do-it-anyway", "/shows/bridging-the-gap", "/videos", "/preachings", "/teachings", "/podcasts", "/bible-stories", "/search",
   "/about", "/support", "/contact", "/privacy", "/terms", "/cookies", "/legal",
 ];

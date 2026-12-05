@@ -11,12 +11,11 @@ import type { HeaderDict, Locale } from "@/lib/i18n";
 export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict }) {
   const pathname = usePathname() ?? `/${lang}`;
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
   // Fermeture apres navigation.
-  useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
+  useEffect(() => { setMenuOpen(false); }, [pathname]);
 
   // Menu mobile : Echap pour fermer, focus place dans le menu puis rendu au bouton, defilement de la page bloque.
   useEffect(() => {
@@ -37,16 +36,9 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [menuOpen]);
 
-  useEffect(() => {
-    if (!searchOpen) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSearchOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [searchOpen]);
-
   const n = dict.nav;
   const links = [
-    { href: `/${lang}`, label: n.home },
+    { href: `/${lang}/shows`, label: n.shows },
     { href: `/${lang}/videos`, label: n.videos },
     { href: `/${lang}/preachings`, label: n.preachings },
     { href: `/${lang}/teachings`, label: n.teachings },
@@ -66,8 +58,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
           {links.map((l) => <Link key={l.href} href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>{l.label}</Link>)}
         </nav>
         <div className="actions">
-          <button type="button" className="icon-btn search-toggle" aria-expanded={searchOpen} aria-controls="header-search" aria-label={n.search}
-            onClick={() => setSearchOpen((v) => !v)}><Icon name={searchOpen ? "close" : "search"} size={19} strokeWidth={2.1} /></button>
+          <div className="desktop-only header-searchbox"><SearchBar lang={lang} placeholder={n.search} label={n.search} /></div>
           <div className="desktop-only"><LanguageSwitcher lang={lang} label={dict.lang.label} switchTo={dict.lang.switchTo} /></div>
           <Link href={`/${lang}/support`} className="btn sm support-btn"><Icon name="heart" size={15} />{n.support}</Link>
           <button ref={toggleRef} type="button" className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
@@ -77,20 +68,12 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
         </div>
       </div>
 
-      {searchOpen && (
-        <div className="header-search" id="header-search">
-          <div className="container">
-            <SearchBar lang={lang} placeholder={dict.search.placeholder} label={n.search} autoFocus onDone={() => setSearchOpen(false)} />
-          </div>
-        </div>
-      )}
-
       <div className="mobile-menu" id="mobile-menu" ref={drawerRef} hidden={!menuOpen}>
         <div className="container">
           <SearchBar lang={lang} placeholder={dict.search.placeholder} label={n.search} onDone={() => setMenuOpen(false)} />
           <nav aria-label={dict.a11y.mainNav}>
             <ul>
-              {links.map((l) => (
+              {[{ href: `/${lang}`, label: n.home }, ...links].map((l) => (
                 <li key={l.href}><Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{l.label}</Link></li>
               ))}
               <li><Link href={`/${lang}/contact`} onClick={() => setMenuOpen(false)}>{n.contact}</Link></li>

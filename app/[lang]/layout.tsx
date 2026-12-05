@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Barlow_Condensed, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Footer from "@/components/layout/Footer";
@@ -10,7 +10,7 @@ import { DATA_SOURCE } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-fraunces", display: "swap" });
+const condensed = Barlow_Condensed({ subsets: ["latin", "latin-ext"], weight: ["600", "700", "800"], variable: "--font-condensed", display: "swap" });
 
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
 export const viewport: Viewport = { themeColor: "#0a130e", width: "device-width", initialScale: 1 };
@@ -34,7 +34,7 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
   return (
-    <html lang={lang} className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang={lang} className={`${inter.variable} ${condensed.variable}`}>
       <body>
         <a className="skip" href="#main">{d.a11y.skip}</a>
         {DATA_SOURCE === "mock" && <div className="demo-strip" role="note">{d.meta.demoNotice}</div>}

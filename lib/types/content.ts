@@ -32,6 +32,8 @@ export type LocalizedContent = {
   audioUrl?: string;
   series?: string;
   episode?: number;
+  /** Emission Talk The Talk a laquelle appartient le contenu. */
+  show?: string;
   bibleReference?: string;
   aiGenerated?: boolean;
   featured?: boolean;
@@ -40,10 +42,11 @@ export type LocalizedContent = {
 };
 
 /** Contenu resolu dans la langue d'affichage : c'est ce que recoivent les composants. */
-export type Content = Omit<LocalizedContent, "title" | "description"> & { title: string; description: string };
+export type Content = Omit<LocalizedContent, "title" | "description"> & { title: string; description: string; showTitle?: string };
 
 export type Category = { slug: string; name: string };
 export type Speaker = { slug: string; name: string; role: string; isDemo: boolean };
+export type Show = { slug: string; title: string; tagline: string; description: string; tone: number; image?: string; episodes: Content[] };
 export type PodcastSeries = { slug: string; title: string; description: string; tone: number; episodes: Content[] };
 export type Collection = { slug: string; title: string; description: string; items: Content[] };
 
@@ -57,6 +60,7 @@ export type ContentQuery = {
   language?: Locale;
   speaker?: string;
   series?: string;
+  show?: string;
   sort?: SortKey;
   page?: number;
   pageSize?: number;

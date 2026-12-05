@@ -29,9 +29,13 @@
     "about": "À propos",
     "contact": "Contact",
     "support": "Soutenir",
-    "search": "Rechercher"
+    "search": "Rechercher",
+    "shows": "Émissions"
   },
-  "lang": { "label": "Langue", "switchTo": "Afficher le site en" },
+  "lang": {
+    "label": "Langue",
+    "switchTo": "Afficher le site en"
+  },
   "home": {
     "watch": "Regarder",
     "discover": "Découvrir",
@@ -56,7 +60,23 @@
     "missionCta": "Découvrir notre histoire",
     "supportTitle": "Soutenir la mission",
     "supportText": "Talk The Talk grandit grâce à celles et ceux qui croient en cette mission.",
-    "supportCta": "Comment nous soutenir"
+    "supportCta": "Comment nous soutenir",
+    "nowLabel": "À la une",
+    "showsTitle": "Nos émissions",
+    "todayTitle": "Nouveautés sur Talk The Talk",
+    "promoLabel": "Informations",
+    "promo1Title": "Talk The Talk vous a touché ?",
+    "promo1Text": "Votre témoignage peut fortifier la foi de quelqu'un.",
+    "promo1Cta": "Envoyer mon témoignage",
+    "promo2Title": "Trois langues, un même message",
+    "promo2Text": "Français, English, Kiswahili : choisissez la langue du site à tout moment.",
+    "promo2Cta": "Explorer la bibliothèque",
+    "langBandTitle": "Talk The Talk, disponible en trois langues",
+    "langBandText": "Les contenus et l'interface sont proposés en français, en anglais et en kiswahili.",
+    "langBandCta": "Explorer toutes les vidéos",
+    "series": "Série",
+    "episodesShort": "{count} épisodes",
+    "contents": "{count} contenus"
   },
   "catalog": {
     "searchPlaceholder": "Rechercher un titre, un thème, un passage…",
@@ -85,8 +105,25 @@
     "next": "Suivant",
     "filters": "Filtres"
   },
-  "types": { "video": "Vidéo", "preaching": "Prédication", "teaching": "Enseignement", "podcast": "Podcast", "bible-story": "Bible Story" },
-  "videos": { "title": "Vidéos", "intro": "Toute la bibliothèque Talk The Talk : recherchez, filtrez et regardez." },
+  "types": {
+    "video": "Vidéo",
+    "preaching": "Prédication",
+    "teaching": "Enseignement",
+    "podcast": "Podcast",
+    "bible-story": "Bible Story"
+  },
+  "videos": {
+    "title": "Vidéos",
+    "intro": "Toute la bibliothèque Talk The Talk : recherchez, filtrez et regardez."
+  },
+  "shows": {
+    "title": "Émissions",
+    "intro": "Les émissions Talk The Talk : des rendez-vous réguliers pour grandir dans la foi.",
+    "episodes": "{count} épisodes",
+    "catalog": "Tous les épisodes",
+    "watchShow": "Voir l'émission",
+    "provisional": "Présentation provisoire de l'émission, à valider par l'équipe."
+  },
   "preachings": {
     "title": "Prédications",
     "intro": "Des messages ancrés dans les Écritures, pour la foi de tous les jours.",
@@ -139,7 +176,8 @@
     "aiBadge": "IA",
     "demoBadge": "Démo",
     "audioUnavailable": "L'audio de cet épisode n'est pas encore disponible. Il sera publié ici dès que la source sera prête.",
-    "about": "À propos de ce contenu"
+    "about": "À propos de ce contenu",
+    "show": "Émission"
   },
   "search": {
     "title": "Recherche",

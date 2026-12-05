@@ -1,21 +1,22 @@
-import Icon from "@/components/ui/Icon";
 import type { Content } from "@/lib/types/content";
 import { formatDuration } from "@/lib/utils/format";
 
-// Vignette d'un contenu. Avec une miniature officielle : image (chargement differe). Sans miniature (donnees de demonstration) :
-// composition graphique sobre aux couleurs du site, avec l'icone du format et, s'il y en a une, la reference biblique.
-export default function Thumb({ c, typeLabel, demoLabel, aiLabel, priority, showDuration = true }: {
-  c: Content; typeLabel: string; demoLabel?: string; aiLabel?: string; priority?: boolean; showDuration?: boolean;
+// Vignette d'un contenu. Avec une miniature officielle : image (chargement differe).
+// Sans miniature (donnees de demonstration) : carton-titre typographique aux couleurs de la marque,
+// comme les vignettes d'une chaine (emission ou format en surtitre, titre en capitales condensees).
+export default function Thumb({ c, typeLabel, demoLabel, aiLabel, priority, showDuration = true, variant = "card" }: {
+  c: Content; typeLabel: string; demoLabel?: string; aiLabel?: string; priority?: boolean; showDuration?: boolean; variant?: "card" | "hero";
 }) {
   return (
-    <div className={`thumb tone-${c.tone % 6}`}>
+    <div className={`thumb tone-${c.tone % 6} thumb-${variant}`}>
       {c.thumbnail ? (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img src={c.thumbnail} alt="" loading={priority ? "eager" : "lazy"} decoding="async" />
       ) : (
-        <div className="art" aria-hidden="true">
-          <Icon name={c.type} size={120} strokeWidth={1.1} className="art-icon" />
-          <span className="art-label">{c.bibleReference ?? typeLabel}</span>
+        <div className="tc" aria-hidden="true">
+          <span className="tc-kicker">{c.showTitle ?? typeLabel}</span>
+          <span className="tc-title">{c.title}</span>
+          {c.bibleReference && <span className="tc-ref">{c.bibleReference}</span>}
         </div>
       )}
       <div className="thumb-badges">

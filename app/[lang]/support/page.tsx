@@ -17,7 +17,7 @@ export default async function SupportPage({ params }: LangParams) {
   const ways: [IconName, string, string][] = [["pray", s.way1Title, s.way1Text], ["share", s.way2Title, s.way2Text], ["users", s.way3Title, s.way3Text]];
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={s.title} intro={s.subtitle} />
+      <PageHero title={s.title} intro={s.subtitle} />
       <section className="block">
         <div className="container">
           <div className="section-heading"><div><h2>{s.whyTitle}</h2></div></div>

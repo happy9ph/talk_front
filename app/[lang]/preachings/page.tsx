@@ -24,7 +24,7 @@ export default async function PreachingsPage({ params }: LangParams) {
   const pageSpeakers = speakers.filter((s) => items.some((c) => c.speaker === s.slug));
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.preachings.title} intro={d.preachings.intro} compact />
+      <PageHero title={d.preachings.title} intro={d.preachings.intro} compact />
       {hero && <FeaturedContent c={hero} lang={lang} dict={d} eyebrow={d.home.featuredEyebrow} speakerName={hero.speaker ? spk[hero.speaker] : undefined} />}
       <section className="block">
         <div className="container split-2">

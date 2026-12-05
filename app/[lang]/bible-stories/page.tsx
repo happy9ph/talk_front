@@ -15,7 +15,7 @@ export default async function BibleStoriesPage({ params }: LangParams) {
   const [items, categories] = await Promise.all([contentService.listAll(lang, "bible-story"), contentService.getCategories(lang)]);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.bibleStories.title} intro={d.bibleStories.intro} compact>
+      <PageHero title={d.bibleStories.title} intro={d.bibleStories.intro} compact>
         <p className="ai-callout" role="note"><Icon name="sparkle" size={18} /> <span>{d.bibleStories.aiNotice}</span></p>
       </PageHero>
       <CatalogSection title={d.bibleStories.catalog} lang={lang} dict={d} items={items} categories={categories}

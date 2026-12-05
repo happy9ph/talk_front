@@ -29,9 +29,13 @@
     "about": "Kuhusu sisi",
     "contact": "Mawasiliano",
     "support": "Tuunge Mkono",
-    "search": "Tafuta"
+    "search": "Tafuta",
+    "shows": "Vipindi"
   },
-  "lang": { "label": "Lugha", "switchTo": "Tazama tovuti kwa" },
+  "lang": {
+    "label": "Lugha",
+    "switchTo": "Tazama tovuti kwa"
+  },
   "home": {
     "watch": "Tazama",
     "discover": "Gundua",
@@ -56,7 +60,23 @@
     "missionCta": "Soma historia yetu",
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk inakua kwa sababu ya wale wanaoamini huduma hii.",
-    "supportCta": "Njia za kutuunga mkono"
+    "supportCta": "Njia za kutuunga mkono",
+    "nowLabel": "Zilizochaguliwa",
+    "showsTitle": "Vipindi vyetu",
+    "todayTitle": "Mapya kwenye Talk The Talk",
+    "promoLabel": "Taarifa",
+    "promo1Title": "Je, Talk The Talk imekugusa?",
+    "promo1Text": "Ushuhuda wako unaweza kuimarisha imani ya mtu mwingine.",
+    "promo1Cta": "Tuma ushuhuda wangu",
+    "promo2Title": "Lugha tatu, ujumbe mmoja",
+    "promo2Text": "Français, English, Kiswahili: badilisha lugha ya tovuti wakati wowote.",
+    "promo2Cta": "Gundua maktaba",
+    "langBandTitle": "Talk The Talk, inapatikana kwa lugha tatu",
+    "langBandText": "Maudhui na tovuti vinapatikana kwa Kifaransa, Kiingereza na Kiswahili.",
+    "langBandCta": "Gundua video zote",
+    "series": "Mfululizo",
+    "episodesShort": "Vipindi {count}",
+    "contents": "Maudhui {count}"
   },
   "catalog": {
     "searchPlaceholder": "Tafuta kichwa, mada au kifungu…",
@@ -85,8 +105,25 @@
     "next": "Inayofuata",
     "filters": "Vichujio"
   },
-  "types": { "video": "Video", "preaching": "Mahubiri", "teaching": "Fundisho", "podcast": "Podikasti", "bible-story": "Hadithi ya Biblia" },
-  "videos": { "title": "Video", "intro": "Maktaba yote ya Talk The Talk: tafuta, chuja na utazame." },
+  "types": {
+    "video": "Video",
+    "preaching": "Mahubiri",
+    "teaching": "Fundisho",
+    "podcast": "Podikasti",
+    "bible-story": "Hadithi ya Biblia"
+  },
+  "videos": {
+    "title": "Video",
+    "intro": "Maktaba yote ya Talk The Talk: tafuta, chuja na utazame."
+  },
+  "shows": {
+    "title": "Vipindi",
+    "intro": "Vipindi vya Talk The Talk: programu za mara kwa mara za kukusaidia kukua katika imani.",
+    "episodes": "Vipindi {count}",
+    "catalog": "Vipindi vyote",
+    "watchShow": "Tazama kipindi",
+    "provisional": "Maelezo ya muda ya kipindi, yanasubiri kuidhinishwa na timu."
+  },
   "preachings": {
     "title": "Mahubiri",
     "intro": "Jumbe zilizojengwa juu ya Maandiko, kwa imani ya kila siku.",
@@ -139,7 +176,8 @@
     "aiBadge": "AI",
     "demoBadge": "Onyesho",
     "audioUnavailable": "Sauti ya kipindi hiki bado haipatikani. Itachapishwa hapa mara chanzo kitakapokuwa tayari.",
-    "about": "Kuhusu maudhui haya"
+    "about": "Kuhusu maudhui haya",
+    "show": "Kipindi"
   },
   "search": {
     "title": "Tafuta",

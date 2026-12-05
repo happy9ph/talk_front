@@ -14,7 +14,7 @@ export default async function VideosPage({ params }: LangParams) {
   const [items, categories, speakers] = await Promise.all([contentService.listAll(lang), contentService.getCategories(lang), contentService.getSpeakers(lang)]);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.videos.title} intro={d.videos.intro} compact />
+      <PageHero title={d.videos.title} intro={d.videos.intro} compact />
       <CatalogSection title={d.catalog.filters} lang={lang} dict={d} items={items} categories={categories} speakers={speakers}
         filters={["type", "category", "language"]} />
     </>

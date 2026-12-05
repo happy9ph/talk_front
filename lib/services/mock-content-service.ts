@@ -1,19 +1,27 @@
 // Implementation de DEMONSTRATION du ContentService : lit les donnees locales de lib/mock, sans reseau ni backend.
 import { MOCK_CONTENTS, MOCK_HOME } from "@/lib/mock/contents";
-import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
-import type { Content, ContentType, Locale, LocalizedContent } from "@/lib/types/content";
+import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SHOWS, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
+import type { Content, ContentType, Locale, LocalizedContent, Show } from "@/lib/types/content";
 import type { ContentService } from "./content-service";
 import { countByType, filterContents, queryContents, sortContents } from "./query";
 
-const resolve = (c: LocalizedContent, l: Locale): Content => ({ ...c, title: c.title[l], description: c.description[l] });
+const resolve = (c: LocalizedContent, l: Locale): Content => ({
+  ...c, title: c.title[l], description: c.description[l], showTitle: MOCK_SHOWS.find((s) => s.slug === c.show)?.title,
+});
 const all = (l: Locale) => sortContents(MOCK_CONTENTS.map((c) => resolve(c, l)));
 const bySlugs = (l: Locale, slugs: string[]) =>
   slugs.map((s) => MOCK_CONTENTS.find((c) => c.slug === s)).filter((c): c is LocalizedContent => !!c).map((c) => resolve(c, l));
+
+const toShow = (s: (typeof MOCK_SHOWS)[number], l: Locale): Show => ({
+  slug: s.slug, title: s.title, tagline: s.tagline[l], description: s.description[l], tone: s.tone,
+  episodes: all(l).filter((c) => c.show === s.slug),
+});
 
 /** Termes supplementaires pour la recherche : noms des themes et des intervenants. */
 const searchExtra = (l: Locale) => (c: Content) => [
   ...c.categories.map((slug) => MOCK_CATEGORIES.find((x) => x.slug === slug)?.name[l] ?? ""),
   MOCK_SPEAKERS.find((s) => s.slug === c.speaker)?.name ?? "",
+  MOCK_SHOWS.find((s) => s.slug === c.show)?.title ?? "",
 ];
 
 export const mockContentService: ContentService = {
@@ -45,6 +53,13 @@ export const mockContentService: ContentService = {
       slug: s.slug, title: s.title[l], description: s.description[l], tone: s.tone,
       episodes: all(l).filter((c) => c.series === s.slug).sort((a, b) => (a.episode ?? 0) - (b.episode ?? 0)),
     }));
+  },
+  async getShows(l) {
+    return MOCK_SHOWS.map((s) => toShow(s, l));
+  },
+  async getShow(l, slug) {
+    const s = MOCK_SHOWS.find((x) => x.slug === slug);
+    return s ? toShow(s, l) : null;
   },
   async getHome(l) {
     return {

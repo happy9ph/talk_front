@@ -23,7 +23,7 @@ export default async function TeachingsPage({ params }: LangParams) {
   const cats = categories.map((k) => ({ ...k, count: items.filter((c) => c.categories.includes(k.slug)).length })).filter((k) => k.count > 0);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.teachings.title} intro={d.teachings.intro} compact />
+      <PageHero title={d.teachings.title} intro={d.teachings.intro} compact />
       <section className="block">
         <div className="container">
           <SectionHeading title={d.teachings.selection} />
