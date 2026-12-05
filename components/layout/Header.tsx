@@ -22,6 +22,18 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
 
   useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
 
+  // Pages d'emission : l'en-tete est transparent par-dessus la grande image du bandeau, puis redevient opaque au defilement.
+  const overlay = /^\/[a-z]{2}\/shows\/[^/]+(\/videos)?\/?$/.test(pathname);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
+  const transparent = overlay && !scrolled && !menuOpen && !searchOpen;
+
   useEffect(() => {
     if (!searchOpen) return;
     searchRef.current?.querySelector("input")?.focus();
@@ -64,7 +76,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   ];
 
   return (
-    <header className="site-header">
+    <header className={`site-header${overlay ? " is-overlay" : ""}${transparent ? " is-transparent" : ""}`}>
       <div className="container bar">
         <Link href={p("")} className="brand" aria-label={`Talk The Talk — ${n.home}`}>
           <Logo size={34} /> <span className="wm">Talk The Talk<small lang="en">{SLOGAN}</small></span>

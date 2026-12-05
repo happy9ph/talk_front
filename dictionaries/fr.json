@@ -1,8 +1,7 @@
 {
   "meta": {
     "title": "Talk The Talk",
-    "description": "Média chrétien : prédications, enseignements, podcasts et histoires bibliques en français, anglais et kiswahili.",
-    "demoNotice": "Version de démonstration : les contenus affichés sont fictifs et servent à tester le site."
+    "description": "Média chrétien : prédications, enseignements, podcasts et histoires bibliques en français, anglais et kiswahili."
   },
   "a11y": {
     "skip": "Aller au contenu",

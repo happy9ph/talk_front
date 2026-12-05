@@ -1,8 +1,7 @@
 {
   "meta": {
     "title": "Talk The Talk",
-    "description": "Christian media: sermons, teachings, podcasts and Bible stories in French, English and Kiswahili.",
-    "demoNotice": "Demo version: the content shown is fictional and used to test the site."
+    "description": "Christian media: sermons, teachings, podcasts and Bible stories in French, English and Kiswahili."
   },
   "a11y": {
     "skip": "Skip to content",
