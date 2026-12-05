@@ -29,7 +29,11 @@
     "about": "About",
     "contact": "Contact",
     "support": "Support Us",
-    "search": "Search"
+    "search": "Search",
+    "shows": "Shows",
+    "all": "All",
+    "formats": "Video formats",
+    "more": "More"
   },
   "lang": {
     "label": "Language",
@@ -37,11 +41,8 @@
   },
   "home": {
     "watch": "Watch",
-    "discover": "Discover",
-    "heroAbout": "Who we are",
     "featuredEyebrow": "Editor's pick",
     "latestTitle": "Latest videos",
-    "latestText": "The most recent releases across every format.",
     "preachings": "Sermons",
     "preachingsText": "Messages to strengthen faith and shed light on everyday life.",
     "teachings": "Teachings",
@@ -51,15 +52,14 @@
     "bibleStories": "Bible Stories",
     "bibleStoriesText": "Short Bible stories, each with its reference.",
     "seeAll": "See all",
-    "selectionsTitle": "Editorial selections",
-    "selectionsText": "Pathways curated by the Talk The Talk team.",
     "missionEyebrow": "Our mission",
     "missionTitle": "Speak the Word, and live it.",
     "missionText": "Talk The Talk brings together carefully chosen Christian content and makes it available in three languages, so that everyone can discover, understand and share the faith.",
     "missionCta": "Read our story",
     "supportTitle": "Support the mission",
     "supportText": "Talk The Talk grows thanks to those who believe in this mission.",
-    "supportCta": "Ways to support us"
+    "supportCta": "Ways to support us",
+    "showsTitle": "Our shows"
   },
   "catalog": {
     "searchPlaceholder": "Search a title, theme or passage…",
@@ -98,6 +98,14 @@
   "videos": {
     "title": "Videos",
     "intro": "The whole Talk The Talk library: search, filter and watch."
+  },
+  "shows": {
+    "title": "Shows",
+    "intro": "Talk The Talk shows: regular programmes to help you grow in faith.",
+    "episodes": "{count} episodes",
+    "catalog": "All episodes",
+    "watchShow": "View the show",
+    "provisional": "Provisional show description, pending team approval."
   },
   "preachings": {
     "title": "Sermons",
@@ -152,6 +160,7 @@
     "demoBadge": "Demo",
     "audioUnavailable": "The audio for this episode is not available yet. It will be published here once the source is ready.",
     "about": "About this item",
+    "show": "Show",
     "demoUnavailable": "The demo video could not be loaded. This item is fictional: no real video is attached to it yet.",
     "videoUnavailable": "This video is not available right now.",
     "openOnYoutube": "Open on YouTube",

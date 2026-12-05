@@ -17,7 +17,7 @@ export default async function SearchPage({ params }: LangParams) {
   const [items, categories, speakers] = await Promise.all([contentService.listAll(lang), contentService.getCategories(lang), contentService.getSpeakers(lang)]);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.search.title} intro={d.search.intro} compact />
+      <PageHero title={d.search.title} intro={d.search.intro} />
       <section className="block">
         <div className="container narrow">
           <Suspense fallback={<LoadingState label={d.a11y.loading} count={3} />}>

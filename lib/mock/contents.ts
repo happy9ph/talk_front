@@ -10,7 +10,7 @@ const yt = DEMO_YOUTUBE_ID;
 export const MOCK_CONTENTS: LocalizedContent[] = [
   // ---------- Videos ----------
   {
-    id: "v1", slug: "walking-in-the-light", type: "video", tone: 0, featured: true, isDemo: true,
+    id: "v1", slug: "walking-in-the-light", show: "come-close-to-god", type: "video", tone: 0, featured: true, isDemo: true,
     title: t("Marcher dans la lumière", "Walking in the Light", "Kutembea Nuruni"),
     description: t(
       "Un message éditorial sur la cohérence entre ce que l'on croit et ce que l'on vit, inspiré de 1 Jean 1.",
@@ -21,7 +21,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-11-28", speaker: "speaker-a", youtubeId: yt,
   },
   {
-    id: "v2", slug: "talk-the-talk-presentation", type: "video", tone: 1, isDemo: true,
+    id: "v2", slug: "talk-the-talk-presentation", show: "bridging-the-gap", type: "video", tone: 1, isDemo: true,
     title: t("Talk The Talk en trois minutes", "Talk The Talk in Three Minutes", "Talk The Talk kwa Dakika Tatu"),
     description: t(
       "Présentation du média : sa mission, ses formats et ses trois langues.",
@@ -32,7 +32,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-11-20", youtubeId: yt,
   },
   {
-    id: "v3", slug: "worship-night-highlights", type: "video", tone: 3, isDemo: true,
+    id: "v3", slug: "worship-night-highlights", show: "come-close-to-god", type: "video", tone: 3, isDemo: true,
     title: t("Soirée de louange : les temps forts", "Worship Night Highlights", "Usiku wa Kuabudu: Matukio Muhimu"),
     description: t(
       "Extraits d'une soirée de louange et de prière, entre chants et témoignages.",
@@ -43,7 +43,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-10-30", youtubeId: yt,
   },
   {
-    id: "v4", slug: "hope-in-the-city", type: "video", tone: 5, isDemo: true,
+    id: "v4", slug: "hope-in-the-city", show: "do-it-anyway", type: "video", tone: 5, isDemo: true,
     title: t("L'espérance dans la ville", "Hope in the City", "Tumaini Mjini"),
     description: t(
       "Reportage court sur des initiatives d'entraide portées par des croyants en milieu urbain.",
@@ -54,7 +54,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-09-18", youtubeId: yt,
   },
   {
-    id: "v5", slug: "a-testimony-of-grace", type: "video", tone: 2, isDemo: true,
+    id: "v5", slug: "a-testimony-of-grace", show: "do-it-anyway", type: "video", tone: 2, isDemo: true,
     title: t("Un témoignage de grâce", "A Testimony of Grace", "Ushuhuda wa Neema"),
     description: t(
       "Le récit d'un parcours de foi, des doutes jusqu'à la paix retrouvée.",
@@ -67,7 +67,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
 
   // ---------- Predications ----------
   {
-    id: "p1", slug: "the-power-of-forgiveness", type: "preaching", tone: 0, featured: true, isDemo: true,
+    id: "p1", slug: "the-power-of-forgiveness", show: "do-it-anyway", type: "preaching", tone: 0, featured: true, isDemo: true,
     title: t("La puissance du pardon", "The Power of Forgiveness", "Nguvu ya Msamaha"),
     description: t(
       "Pourquoi le pardon libère celui qui l'accorde autant que celui qui le reçoit. Prédication sur Matthieu 18.",
@@ -78,7 +78,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-11-23", speaker: "speaker-a", youtubeId: yt,
   },
   {
-    id: "p2", slug: "standing-firm-in-trials", type: "preaching", tone: 4, featured: true, isDemo: true,
+    id: "p2", slug: "standing-firm-in-trials", show: "do-it-anyway", type: "preaching", tone: 4, featured: true, isDemo: true,
     title: t("Tenir ferme dans l'épreuve", "Standing Firm in Trials", "Kusimama Imara Katika Majaribu"),
     description: t(
       "Une prédication sur la persévérance, à partir de Jacques 1.",
@@ -89,7 +89,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-11-09", speaker: "speaker-c", youtubeId: yt,
   },
   {
-    id: "p3", slug: "a-house-built-on-the-rock", type: "preaching", tone: 1, isDemo: true,
+    id: "p3", slug: "a-house-built-on-the-rock", show: "bridging-the-gap", type: "preaching", tone: 1, isDemo: true,
     title: t("Une maison bâtie sur le roc", "A House Built on the Rock", "Nyumba Iliyojengwa Mwambani"),
     description: t(
       "Construire sa vie et sa famille sur la Parole : une lecture de Matthieu 7.",
@@ -100,7 +100,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-10-26", speaker: "speaker-c", youtubeId: yt,
   },
   {
-    id: "p4", slug: "called-to-pray", type: "preaching", tone: 3, isDemo: true,
+    id: "p4", slug: "called-to-pray", show: "come-close-to-god", type: "preaching", tone: 3, isDemo: true,
     title: t("Appelés à prier", "Called to Pray", "Tumeitwa Kuomba"),
     description: t(
       "La prière comme respiration de la vie chrétienne. Prédication sur Luc 11.",
@@ -111,7 +111,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-10-12", speaker: "speaker-a", youtubeId: yt,
   },
   {
-    id: "p5", slug: "joy-that-remains", type: "preaching", tone: 5, isDemo: true,
+    id: "p5", slug: "joy-that-remains", show: "do-it-anyway", type: "preaching", tone: 5, isDemo: true,
     title: t("Une joie qui demeure", "A Joy That Remains", "Furaha Inayodumu"),
     description: t(
       "La joie chrétienne ne dépend pas des circonstances. Prédication sur Philippiens 4.",
@@ -135,7 +135,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
 
   // ---------- Enseignements ----------
   {
-    id: "t1", slug: "reading-the-bible-well", type: "teaching", tone: 1, featured: true, isDemo: true,
+    id: "t1", slug: "reading-the-bible-well", show: "bridging-the-gap", type: "teaching", tone: 1, featured: true, isDemo: true,
     title: t("Bien lire la Bible", "Reading the Bible Well", "Kusoma Biblia Vizuri"),
     description: t(
       "Repères simples pour lire un texte biblique dans son contexte : auteur, destinataires, genre littéraire.",
@@ -157,7 +157,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-11-02", speaker: "speaker-b", youtubeId: yt,
   },
   {
-    id: "t3", slug: "the-lords-prayer", type: "teaching", tone: 0, isDemo: true,
+    id: "t3", slug: "the-lords-prayer", show: "come-close-to-god", type: "teaching", tone: 0, isDemo: true,
     title: t("Le Notre Père, phrase par phrase", "The Lord's Prayer, Line by Line", "Sala ya Bwana, Mstari kwa Mstari"),
     description: t(
       "Comprendre chaque demande de la prière enseignée par Jésus.",
@@ -168,7 +168,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-10-19", speaker: "speaker-b", youtubeId: yt,
   },
   {
-    id: "t4", slug: "faith-and-family", type: "teaching", tone: 4, isDemo: true,
+    id: "t4", slug: "faith-and-family", show: "bridging-the-gap", type: "teaching", tone: 4, isDemo: true,
     title: t("Transmettre la foi en famille", "Passing On Faith at Home", "Kurithisha Imani Nyumbani"),
     description: t(
       "Des pistes concrètes pour parler de Dieu avec ses enfants au quotidien.",
@@ -179,7 +179,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-09-28", speaker: "speaker-a", youtubeId: yt,
   },
   {
-    id: "t5", slug: "worship-beyond-songs", type: "teaching", tone: 5, isDemo: true,
+    id: "t5", slug: "worship-beyond-songs", show: "come-close-to-god", type: "teaching", tone: 5, isDemo: true,
     title: t("L'adoration, plus qu'un chant", "Worship Beyond Songs", "Kuabudu Zaidi ya Nyimbo"),
     description: t(
       "L'adoration comme manière de vivre, selon Romains 12.",
@@ -190,7 +190,7 @@ export const MOCK_CONTENTS: LocalizedContent[] = [
     publishedAt: "2026-09-07", speaker: "speaker-b", youtubeId: yt,
   },
   {
-    id: "t6", slug: "first-steps-of-faith", type: "teaching", tone: 2, isDemo: true,
+    id: "t6", slug: "first-steps-of-faith", show: "bridging-the-gap", type: "teaching", tone: 2, isDemo: true,
     title: t("Premiers pas dans la foi", "First Steps of Faith", "Hatua za Kwanza za Imani"),
     description: t(
       "Un parcours pour celles et ceux qui découvrent la foi chrétienne.",

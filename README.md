@@ -53,10 +53,18 @@ dictionaries/          fr.json, en.json, sw.json (mêmes clés, vérifiées par 
 
 ## Design
 
-Direction **Mixed + Green** : espaces clairs (bibliothèques, formulaires, pages institutionnelles) et espaces sombres
-(hero, sélections, lecteur, Bible Stories). Le vert sert d'accent (boutons, état actif, indicateurs). Tokens (couleurs,
-typographie Fraunces/Inter, espacements, rayons, ombres, breakpoints) en tête de `app/globals.css`.
-Les vignettes des contenus de démonstration sont des compositions graphiques locales (aucune image tierce).
+Système **« Bleu ardoise »** : une seule couleur de marque (bleu ardoise) déclinée en nuances, des neutres froids et un
+neutre chaud (papier/sable) réservé aux espaces éditoriaux. Typographie : superfamille **IBM Plex** (Sans pour
+l'interface, Serif pour les titres éditoriaux, Sans Condensed pour les surtitres et les visuels). Tokens en tête de
+`app/globals.css`.
+
+- En-tête court : Émissions, Vidéos, Podcasts, À propos (+ recherche, langue, Soutenir). Prédications, enseignements
+  et Bible Stories sont regroupés sous Vidéos (sous-navigation `components/navigation/FormatNav.tsx`).
+- Chaque rubrique a son ambiance (`PageHero variant`) : Vidéos clair, Prédications nuit, Enseignements papier et serif,
+  Podcasts bleu profond, Bible Stories sable, À propos éditorial.
+- Chaque émission a sa couleur, reprise par ses épisodes. Les vignettes de démonstration sont des cartons typographiques
+  locaux (aucune image tierce), à remplacer par les miniatures et affiches officielles.
+- Pas de rotation automatique ni d'animation décorative ; `prefers-reduced-motion` respecté.
 
 ## Configuration (`.env.example`)
 

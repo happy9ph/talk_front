@@ -18,7 +18,7 @@ export default async function AboutPage({ params }: LangParams) {
   ];
   return (
     <>
-      <PageHero eyebrow={a.founded} title={a.title} intro={a.intro} />
+      <PageHero variant="about" eyebrow={a.founded} title={a.title} intro={a.intro} />
       <section className="block">
         <div className="container mv-grid">
           <div className="mv"><p className="eyebrow">{a.missionTitle}</p><p className="mv-text">{a.mission}</p></div>

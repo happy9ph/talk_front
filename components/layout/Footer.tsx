@@ -15,11 +15,11 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
       <div className="container">
         <div className="cols">
           <div>
-            <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo size={44} /> <span className="wm">Talk <span>The Talk</span></span></Link>
+            <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo size={44} /> <span className="wm">Talk The Talk</span></Link>
             <p className="tagline">{f.tagline}</p>
           </div>
           {col(f.explore, [
-            { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
+            { href: `/${lang}/shows`, label: n.shows }, { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
             { href: `/${lang}/teachings`, label: n.teachings }, { href: `/${lang}/podcasts`, label: n.podcasts },
             { href: `/${lang}/bible-stories`, label: n.bibleStories }, { href: `/${lang}/search`, label: n.search },
           ])}

@@ -8,6 +8,7 @@ const PATHS = {
   close: <path d="M6 6l12 12M18 6 6 18" />,
   chevronLeft: <path d="m15 6-6 6 6 6" />,
   chevronRight: <path d="m9 6 6 6-6 6" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
   share: <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />,
   heart: <path d="M12 20s-7-4.4-9-8.8C1.7 8.3 3.3 5 6.4 5c1.9 0 3.1 1 3.9 2h3.4c.8-1 2-2 3.9-2 3.1 0 4.7 3.3 3.4 6.2C19 15.6 12 20 12 20Z" />,

@@ -29,7 +29,11 @@
     "about": "Kuhusu sisi",
     "contact": "Mawasiliano",
     "support": "Tuunge Mkono",
-    "search": "Tafuta"
+    "search": "Tafuta",
+    "shows": "Vipindi",
+    "all": "Zote",
+    "formats": "Aina za video",
+    "more": "Zaidi"
   },
   "lang": {
     "label": "Lugha",
@@ -37,11 +41,8 @@
   },
   "home": {
     "watch": "Tazama",
-    "discover": "Gundua",
-    "heroAbout": "Sisi ni nani",
     "featuredEyebrow": "Chaguo la wahariri",
     "latestTitle": "Video mpya",
-    "latestText": "Machapisho mapya zaidi ya aina zote.",
     "preachings": "Mahubiri",
     "preachingsText": "Jumbe za kuimarisha imani na kuangaza maisha ya kila siku.",
     "teachings": "Mafundisho",
@@ -51,15 +52,14 @@
     "bibleStories": "Hadithi za Biblia",
     "bibleStoriesText": "Hadithi fupi za Biblia, kila moja na rejea yake.",
     "seeAll": "Tazama zote",
-    "selectionsTitle": "Uteuzi wa wahariri",
-    "selectionsText": "Mfululizo ulioandaliwa na timu ya Talk The Talk.",
     "missionEyebrow": "Dhamira yetu",
     "missionTitle": "Kulisema Neno, na kuliishi.",
     "missionText": "Talk The Talk inakusanya maudhui ya Kikristo yaliyochaguliwa kwa uangalifu na kuyafanya yapatikane kwa lugha tatu, ili kila mtu aweze kugundua, kuelewa na kushiriki imani.",
     "missionCta": "Soma historia yetu",
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk inakua kwa sababu ya wale wanaoamini huduma hii.",
-    "supportCta": "Njia za kutuunga mkono"
+    "supportCta": "Njia za kutuunga mkono",
+    "showsTitle": "Vipindi vyetu"
   },
   "catalog": {
     "searchPlaceholder": "Tafuta kichwa, mada au kifungu…",
@@ -98,6 +98,14 @@
   "videos": {
     "title": "Video",
     "intro": "Maktaba yote ya Talk The Talk: tafuta, chuja na utazame."
+  },
+  "shows": {
+    "title": "Vipindi",
+    "intro": "Vipindi vya Talk The Talk: programu za mara kwa mara za kukusaidia kukua katika imani.",
+    "episodes": "Vipindi {count}",
+    "catalog": "Vipindi vyote",
+    "watchShow": "Tazama kipindi",
+    "provisional": "Maelezo ya muda ya kipindi, yanasubiri kuidhinishwa na timu."
   },
   "preachings": {
     "title": "Mahubiri",
@@ -152,6 +160,7 @@
     "demoBadge": "Onyesho",
     "audioUnavailable": "Sauti ya kipindi hiki bado haipatikani. Itachapishwa hapa mara chanzo kitakapokuwa tayari.",
     "about": "Kuhusu maudhui haya",
+    "show": "Kipindi",
     "demoUnavailable": "Video ya majaribio haikuweza kupakiwa. Maudhui haya si halisi: bado hakuna video halisi iliyounganishwa nayo.",
     "videoUnavailable": "Video hii haipatikani kwa sasa.",
     "openOnYoutube": "Fungua kwenye YouTube",

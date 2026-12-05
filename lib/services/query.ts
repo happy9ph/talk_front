@@ -21,6 +21,7 @@ export function filterContents(items: Content[], q: ContentQuery, searchExtra?: 
     (!q.language || c.language === q.language) &&
     (!q.speaker || c.speaker === q.speaker) &&
     (!q.series || c.series === q.series) &&
+    (!q.show || c.show === q.show) &&
     (!q.q || matchesQuery(c, q.q, searchExtra?.(c))),
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CatalogSection from "@/components/content/CatalogSection";
+import FormatNav from "@/components/navigation/FormatNav";
 import PageHero from "@/components/content/PageHero";
 import Icon from "@/components/ui/Icon";
 import { contentService } from "@/lib/services";
@@ -15,7 +16,8 @@ export default async function BibleStoriesPage({ params }: LangParams) {
   const [items, categories] = await Promise.all([contentService.listAll(lang, "bible-story"), contentService.getCategories(lang)]);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.bibleStories.title} intro={d.bibleStories.intro} compact>
+      <PageHero variant="stories" title={d.bibleStories.title} intro={d.bibleStories.intro}>
+        <FormatNav lang={lang} d={d} current="bible-stories" />
         <p className="ai-callout" role="note"><Icon name="sparkle" size={18} /> <span>{d.bibleStories.aiNotice}</span></p>
       </PageHero>
       <CatalogSection title={d.bibleStories.catalog} lang={lang} dict={d} items={items} categories={categories}

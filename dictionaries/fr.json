@@ -29,7 +29,11 @@
     "about": "À propos",
     "contact": "Contact",
     "support": "Soutenir",
-    "search": "Rechercher"
+    "search": "Rechercher",
+    "shows": "Émissions",
+    "all": "Tout",
+    "formats": "Formats vidéo",
+    "more": "Plus"
   },
   "lang": {
     "label": "Langue",
@@ -37,11 +41,8 @@
   },
   "home": {
     "watch": "Regarder",
-    "discover": "Découvrir",
-    "heroAbout": "Qui sommes-nous ?",
     "featuredEyebrow": "Sélection de la rédaction",
     "latestTitle": "Dernières vidéos",
-    "latestText": "Les publications les plus récentes, tous formats confondus.",
     "preachings": "Prédications",
     "preachingsText": "Des messages pour nourrir la foi et éclairer le quotidien.",
     "teachings": "Enseignements",
@@ -51,15 +52,14 @@
     "bibleStories": "Bible Stories",
     "bibleStoriesText": "Des histoires bibliques courtes, chacune avec sa référence.",
     "seeAll": "Tout voir",
-    "selectionsTitle": "Sélections éditoriales",
-    "selectionsText": "Des parcours composés par l'équipe Talk The Talk.",
     "missionEyebrow": "Notre mission",
     "missionTitle": "Dire la Parole, et la vivre.",
     "missionText": "Talk The Talk rassemble des contenus chrétiens choisis avec soin et les rend accessibles en trois langues, pour que chacun puisse découvrir, comprendre et partager la foi.",
     "missionCta": "Découvrir notre histoire",
     "supportTitle": "Soutenir la mission",
     "supportText": "Talk The Talk grandit grâce à celles et ceux qui croient en cette mission.",
-    "supportCta": "Comment nous soutenir"
+    "supportCta": "Comment nous soutenir",
+    "showsTitle": "Nos émissions"
   },
   "catalog": {
     "searchPlaceholder": "Rechercher un titre, un thème, un passage…",
@@ -98,6 +98,14 @@
   "videos": {
     "title": "Vidéos",
     "intro": "Toute la bibliothèque Talk The Talk : recherchez, filtrez et regardez."
+  },
+  "shows": {
+    "title": "Émissions",
+    "intro": "Les émissions Talk The Talk : des rendez-vous réguliers pour grandir dans la foi.",
+    "episodes": "{count} épisodes",
+    "catalog": "Tous les épisodes",
+    "watchShow": "Voir l'émission",
+    "provisional": "Présentation provisoire de l'émission, à valider par l'équipe."
   },
   "preachings": {
     "title": "Prédications",
@@ -152,6 +160,7 @@
     "demoBadge": "Démo",
     "audioUnavailable": "L'audio de cet épisode n'est pas encore disponible. Il sera publié ici dès que la source sera prête.",
     "about": "À propos de ce contenu",
+    "show": "Émission",
     "demoUnavailable": "La vidéo de démonstration n'a pas pu être chargée. Ce contenu est fictif : aucune vraie vidéo ne lui est associée pour le moment.",
     "videoUnavailable": "Cette vidéo n'est pas disponible pour le moment.",
     "openOnYoutube": "Ouvrir sur YouTube",

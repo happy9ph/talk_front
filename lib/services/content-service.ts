@@ -1,7 +1,7 @@
 // Interface du service de contenus. Les pages ne dependent que de cette interface :
 // remplacer l'implementation de demonstration par un client API ne demande aucune reecriture des pages.
 import type {
-  Category, Collection, Content, ContentQuery, ContentType, Locale, Paginated, PodcastSeries, SearchResult, Speaker,
+  Category, Collection, Content, ContentQuery, ContentType, Locale, Paginated, PodcastSeries, SearchResult, Show, Speaker,
 } from "@/lib/types/content";
 
 export type HomeData = { hero: Content[]; featured: Content | null; collections: Collection[] };
@@ -15,6 +15,8 @@ export interface ContentService {
   getCategories(locale: Locale): Promise<Category[]>;
   getSpeakers(locale: Locale): Promise<Speaker[]>;
   getPodcastSeries(locale: Locale): Promise<PodcastSeries[]>;
+  getShows(locale: Locale): Promise<Show[]>;
+  getShow(locale: Locale, slug: string): Promise<Show | null>;
   getHome(locale: Locale): Promise<HomeData>;
   search(locale: Locale, query: ContentQuery): Promise<SearchResult>;
   listSlugs(): Promise<{ slug: string; publishedAt: string }[]>;

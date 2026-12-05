@@ -31,7 +31,7 @@ export const MOCK_SERIES: { slug: string; title: LocalizedText; description: Loc
       "Simple conversations about living out faith at work, at home and in the city.",
       "Mazungumzo rahisi kuhusu kuishi imani kazini, nyumbani na mjini.",
     ),
-    tone: 2,
+    tone: 4,
   },
   {
     slug: "young-questions",
@@ -41,6 +41,37 @@ export const MOCK_SERIES: { slug: string; title: LocalizedText; description: Loc
       "The questions young believers ask, answered honestly and with care.",
       "Maswali ambayo vijana waumini hujiuliza, yakijibiwa kwa uwazi na upendo.",
     ),
-    tone: 4,
+    tone: 5,
+  },
+];
+
+// Emissions officielles (noms fournis par Talk The Talk). Les accroches et descriptions sont PROVISOIRES, a valider.
+export const MOCK_SHOWS: { slug: string; title: string; tagline: LocalizedText; description: LocalizedText; tone: number }[] = [
+  {
+    slug: "come-close-to-god", title: "Come Close to God", tone: 1,
+    tagline: t("Prière, adoration et intimité avec Dieu", "Prayer, worship and intimacy with God", "Maombi, kuabudu na ukaribu na Mungu"),
+    description: t(
+      "Une émission pour apprendre à s'approcher de Dieu au quotidien, par la prière, l'adoration et la méditation de la Parole.",
+      "A show about drawing near to God every day through prayer, worship and meditating on the Word.",
+      "Kipindi cha kujifunza kumkaribia Mungu kila siku kupitia maombi, kuabudu na kutafakari Neno.",
+    ),
+  },
+  {
+    slug: "do-it-anyway", title: "Do It Anyway", tone: 3,
+    tagline: t("Persévérer et avancer dans la foi", "Persevering and moving forward in faith", "Kuvumilia na kusonga mbele katika imani"),
+    description: t(
+      "Des messages et des témoignages pour continuer à faire le bien et à croire, même quand c'est difficile.",
+      "Messages and testimonies about choosing to do good and keep believing, even when it is hard.",
+      "Jumbe na shuhuda za kuendelea kutenda mema na kuamini, hata pale inapokuwa vigumu.",
+    ),
+  },
+  {
+    slug: "bridging-the-gap", title: "Bridging the Gap", tone: 2,
+    tagline: t("Relier les générations et les cultures", "Connecting generations and cultures", "Kuunganisha vizazi na tamaduni"),
+    description: t(
+      "Une émission qui crée des ponts entre générations, familles et cultures autour de la foi.",
+      "A show that builds bridges between generations, families and cultures around faith.",
+      "Kipindi kinachojenga madaraja kati ya vizazi, familia na tamaduni kupitia imani.",
+    ),
   },
 ];

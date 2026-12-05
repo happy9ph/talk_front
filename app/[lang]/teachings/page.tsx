@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CatalogSection from "@/components/content/CatalogSection";
 import ContentCard from "@/components/content/ContentCard";
+import FormatNav from "@/components/navigation/FormatNav";
 import PageHero from "@/components/content/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contentService } from "@/lib/services";
@@ -23,7 +24,9 @@ export default async function TeachingsPage({ params }: LangParams) {
   const cats = categories.map((k) => ({ ...k, count: items.filter((c) => c.categories.includes(k.slug)).length })).filter((k) => k.count > 0);
   return (
     <>
-      <PageHero eyebrow="Talk The Talk" title={d.teachings.title} intro={d.teachings.intro} compact />
+      <PageHero variant="teachings" title={d.teachings.title} intro={d.teachings.intro}>
+        <FormatNav lang={lang} d={d} current="teachings" />
+      </PageHero>
       <section className="block">
         <div className="container">
           <SectionHeading title={d.teachings.selection} />
