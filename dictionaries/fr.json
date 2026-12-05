@@ -36,6 +36,10 @@
     "label": "Langue",
     "switchTo": "Afficher le site en"
   },
+  "lang": {
+    "label": "Langue",
+    "switchTo": "Afficher le site en"
+  },
   "home": {
     "watch": "Regarder",
     "discover": "Découvrir",
@@ -177,7 +181,11 @@
     "demoBadge": "Démo",
     "audioUnavailable": "L'audio de cet épisode n'est pas encore disponible. Il sera publié ici dès que la source sera prête.",
     "about": "À propos de ce contenu",
-    "show": "Émission"
+    "show": "Émission",
+    "demoUnavailable": "La vidéo de démonstration n'a pas pu être chargée. Ce contenu est fictif : aucune vraie vidéo ne lui est associée pour le moment.",
+    "videoUnavailable": "Cette vidéo n'est pas disponible pour le moment.",
+    "openOnYoutube": "Ouvrir sur YouTube",
+    "retry": "Réessayer"
   },
   "search": {
     "title": "Recherche",

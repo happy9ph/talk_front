@@ -36,6 +36,10 @@
     "label": "Language",
     "switchTo": "View the site in"
   },
+  "lang": {
+    "label": "Language",
+    "switchTo": "View the site in"
+  },
   "home": {
     "watch": "Watch",
     "discover": "Discover",
@@ -177,7 +181,11 @@
     "demoBadge": "Demo",
     "audioUnavailable": "The audio for this episode is not available yet. It will be published here once the source is ready.",
     "about": "About this item",
-    "show": "Show"
+    "show": "Show",
+    "demoUnavailable": "The demo video could not be loaded. This item is fictional: no real video is attached to it yet.",
+    "videoUnavailable": "This video is not available right now.",
+    "openOnYoutube": "Open on YouTube",
+    "retry": "Try again"
   },
   "search": {
     "title": "Search",

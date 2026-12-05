@@ -25,5 +25,10 @@
     "eslint-config-next": "^15.5.9",
     "typescript": "5.7.3",
     "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.34"
+    }
   }
 }

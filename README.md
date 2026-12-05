@@ -63,6 +63,14 @@ Les vignettes des contenus de démonstration sont des compositions graphiques lo
 `NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL` (réservé, non utilisé),
 `NEXT_PUBLIC_DEMO_YOUTUBE_ID`, `NEXT_PUBLIC_CONTACT_EMAIL`. **Jamais de secret dans une variable `NEXT_PUBLIC_*`.**
 
+## Sécurité des dépendances
+
+`npm audit --omit=dev` : 0 vulnérabilité. L'alerte PostCSS embarquée par Next.js est corrigée par un `overrides` ciblé (`postcss ^8.5.34`, même version majeure) ; les alertes restantes concernent Vitest, outil de test non déployé. Détail, impact et versions corrigées : [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md).
+
+## Mode démonstration
+
+Tant que `DATA_SOURCE` vaut `mock` : chaque page porte `<meta name="robots" content="noindex, follow">`, `robots.txt` n'annonce aucun sitemap, aucun JSON-LD n'est émis pour les contenus fictifs, un bandeau « Version de démonstration » est affiché partout et chaque contenu porte un badge « Démo ». Si la vidéo YouTube de test ne se charge pas (erreur ou délai de 12 s), le lecteur affiche un état explicatif avec « Réessayer » et « Ouvrir sur YouTube ».
+
 ## Hors périmètre de cette version
 
 Backend, authentification, paiements et dons en ligne, administration, publication par des partenaires,

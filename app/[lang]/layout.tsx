@@ -24,8 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: `${APP_NAME} — ${d.home.missionTitle}`, template: `%s · ${APP_NAME}` },
     applicationName: APP_NAME,
     ...pageMetadata(lang, "", undefined, d.meta.description),
-    // Site de demonstration : non indexe tant que les contenus sont fictifs.
-    robots: DATA_SOURCE === "mock" ? { index: false, follow: true } : undefined,
+    // Site de demonstration : non indexe tant que les contenus sont fictifs (repris par chaque page via demoRobots).
+    ...(DATA_SOURCE === "mock" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

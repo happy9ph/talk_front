@@ -36,6 +36,10 @@
     "label": "Lugha",
     "switchTo": "Tazama tovuti kwa"
   },
+  "lang": {
+    "label": "Lugha",
+    "switchTo": "Tazama tovuti kwa"
+  },
   "home": {
     "watch": "Tazama",
     "discover": "Gundua",
@@ -177,7 +181,11 @@
     "demoBadge": "Onyesho",
     "audioUnavailable": "Sauti ya kipindi hiki bado haipatikani. Itachapishwa hapa mara chanzo kitakapokuwa tayari.",
     "about": "Kuhusu maudhui haya",
-    "show": "Kipindi"
+    "show": "Kipindi",
+    "demoUnavailable": "Video ya majaribio haikuweza kupakiwa. Maudhui haya si halisi: bado hakuna video halisi iliyounganishwa nayo.",
+    "videoUnavailable": "Video hii haipatikani kwa sasa.",
+    "openOnYoutube": "Fungua kwenye YouTube",
+    "retry": "Jaribu tena"
   },
   "search": {
     "title": "Tafuta",
