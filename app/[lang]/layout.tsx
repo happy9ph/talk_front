@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import { APP_NAME, SITE_URL } from "@/lib/config";
+import { APP_NAME, SITE_URL, SLOGAN } from "@/lib/config";
 import { LOCALES, getDict, headerDict, isLocale } from "@/lib/i18n";
 import { DATA_SOURCE } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const d = getDict(lang);
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${APP_NAME} — ${d.home.missionTitle}`, template: `%s · ${APP_NAME}` },
+    title: { default: `${APP_NAME} — ${SLOGAN}`, template: `%s · ${APP_NAME}` },
     applicationName: APP_NAME,
     ...pageMetadata(lang, "", undefined, d.meta.description),
     // Site de demonstration : non indexe tant que les contenus sont fictifs (repris par chaque page via demoRobots).

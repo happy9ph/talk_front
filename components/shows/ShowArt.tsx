@@ -4,8 +4,8 @@ export default function ShowArt({ title, kicker, tone, image, ratio = "poster" }
   return (
     <span className={`show-art tone-${tone % 6} sa-${ratio}`}>
       {image ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
         <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt="" loading="lazy" className={image.includes("i.ytimg.com") ? "yt" : undefined} />
           <span className="sa-overlay" aria-hidden="true"><span className="sa-title">{title}</span><span className="sa-brand">Talk The Talk</span></span>
         </>

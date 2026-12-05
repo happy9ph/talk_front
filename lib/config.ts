@@ -12,3 +12,5 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 /** Chaine YouTube officielle (playlists des emissions). */
 export const CHANNEL_NAME = "Talk the talk Podcast VVCL";
 export const CHANNEL_URL = "https://www.youtube.com/@TalkthetalkPodcastVVCL";
+/** Slogan de la marque (garde en anglais dans toutes les langues). */
+export const SLOGAN = "Do what you say";

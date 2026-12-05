@@ -6,7 +6,7 @@ import HeroCarousel, { type Slide } from "@/components/media/HeroCarousel";
 import Rail from "@/components/sections/Rail";
 import ShowArt from "@/components/shows/ShowArt";
 import ShowCard from "@/components/shows/ShowCard";
-import { CHANNEL_NAME } from "@/lib/config";
+import { CHANNEL_NAME, SLOGAN } from "@/lib/config";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contentHref } from "@/lib/routes";
@@ -49,7 +49,7 @@ export default async function Home({ params }: LangParams) {
 
   return (
     <>
-      <h1 className="sr-only">Talk The Talk — {h.missionTitle}</h1>
+      <h1 className="sr-only">Talk The Talk — {SLOGAN}</h1>
 
       <section className="home-hero">
         <div className="container">
@@ -130,7 +130,8 @@ export default async function Home({ params }: LangParams) {
         <div className="container mission-grid">
           <div>
             <p className="eyebrow">{h.missionEyebrow}</p>
-            <h2>{h.missionTitle}</h2>
+            <h2 className="slogan" lang="en">{SLOGAN}.</h2>
+            <p className="mission-sub">{h.missionTitle}</p>
             <p className="lede">{h.missionText}</p>
             <p className="founded-note">{d.footer.founded}</p>
             <Link href={`/${lang}/about`} className="btn ghost">{h.missionCta}</Link>
