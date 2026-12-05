@@ -31,7 +31,10 @@
     "support": "Support Us",
     "search": "Search"
   },
-  "lang": { "label": "Language", "switchTo": "View the site in" },
+  "lang": {
+    "label": "Language",
+    "switchTo": "View the site in"
+  },
   "home": {
     "watch": "Watch",
     "discover": "Discover",
@@ -85,8 +88,17 @@
     "next": "Next",
     "filters": "Filters"
   },
-  "types": { "video": "Video", "preaching": "Sermon", "teaching": "Teaching", "podcast": "Podcast", "bible-story": "Bible Story" },
-  "videos": { "title": "Videos", "intro": "The whole Talk The Talk library: search, filter and watch." },
+  "types": {
+    "video": "Video",
+    "preaching": "Sermon",
+    "teaching": "Teaching",
+    "podcast": "Podcast",
+    "bible-story": "Bible Story"
+  },
+  "videos": {
+    "title": "Videos",
+    "intro": "The whole Talk The Talk library: search, filter and watch."
+  },
   "preachings": {
     "title": "Sermons",
     "intro": "Messages rooted in Scripture, for everyday faith.",
@@ -139,7 +151,11 @@
     "aiBadge": "AI",
     "demoBadge": "Demo",
     "audioUnavailable": "The audio for this episode is not available yet. It will be published here once the source is ready.",
-    "about": "About this item"
+    "about": "About this item",
+    "demoUnavailable": "The demo video could not be loaded. This item is fictional: no real video is attached to it yet.",
+    "videoUnavailable": "This video is not available right now.",
+    "openOnYoutube": "Open on YouTube",
+    "retry": "Try again"
   },
   "search": {
     "title": "Search",
