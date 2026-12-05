@@ -1,32 +1,79 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
 
+const ORIGIN = "https://www.youtube-nocookie.com";
+const READY_TIMEOUT_MS = 12000;
+
+type Labels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string };
+
 // Lecteur YouTube "facade" : rien n'est charge depuis YouTube avant le clic (performance + confidentialite).
-// Domaine youtube-nocookie, lecture integree conforme aux conditions de YouTube (aucun telechargement ni rehebergement).
-export default function VideoPlayer({ youtubeId, title, playLabel, note, poster }: {
-  youtubeId: string; title: string; playLabel: string; note: string; poster: React.ReactNode;
-}) {
-  const [active, setActive] = useState(false);
+// Apres le clic, le lecteur integre (youtube-nocookie) est surveille via son protocole postMessage :
+// si YouTube signale une erreur (video supprimee, privee, integration interdite) ou ne repond pas,
+// un etat de repli propre remplace le lecteur casse. Aucun telechargement ni rehebergement.
+export default function VideoPlayer({ youtubeId, title, labels, poster }: { youtubeId: string; title: string; labels: Labels; poster: React.ReactNode }) {
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const frame = useRef<HTMLIFrameElement>(null);
   const id = encodeURIComponent(youtubeId);
+
+  useEffect(() => {
+    if (state !== "loading") return;
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;
+      let data: { event?: string; info?: unknown } | null = null;
+      try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
+      if (data?.event === "onError") setState("error");
+      else if (data?.event === "onReady" || data?.event === "infoDelivery" || data?.event === "initialDelivery") setState("ready");
+    };
+    window.addEventListener("message", onMessage);
+    const timer = setTimeout(() => setState((s) => (s === "loading" ? "error" : s)), READY_TIMEOUT_MS);
+    return () => { window.removeEventListener("message", onMessage); clearTimeout(timer); };
+  }, [state]);
+
+  // Abonnement aux evenements du lecteur (equivalent minimal de l'API IFrame, sans charger de script tiers).
+  const listen = () => {
+    const w = frame.current?.contentWindow;
+    if (!w) return;
+    w.postMessage(JSON.stringify({ event: "listening", id: "ttt-player", channel: "widget" }), ORIGIN);
+    w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onError"], id: "ttt-player", channel: "widget" }), ORIGIN);
+  };
+
+  if (state === "error") {
+    return (
+      <div className="player is-error">
+        {poster}
+        <div className="player-overlay static" role="status">
+          <span className="playbtn lg muted"><Icon name="info" size={28} /></span>
+          <span className="player-note">{labels.unavailable}</span>
+          <span className="player-actions">
+            <button type="button" className="btn sm" onClick={() => setState("loading")}>{labels.retry}</button>
+            <a className="btn ghost sm" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">{labels.openOnYoutube}</a>
+          </span>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="player">
-      {active ? (
-        <iframe
-          title={title}
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
-          allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
-      ) : (
-        <button type="button" className="player-facade" onClick={() => setActive(true)} aria-label={`${playLabel} : ${title}`}>
+      {state === "idle" ? (
+        <button type="button" className="player-facade" onClick={() => setState("loading")} aria-label={`${labels.play} : ${title}`}>
           {poster}
           <span className="player-overlay">
             <span className="playbtn lg"><Icon name="play" size={30} /></span>
-            <span className="player-note">{note}</span>
+            <span className="player-note">{labels.note}</span>
           </span>
         </button>
+      ) : (
+        <iframe
+          ref={frame}
+          title={title}
+          src={`${ORIGIN}/embed/${id}?autoplay=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin)}`}
+          allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          onLoad={listen}
+        />
       )}
     </div>
   );

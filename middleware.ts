@@ -1,18 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { DEFAULT_LOCALE, LANG_COOKIE, LOCALES } from "@/lib/i18n";
+import { negotiateLocale } from "@/lib/locale-negotiation";
 
-// Redirige les chemins sans langue (/, /videos...) vers /{langue}/... :
-// cookie du choix precedent, sinon Accept-Language, sinon langue par defaut (configurable via NEXT_PUBLIC_DEFAULT_LOCALE).
+// Redirige les chemins sans langue (/, /videos...) vers /{langue}/...
+// Priorite : cookie ttt_lang > Accept-Language (coefficients q respectes) > NEXT_PUBLIC_DEFAULT_LOCALE.
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
   if (LOCALES.some((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`))) return;
-  const cookie = req.cookies.get(LANG_COOKIE)?.value;
-  const accept = req.headers.get("accept-language")?.toLowerCase() ?? "";
-  const fromHeader = accept.split(",").map((p) => p.trim().slice(0, 2)).find((p) => (LOCALES as readonly string[]).includes(p));
-  const lang = LOCALES.find((l) => l === cookie) ?? LOCALES.find((l) => l === fromHeader) ?? DEFAULT_LOCALE;
+  const lang = negotiateLocale(
+    { cookie: req.cookies.get(LANG_COOKIE)?.value, acceptLanguage: req.headers.get("accept-language") },
+    { supported: LOCALES, fallback: DEFAULT_LOCALE },
+  );
   const url = req.nextUrl.clone();
   url.pathname = `/${lang}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(url);
+  const res = NextResponse.redirect(url);
+  res.headers.set("Vary", "Accept-Language, Cookie");
+  return res;
 }
 
 export const config = { matcher: ["/((?!_next|api|.*\\..*).*)"] };

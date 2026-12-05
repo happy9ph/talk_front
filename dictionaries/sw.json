@@ -31,7 +31,10 @@
     "support": "Tuunge Mkono",
     "search": "Tafuta"
   },
-  "lang": { "label": "Lugha", "switchTo": "Tazama tovuti kwa" },
+  "lang": {
+    "label": "Lugha",
+    "switchTo": "Tazama tovuti kwa"
+  },
   "home": {
     "watch": "Tazama",
     "discover": "Gundua",
@@ -85,8 +88,17 @@
     "next": "Inayofuata",
     "filters": "Vichujio"
   },
-  "types": { "video": "Video", "preaching": "Mahubiri", "teaching": "Fundisho", "podcast": "Podikasti", "bible-story": "Hadithi ya Biblia" },
-  "videos": { "title": "Video", "intro": "Maktaba yote ya Talk The Talk: tafuta, chuja na utazame." },
+  "types": {
+    "video": "Video",
+    "preaching": "Mahubiri",
+    "teaching": "Fundisho",
+    "podcast": "Podikasti",
+    "bible-story": "Hadithi ya Biblia"
+  },
+  "videos": {
+    "title": "Video",
+    "intro": "Maktaba yote ya Talk The Talk: tafuta, chuja na utazame."
+  },
   "preachings": {
     "title": "Mahubiri",
     "intro": "Jumbe zilizojengwa juu ya Maandiko, kwa imani ya kila siku.",
@@ -139,7 +151,11 @@
     "aiBadge": "AI",
     "demoBadge": "Onyesho",
     "audioUnavailable": "Sauti ya kipindi hiki bado haipatikani. Itachapishwa hapa mara chanzo kitakapokuwa tayari.",
-    "about": "Kuhusu maudhui haya"
+    "about": "Kuhusu maudhui haya",
+    "demoUnavailable": "Video ya majaribio haikuweza kupakiwa. Maudhui haya si halisi: bado hakuna video halisi iliyounganishwa nayo.",
+    "videoUnavailable": "Video hii haipatikani kwa sasa.",
+    "openOnYoutube": "Fungua kwenye YouTube",
+    "retry": "Jaribu tena"
   },
   "search": {
     "title": "Tafuta",

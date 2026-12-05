@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { APP_NAME } from "./config";
+import { DATA_SOURCE } from "./services";
 import { DEFAULT_LOCALE, LOCALES, getDict, isLocale, type Dict, type Locale } from "./i18n";
 
 export type LangParams = { params: Promise<{ lang: string }> };
@@ -29,6 +30,8 @@ export function pageMetadata(lang: Locale, path: string, title: string | undefin
     },
     twitter: { card: "summary_large_image", title: title ?? APP_NAME, description },
     ...Object.fromEntries(Object.entries(extra).filter(([k]) => k !== "openGraph")),
+    // Mode demonstration : noindex sur chaque page, place en dernier pour qu'aucune page ne puisse le lever.
+    ...(DATA_SOURCE === "mock" ? { robots: { index: false, follow: true } } : {}),
   };
 }
 

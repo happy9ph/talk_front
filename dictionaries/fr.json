@@ -31,7 +31,10 @@
     "support": "Soutenir",
     "search": "Rechercher"
   },
-  "lang": { "label": "Langue", "switchTo": "Afficher le site en" },
+  "lang": {
+    "label": "Langue",
+    "switchTo": "Afficher le site en"
+  },
   "home": {
     "watch": "Regarder",
     "discover": "Découvrir",
@@ -85,8 +88,17 @@
     "next": "Suivant",
     "filters": "Filtres"
   },
-  "types": { "video": "Vidéo", "preaching": "Prédication", "teaching": "Enseignement", "podcast": "Podcast", "bible-story": "Bible Story" },
-  "videos": { "title": "Vidéos", "intro": "Toute la bibliothèque Talk The Talk : recherchez, filtrez et regardez." },
+  "types": {
+    "video": "Vidéo",
+    "preaching": "Prédication",
+    "teaching": "Enseignement",
+    "podcast": "Podcast",
+    "bible-story": "Bible Story"
+  },
+  "videos": {
+    "title": "Vidéos",
+    "intro": "Toute la bibliothèque Talk The Talk : recherchez, filtrez et regardez."
+  },
   "preachings": {
     "title": "Prédications",
     "intro": "Des messages ancrés dans les Écritures, pour la foi de tous les jours.",
@@ -139,7 +151,11 @@
     "aiBadge": "IA",
     "demoBadge": "Démo",
     "audioUnavailable": "L'audio de cet épisode n'est pas encore disponible. Il sera publié ici dès que la source sera prête.",
-    "about": "À propos de ce contenu"
+    "about": "À propos de ce contenu",
+    "demoUnavailable": "La vidéo de démonstration n'a pas pu être chargée. Ce contenu est fictif : aucune vraie vidéo ne lui est associée pour le moment.",
+    "videoUnavailable": "Cette vidéo n'est pas disponible pour le moment.",
+    "openOnYoutube": "Ouvrir sur YouTube",
+    "retry": "Réessayer"
   },
   "search": {
     "title": "Recherche",
