@@ -1,6 +1,6 @@
 // DONNEES DE DEMONSTRATION. Evenements fictifs (cultes, prieres, conference, enregistrement en public) pour montrer
 // la mise en page de l'agenda. Aucune date, adresse ni inscription reelle : tout est marque isDemo et badge « Démo ».
-// A remplacer par les vrais rendez-vous de Viens et Viens Church (ou par l'API) : voir docs/API_CONTRACTS.md.
+// A remplacer par les vrais rendez-vous de Viens et Vois Church (ou par l'API) : voir docs/API_CONTRACTS.md.
 // Les dates sont calculees a partir d'aujourd'hui pour que la demonstration reste toujours « a venir ».
 import { CHURCH_CITY, CHURCH_LIVE_URL, EVENT_UTC_OFFSET } from "@/lib/config";
 import type { LocalizedChurchEvent, LocalizedText } from "@/lib/types/content";
@@ -36,7 +36,7 @@ const single = (now: Date, days: number, time: string, durationMin: number) => {
   return { startsAt, endsAt: plusMinutes(startsAt, durationMin) };
 };
 
-const CHURCH = { name: "Viens et Viens Church", address: null, city: CHURCH_CITY };
+const CHURCH = { name: "Viens et Vois Church", address: null, city: CHURCH_CITY };
 
 export const mockEvents = (now = new Date()): LocalizedChurchEvent[] => [
   {
