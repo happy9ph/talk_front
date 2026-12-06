@@ -1,4 +1,5 @@
 "use client";
+import { SkeletonCards } from "@/components/ui/Skeleton";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import ContentCard, { type CardVariant } from "./ContentCard";
@@ -116,9 +117,14 @@ export default function ContentExplorer({ lang, dict, items, categories, speaker
           action={filtered ? <button type="button" className="btn ghost sm" onClick={() => { setQ(""); startTransition(() => router.replace(pathname, { scroll: false })); }}>{c.reset}</button> : undefined} />
       ) : (
         <>
-          <div className={`${variant === "row" ? "rows" : variant === "story" ? "stories" : "cards"}${isPending ? " is-pending" : ""}`}>
-            {result.items.map((it) => <ContentCard key={it.id} c={it} lang={lang} dict={dict} variant={variant} speakerName={it.speaker ? speakerName[it.speaker] : undefined} />)}
-          </div>
+          {isPending && variant === "default" ? (
+            // Pendant la mise a jour des filtres : squelettes a la place des anciennes cartes.
+            <SkeletonCards count={Math.min(8, Math.max(4, result.items.length))} />
+          ) : (
+            <div className={`${variant === "row" ? "rows" : variant === "story" ? "stories" : "cards"}${isPending ? " is-pending" : ""}`}>
+              {result.items.map((it) => <ContentCard key={it.id} c={it} lang={lang} dict={dict} variant={variant} speakerName={it.speaker ? speakerName[it.speaker] : undefined} />)}
+            </div>
+          )}
           <Pagination page={result.pagination.page} totalPages={result.pagination.totalPages} onChange={(p) => update({ page: p }, true)}
             labels={{ previous: c.previous, next: c.next, page: c.page, nav: dict.a11y.pagination }} />
         </>
