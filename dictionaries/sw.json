@@ -58,13 +58,7 @@
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk inakua kwa sababu ya wale wanaoamini huduma hii.",
     "supportCta": "Njia za kutuunga mkono",
-    "showsTitle": "Vipindi vyetu",
-    "factShows": "Vipindi {count}",
-    "factShowsText": "Vipindi vya kukua katika imani",
-    "factLangs": "Lugha 4",
-    "factLangsText": "Français, English, Kiswahili, Chinyanja",
-    "factFree": "Bila malipo",
-    "factFreeText": "Bila kujisajili wala usajili wa kulipia"
+    "showsTitle": "Vipindi vyetu"
   },
   "catalog": {
     "searchPlaceholder": "Tafuta kichwa, mada au kifungu…",

@@ -58,13 +58,7 @@
     "supportTitle": "Soutenir la mission",
     "supportText": "Talk The Talk grandit grâce à celles et ceux qui croient en cette mission.",
     "supportCta": "Comment nous soutenir",
-    "showsTitle": "Nos émissions",
-    "factShows": "{count} émissions",
-    "factShowsText": "Des rendez-vous pour grandir dans la foi",
-    "factLangs": "4 langues",
-    "factLangsText": "Français, English, Kiswahili, Chinyanja",
-    "factFree": "Accès libre",
-    "factFreeText": "Sans inscription ni abonnement"
+    "showsTitle": "Nos émissions"
   },
   "catalog": {
     "searchPlaceholder": "Rechercher un titre, un thème, un passage…",
