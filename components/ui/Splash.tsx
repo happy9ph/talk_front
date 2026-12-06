@@ -6,7 +6,6 @@ import { SLOGAN } from "@/lib/config";
 // Ecran d'accueil de marque, une seule fois par session de navigation.
 // Un court script place `splash` sur <html> avant le premier rendu si la session ne l'a pas encore vu :
 // sans JavaScript, ou lors des visites suivantes, l'ecran n'apparait jamais (aucun flash).
-export const SPLASH_SCRIPT = `try{if(!sessionStorage.getItem("ttt_splash")){document.documentElement.classList.add("splash");sessionStorage.setItem("ttt_splash","1")}}catch(e){}`;
 
 export default function Splash() {
   useEffect(() => {
