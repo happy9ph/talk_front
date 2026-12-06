@@ -130,7 +130,12 @@
     "navLabel": "Mndandanda wa pulogalamu",
     "official": "Gawo lovomerezeka",
     "latestVideo": "Vidiyo yatsopano",
-    "playlist": "Mndandanda wovomerezeka"
+    "playlist": "Mndandanda wovomerezeka",
+    "nowPlaying": "Ikusewera tsopano",
+    "upNext": "Yotsatira",
+    "videoCount": "Makanema {count}",
+    "autoNext": "Kusewera motsatizana: kanema yotsatira iyamba yokha.",
+    "videoOne": "Kanema 1"
   },
   "preachings": {
     "title": "Maulaliki",

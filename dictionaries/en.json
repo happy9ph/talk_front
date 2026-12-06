@@ -130,7 +130,12 @@
     "navLabel": "Show navigation",
     "official": "Official episode",
     "latestVideo": "Latest video",
-    "playlist": "Official playlist"
+    "playlist": "Official playlist",
+    "nowPlaying": "Now playing",
+    "upNext": "Up next",
+    "videoCount": "{count} videos",
+    "autoNext": "Continuous play: the next video starts automatically.",
+    "videoOne": "1 video"
   },
   "preachings": {
     "title": "Sermons",

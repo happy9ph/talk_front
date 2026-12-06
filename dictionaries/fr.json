@@ -130,7 +130,12 @@
     "navLabel": "Navigation de l'émission",
     "official": "Épisode officiel",
     "latestVideo": "Dernière vidéo",
-    "playlist": "Playlist officielle"
+    "playlist": "Playlist officielle",
+    "nowPlaying": "En lecture",
+    "upNext": "À suivre",
+    "videoCount": "{count} vidéos",
+    "autoNext": "Lecture enchaînée : la vidéo suivante démarre automatiquement.",
+    "videoOne": "1 vidéo"
   },
   "preachings": {
     "title": "Prédications",

@@ -13,26 +13,41 @@ type Labels = { play: string; note: string; unavailable: string; openOnYoutube: 
 // un etat de repli propre remplace le lecteur casse. Aucun telechargement ni rehebergement.
 // cover : l'affiche est la miniature officielle de la video. Elle reste visible tant que la video ne joue pas,
 // avec un simple bouton lecture (sans voile ni texte par-dessus l'image).
-export default function VideoPlayer({ youtubeId, title, labels, poster, cover = false, playlistId, autoStart = false }: {
-  youtubeId: string; title: string; labels: Labels; poster: React.ReactNode; cover?: boolean; playlistId?: string; autoStart?: boolean;
+// onEnded : appele quand la video est terminee (lecture enchainee d'une liste de videos).
+export default function VideoPlayer({ youtubeId, title, labels, poster, cover = false, playlistId, autoStart = false, onEnded }: {
+  youtubeId: string; title: string; labels: Labels; poster: React.ReactNode; cover?: boolean; playlistId?: string; autoStart?: boolean; onEnded?: () => void;
 }) {
   // autoStart : lecteur ouvert par un geste explicite (bouton "Regarder"), la lecture demarre tout de suite.
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">(autoStart ? "loading" : "idle");
   const frame = useRef<HTMLIFrameElement>(null);
   const id = encodeURIComponent(youtubeId);
+  const endedRef = useRef(onEnded);
+  useEffect(() => { endedRef.current = onEnded; }, [onEnded]);
+  const live = state === "loading" || state === "ready";
 
   useEffect(() => {
-    if (state !== "loading") return;
+    if (!live) return;
+    let ended = false;
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== ORIGIN || e.source !== frame.current?.contentWindow) return;
       let data: { event?: string; info?: unknown } | null = null;
       try { data = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch { return; }
-      if (data?.event === "onError") setState("error");
-      else if (data?.event === "onReady" || data?.event === "infoDelivery" || data?.event === "initialDelivery") setState("ready");
+      if (data?.event === "onError") { setState("error"); return; }
+      if (data?.event === "onReady" || data?.event === "infoDelivery" || data?.event === "initialDelivery") setState((s) => (s === "loading" ? "ready" : s));
+      // Etat 0 = video terminee (evenement onStateChange, ou playerState dans infoDelivery).
+      const info = data?.info as { playerState?: number } | number | undefined;
+      const playerState = data?.event === "onStateChange" ? info : typeof info === "object" && info ? info.playerState : undefined;
+      if (playerState === 0 && !ended) { ended = true; endedRef.current?.(); }
+      else if (playerState === 1) ended = false;
     };
     window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [live]);
+
+  useEffect(() => {
+    if (state !== "loading") return;
     const timer = setTimeout(() => setState((s) => (s === "loading" ? "error" : s)), READY_TIMEOUT_MS);
-    return () => { window.removeEventListener("message", onMessage); clearTimeout(timer); };
+    return () => clearTimeout(timer);
   }, [state]);
 
   // Abonnement aux evenements du lecteur (equivalent minimal de l'API IFrame, sans charger de script tiers).
@@ -41,6 +56,7 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
     if (!w) return;
     w.postMessage(JSON.stringify({ event: "listening", id: "ttt-player", channel: "widget" }), ORIGIN);
     w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onError"], id: "ttt-player", channel: "widget" }), ORIGIN);
+    w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onStateChange"], id: "ttt-player", channel: "widget" }), ORIGIN);
   };
 
   if (state === "error") {
