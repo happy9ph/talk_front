@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
-import Splash, { SPLASH_SCRIPT } from "@/components/ui/Splash";
+import Motion from "@/components/ui/Motion";
+import Splash from "@/components/ui/Splash";
+import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@/lib/boot-scripts";
 import { APP_NAME, SITE_URL, SLOGAN } from "@/lib/config";
 import { LOCALES, getDict, headerDict, isLocale } from "@/lib/i18n";
 import { DATA_SOURCE } from "@/lib/services";
@@ -40,8 +42,9 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={lang} suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT + MOTION_SCRIPT }} />
         <Splash />
+        <Motion />
         <a className="skip" href="#main">{d.a11y.skip}</a>
         <Header lang={lang} dict={headerDict(d)} />
         <main id="main" tabIndex={-1}>{children}</main>
