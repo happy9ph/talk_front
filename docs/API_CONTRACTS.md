@@ -62,7 +62,7 @@ Les pages n'importent que `contentService` (`lib/services/index.ts`), qui implé
   "id": "ev-sunday", "slug": "culte-du-dimanche", "kind": "worship | prayer | conference | youth | live",
   "title": "Culte du dimanche", "summary": "…", "description": "…",
   "startsAt": "2026-12-06T10:00:00+02:00", "endsAt": "2026-12-06T12:30:00+02:00",
-  "recurrence": "weekly", "venue": { "name": "Viens et Viens Church", "address": null, "city": null },
+  "recurrence": "weekly", "venue": { "name": "Viens et Vois Church", "address": null, "city": null },
   "liveUrl": "https://…", "registerUrl": null, "image": null, "tone": 1, "featured": false, "isDemo": false
 }
 ```

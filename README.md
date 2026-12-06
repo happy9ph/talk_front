@@ -1,6 +1,6 @@
 # talk_front — Talk The Talk Web
 
-Frontend du média chrétien **Talk The Talk** (fondé par Viens et Viens Church).
+Frontend du média chrétien **Talk The Talk** (fondé par Viens et Vois Church).
 Next.js 15 (App Router) · React 19 · TypeScript · CSS natif (design system centralisé). Trois langues : `fr`, `en`, `sw`.
 
 > **Version de démonstration.** Le site fonctionne sans backend ni réseau, avec des données fictives centralisées
