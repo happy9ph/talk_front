@@ -337,7 +337,7 @@
     "provisional": "Maandishi ya muda: hati hii inapaswa kuhakikiwa kisheria kabla ya uzinduzi rasmi.",
     "privacy": {
       "title": "Sera ya Faragha",
-      "intro": "Sera hii ya muda inaeleza data inayoshughulikiwa na tovuti kwa sasa. Hakuna akaunti za watumiaji, matangazo wala zana za kupima wageni zinazotumika.",
+      "intro": "Sera hii ya muda inaeleza data inayoshughulikiwa na tovuti kwa sasa. Hakuna akaunti za watumiaji wala matangazo; upimaji wa wageni hauwatambui watu na hautumii vidakuzi.",
       "s1Title": "Chaguo la lugha",
       "s1Text": "Tovuti huhifadhi chaguo lako la lugha katika kidakuzi cha kiutendaji (ttt_lang) kwa mwaka mmoja. Hakitumiki kwa matangazo.",
       "s2Title": "Video za YouTube",
@@ -346,8 +346,10 @@
       "s3Text": "Katika toleo hili, taarifa unazoandika kwenye fomu zinabaki kwenye kivinjari chako na hazitumwi wala kuhifadhiwa.",
       "s4Title": "Uhifadhi wa tovuti",
       "s4Text": "Tovuti inahifadhiwa na mtoa huduma wa kiufundi anayeweza kuhifadhi kumbukumbu za kiufundi (anwani ya IP, tarehe, ukurasa ulioombwa) kwa ajili ya usalama.",
-      "s5Title": "Maswali",
-      "s5Text": "Kwa swali lolote kuhusu data yako, tumia ukurasa wa Mawasiliano."
+      "s5Title": "Upimaji wa wageni",
+      "s5Text": "Ili kujua kurasa zipi zinatazamwa na kupima kasi ya tovuti, tunatumia Vercel Web Analytics na Speed Insights. Zana hizi haziweki vidakuzi, hazikufuatilii kwenye tovuti nyingine na huhifadhi takwimu za jumla tu (ukurasa uliotazamwa, nchi, aina ya kifaa, muda wa kupakia). Hakuna data inayouzwa wala kutumiwa kwa matangazo.",
+      "s6Title": "Maswali",
+      "s6Text": "Kwa swali lolote kuhusu data yako, tumia ukurasa wa Mawasiliano."
     },
     "terms": {
       "title": "Masharti ya Matumizi",
@@ -369,7 +371,7 @@
       "s2Title": "Maudhui ya wahusika wengine",
       "s2Text": "Kicheza video cha YouTube hupakiwa tu baada ya kubofya “Cheza”. YouTube inaweza kisha kuweka vidakuzi vyake.",
       "s3Title": "Upimaji wa wageni na matangazo",
-      "s3Text": "Hakuna vidakuzi vya kupima wageni wala vya matangazo vinavyotumika katika toleo hili."
+      "s3Text": "Upimaji wa wageni (Vercel Web Analytics) hufanya kazi bila vidakuzi. Hakuna vidakuzi vya matangazo vinavyotumika."
     },
     "notice": {
       "title": "Taarifa za Kisheria",
@@ -377,9 +379,11 @@
       "s1Title": "Mchapishaji",
       "s1Text": "Talk The Talk ni mpango wa Viens et Vois Church. Taarifa kamili za kisheria (jina la taasisi, anwani, msimamizi wa uchapishaji) zitaongezwa baada ya kuidhinishwa.",
       "s2Title": "Uhifadhi wa tovuti",
-      "s2Text": "Taarifa za uhifadhi zitakamilishwa.",
+      "s2Text": "Tovuti imehifadhiwa na Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Marekani (vercel.com).",
       "s3Title": "Haki miliki",
-      "s3Text": "Alama za biashara, nembo na maudhui yanayoonyeshwa yanalindwa. Matumizi yoyote yasiyoidhinishwa yamekatazwa."
+      "s3Text": "Alama za biashara, nembo na maudhui yanayoonyeshwa yanalindwa. Matumizi yoyote yasiyoidhinishwa yamekatazwa.",
+      "s4Title": "Mawasiliano",
+      "s4Text": "Kwa swali lolote kuhusu tovuti au maudhui yake, tumia ukurasa wa Mawasiliano."
     }
   },
   "footer": {
@@ -402,7 +406,10 @@
     "notFoundTitle": "Ukurasa haupatikani",
     "notFoundText": "Ukurasa unaoutafuta haupo au umehamishwa.",
     "home": "Rudi nyumbani",
-    "search": "Tafuta kwenye tovuti"
+    "search": "Tafuta kwenye tovuti",
+    "suggest": "Au endelea kuvinjari:",
+    "searchLabel": "Tafuta kwenye tovuti",
+    "searchGo": "Tafuta"
   },
   "events": {
     "title": "Matukio",

@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
 
 // Garder synchronise avec le selecteur de globals.css (section "Mouvement").
 export const REVEAL_SELECTOR = [
-  ".ph-text", ".ph-aside", ".section-heading", ".rail > *", ".cards > *", ".rows > *", ".mag-lead", ".mag-item", ".mini-series",
+  ".section-heading", ".rail > *", ".cards > *", ".rows > *", ".mag-lead", ".mag-item", ".mini-series",
   ".mission-grid > *", ".poster-grid > *", ".story-grid > *", ".series-grid > *", ".ep-list > *", ".values > *", ".mv-grid > *",
   ".faq-grid > *", ".theme-grid > *", ".featured-grid > *", ".speaker-list > *", ".give-block", ".founder-card", ".cta-inner",
 ].map((s) => `main ${s}`).join(",");
@@ -34,8 +34,20 @@ export default function Motion() {
         io.unobserve(el);
       }
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    // observe() est idempotent : on peut rebalayer sans risque (elements des mises en page conservees compris).
-    const scan = () => document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => { if (!el.classList.contains("is-in")) io.observe(el); });
+    // Au premier passage, ce qui est deja a l'ecran reste tel quel (affiche des le rendu serveur, sans attendre ce script :
+    // pas de clignotement ni de retard d'affichage). Seuls les blocs plus bas sont masques puis reveles au defilement.
+    // Les blocs ajoutes ensuite (filtres, onglets) sont tous animes. observe() est idempotent : on peut rebalayer sans risque.
+    let first = true;
+    const scan = () => {
+      const vh = window.innerHeight;
+      document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
+        if (el.classList.contains("is-in") || el.classList.contains("rv-skip")) return;
+        if (first && el.getBoundingClientRect().top < vh) { el.classList.add("rv-skip"); return; }
+        el.classList.add("rv-wait");
+        io.observe(el);
+      });
+      first = false;
+    };
     scan();
     root.classList.add("motion-ready");
     let raf = 0;

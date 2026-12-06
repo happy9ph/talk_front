@@ -572,6 +572,13 @@ main:focus { outline: none; }
 .not-found .container { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .nf-code { font: 500 clamp(4rem, 12vw, 7rem)/1 var(--font-serif); color: var(--ardoise); }
 .not-found h1 { font-size: var(--fs-h2); } .not-found p { color: var(--muted); margin-bottom: 10px; }
+.nf-search { display: flex; align-items: center; gap: 10px; width: min(100%, 520px); margin: 8px 0 6px; padding: 6px 6px 6px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); }
+.nf-search:focus-within { border-color: var(--ardoise); box-shadow: 0 0 0 3px var(--ardoise-soft); }
+.nf-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; color: var(--ink); padding: 8px 0; outline: none; }
+.nf-search .btn { min-height: 40px; padding: 0 18px; border-radius: 999px; }
+.nf-links { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 10px 0 18px; }
+.nf-links p { margin: 0; font-size: .9rem; }
+.nf-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
 /* ---------- Pied de page ---------- */
 .site-footer { background: var(--ink); color: var(--on-dark-muted); padding: 64px 0 28px; font-size: .92rem; }
@@ -656,6 +663,7 @@ main:focus { outline: none; }
 .gp-fields { margin: 0 0 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
 .gp-field { padding: 10px 0; border-bottom: 1px solid var(--border); min-width: 0; }
 .gp-accounts .gp-field { padding: 0; border: 0; }
+.gp-acc-fields { display: contents; } .gp-ref { margin: 0; }
 .gp-field.wide { border: 1px dashed var(--rule); border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 4px; }
 .gp-field dt { font: 600 .68rem/1.2 var(--font-cond); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 .gp-field dd { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -1050,7 +1058,7 @@ html.splash body { overflow: hidden; }
 .tile-title { font: 700 clamp(1.5rem, 2.2vw, 2rem)/.95 var(--font-cond); text-transform: uppercase; letter-spacing: 0; }
 .tile-lead .tile-title { font-size: clamp(2.4rem, 4.6vw, 4rem); }
 .tile-sub { color: #cfd7e3; font-size: .9rem; line-height: 1.35; }
-.tile-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .84rem; font-weight: 600; color: #fff; opacity: .85; }
+.tile-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; min-height: 32px; font-size: .84rem; font-weight: 600; color: #fff; opacity: .85; }
 .tile-more:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .tile:not(.tile-lead) .tile-more { display: none; }
 .tile-play { position: absolute; right: clamp(14px, 1.6vw, 22px); bottom: clamp(14px, 1.6vw, 22px); z-index: 2; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .95); color: #0a0d14; pointer-events: none; transition: transform .2s var(--ease); }
@@ -1100,7 +1108,7 @@ html.splash body { overflow: hidden; }
 .mag-thumb .tc-title { font-size: .8rem; } .mag-thumb .tc-kicker, .mag-thumb .tc-ref, .mag-thumb .dur { display: none; }
 .mag-h { display: block; font: 500 1.3rem/1.15 var(--font-serif); letter-spacing: -.01em; }
 .mag-item:hover .mag-h { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.mag-item small { display: block; color: #7a746a; font-size: .84rem; margin-top: 8px; }
+.mag-item small { display: block; color: #5f5a52; font-size: .84rem; margin-top: 8px; }
 @media (max-width: 900px) { .mag-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .mag-item { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; } .mag-h { font-size: 1.1rem; } }
 
@@ -1238,20 +1246,17 @@ body { background: #fff; }
 
 /* Transition de page : fondu court a chaque navigation. */
 .page-in { animation: page-in .45s var(--ease-out) backwards; }
-@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes page-in { from { opacity: .01; } to { opacity: 1; } }
 
-/* Apparitions au defilement. Garder synchronise avec REVEAL_SELECTOR. */
-html.motion main :is(.ph-text, .ph-aside, .section-heading, .rail > *, .cards > *, .rows > *, .mag-lead, .mag-item, .mini-series,
-  .mission-grid > *, .poster-grid > *, .story-grid > *, .series-grid > *, .ep-list > *, .values > *, .mv-grid > *,
-  .faq-grid > *, .theme-grid > *, .featured-grid > *, .speaker-list > *, .give-block, .founder-card, .cta-inner):not(.is-in) { opacity: 0; }
-/* Filet de securite : si le script ne demarre pas, le contenu s'affiche quand meme apres un instant. */
-html.motion:not(.motion-ready) main :is(.ph-text, .ph-aside, .section-heading, .rail > *, .cards > *, .rows > *, .mag-lead, .mag-item, .mini-series,
-  .mission-grid > *, .poster-grid > *, .story-grid > *, .series-grid > *, .ep-list > *, .values > *, .mv-grid > *,
-  .faq-grid > *, .theme-grid > *, .featured-grid > *, .speaker-list > *, .give-block, .founder-card, .cta-inner) { animation: rv-safe .4s ease 2.5s forwards; }
+/* Apparitions au defilement (liste des blocs : REVEAL_SELECTOR dans Motion.tsx). Le script ne masque que les blocs
+   situes sous l'ecran au chargement (classe rv-wait) : le contenu visible s'affiche des le rendu serveur. */
+html.motion main .rv-wait:not(.is-in) { opacity: 0; }
 /* fill "backwards" seulement : une fois arrive, plus aucun transform ne reste (les survols gardent la main). */
 html.motion main .is-in { animation: rv-in .8s var(--ease-out) var(--rv-d, 0ms) backwards; }
-@keyframes rv-in { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
-@keyframes rv-safe { to { opacity: 1; } }
+/* En-tetes de page : visibles des le premier rendu (sans attendre le JavaScript), simple montee douce. */
+html.motion main :is(.ph-text, .ph-aside) { animation: fade-up .7s var(--ease-out) .05s backwards; }
+html.motion main .ph-aside { animation-delay: .15s; }
+@keyframes rv-in { from { opacity: .01; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
 
 /* Barre de progression de navigation. */
 .route-bar { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1100; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0); opacity: 0;
@@ -1262,7 +1267,7 @@ html.motion main .is-in { animation: rv-in .8s var(--ease-out) var(--rv-d, 0ms) 
 /* ---------- Accueil : entree du mur video ---------- */
 .wall-slogan span, .wall-slogan em { display: block; animation: line-up 1s var(--ease-out) backwards; }
 .wall-slogan em { animation-delay: .12s; }
-@keyframes line-up { from { opacity: 0; transform: translate3d(0, 38%, 0); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-20% -10% -25% -10%); } }
+@keyframes line-up { from { opacity: .01; transform: translate3d(0, 38%, 0); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-20% -10% -25% -10%); } }
 .wall-intro { animation: fade-up .8s var(--ease-out) .35s backwards; }
 .wall > .tile { animation: tile-in .9s var(--ease-out) backwards; }
 .wall > .tile:nth-child(1) { animation-delay: .2s; } .wall > .tile:nth-child(2) { animation-delay: .3s; }
@@ -1273,9 +1278,9 @@ html.motion main .is-in { animation: rv-in .8s var(--ease-out) var(--rv-d, 0ms) 
 .wall-chips a { animation: fade-up .6s var(--ease-out) backwards; }
 .wall-chips a:nth-child(1) { animation-delay: .6s; } .wall-chips a:nth-child(2) { animation-delay: .65s; } .wall-chips a:nth-child(3) { animation-delay: .7s; }
 .wall-chips a:nth-child(4) { animation-delay: .75s; } .wall-chips a:nth-child(5) { animation-delay: .8s; } .wall-chips a:nth-child(6) { animation-delay: .85s; }
-@keyframes tile-in { from { opacity: 0; transform: translate3d(0, 28px, 0) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes tile-in { from { opacity: .01; transform: translate3d(0, 28px, 0) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { transform: scale(1.12); } to { transform: none; } }
-@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+@keyframes fade-up { from { opacity: .01; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
 /* Pendant l'ecran d'accueil de marque, l'entree attend qu'il se retire. */
 html.splash:not(.splash-out) .home-wall *, html.splash:not(.splash-out) .page-in { animation-play-state: paused; }
 

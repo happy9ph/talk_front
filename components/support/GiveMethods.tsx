@@ -54,13 +54,15 @@ export default function GiveMethods({ t, details }: { t: GiveDict; details: Deta
                 {details.mobileMoney.map((a) => (
                   <li key={a.provider}>
                     <span className="gp-provider">{a.provider}</span>
-                    <Field label={t.mmNumber} value={a.number} t={t} />
-                    <Field label={t.mmName} value={a.name} t={t} />
+                    <dl className="gp-acc-fields">
+                      <Field label={t.mmNumber} value={a.number} t={t} />
+                      <Field label={t.mmName} value={a.name} t={t} />
+                    </dl>
                   </li>
                 ))}
               </ul>
               <Steps title={t.stepsTitle} steps={[t.mmStep1, t.mmStep2, t.mmStep3]} />
-              <Field label={t.reference} value={details.reference} t={t} wide />
+              <dl className="gp-ref"><Field label={t.reference} value={details.reference} t={t} wide /></dl>
             </>
           )}
           {m.id === "bank" && (

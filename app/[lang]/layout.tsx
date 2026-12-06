@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Barlow_Condensed, Fraunces, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import FloatingPromo from "@/components/events/FloatingPromo";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
+import JsonLd from "@/components/seo/JsonLd";
 import Motion from "@/components/ui/Motion";
 import Splash from "@/components/ui/Splash";
 import { MOTION_SCRIPT, SPLASH_SCRIPT } from "@/lib/boot-scripts";
 import { APP_NAME, SITE_URL, SLOGAN } from "@/lib/config";
 import { LOCALES, getDict, headerDict, isLocale } from "@/lib/i18n";
-import { DATA_SOURCE, contentService } from "@/lib/services";
-import { pageMetadata } from "@/lib/seo";
+import { contentService } from "@/lib/services";
+import { pageMetadata, siteJsonLd } from "@/lib/seo";
 
 // Typographie : Inter (texte et interface, concue pour l'ecran, axe optique pour les grands titres),
 // Fraunces (serif editoriale a axe optique pour les titres et citations), Barlow Condensed (surtitres, badges, visuels).
@@ -31,8 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: `${APP_NAME} — ${SLOGAN}`, template: `%s · ${APP_NAME}` },
     applicationName: APP_NAME,
     ...pageMetadata(lang, "", undefined, d.meta.description),
-    // Site de demonstration : non indexe tant que les contenus sont fictifs (repris par chaque page via demoRobots).
-    ...(DATA_SOURCE === "mock" ? { robots: { index: false, follow: true } } : {}),
+    // Verrou d'indexation (demonstration, apercus) : gere par pageMetadata, repris par chaque page.
   };
 }
 
@@ -49,6 +51,7 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={lang} suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
       <body>
+        <JsonLd data={siteJsonLd(lang, d.meta.description)} />
         <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT + MOTION_SCRIPT }} />
         <Splash />
         <Motion />
@@ -57,6 +60,9 @@ export default async function RootLayout({ children, params }: { children: React
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer lang={lang} dict={d} />
         <FloatingPromo lang={lang} items={promo} labels={{ label: t.floatingLabel, dismiss: t.dismiss, today: t.today, tomorrow: t.tomorrow, inDays: t.inDays, live: t.live, demo: d.detail.demoBadge }} />
+        {/* Mesure d'audience Vercel : sans cookie ni donnee personnelle stockee, active seulement une fois deployee sur Vercel. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

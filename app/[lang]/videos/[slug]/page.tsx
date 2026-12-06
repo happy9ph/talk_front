@@ -6,6 +6,7 @@ import Thumb from "@/components/content/Thumb";
 import ShareButton from "@/components/media/ShareButton";
 import VideoPlayer from "@/components/media/VideoPlayer";
 import YtImage from "@/components/media/YtImage";
+import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Icon from "@/components/ui/Icon";
 import { LOCALE_NAMES, getDict, isLocale } from "@/lib/i18n";
@@ -30,6 +31,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!c) return {};
   return pageMetadata(lang, `/videos/${slug}`, c.title, c.description.slice(0, 160), {
     openGraph: { type: c.youtubeId ? "video.other" : "article", ...(c.thumbnail ? { images: [c.thumbnail] } : {}) },
+    // Contenu de demonstration : jamais indexe, meme une fois le site ouvert aux moteurs.
+    ...(c.isDemo ? { robots: { index: false, follow: true } } : {}),
   });
 }
 
@@ -64,7 +67,7 @@ export default async function DetailPage({ params }: P) {
 
   return (
     <article className="detail">
-      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
+      {jsonLd && <JsonLd data={jsonLd} />}
       <div className="detail-stage dark">
         <div className="container">
           <Breadcrumbs label={d.a11y.breadcrumb} items={[

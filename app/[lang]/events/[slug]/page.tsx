@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import EventPoster from "@/components/events/EventPoster";
 import EventRow from "@/components/events/EventRow";
 import ShareButton from "@/components/media/ShareButton";
+import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Icon from "@/components/ui/Icon";
-import { SITE_URL } from "@/lib/config";
+import { APP_NAME, SITE_URL } from "@/lib/config";
 import { contentService } from "@/lib/services";
 import { metaLang, pageMetadata, resolveLang } from "@/lib/seo";
 import { googleCalendarUrl, isMultiDay, livePlatform, longDate, whenLabel } from "@/lib/utils/events";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!m) return {};
   const { slug } = await params;
   const e = await contentService.getEvent(m.lang, slug);
-  return e ? pageMetadata(m.lang, `/events/${slug}`, e.title, e.summary) : {};
+  return e ? pageMetadata(m.lang, `/events/${slug}`, e.title, e.summary, { kicker: m.d.events.kinds[e.kind], ...(e.isDemo ? { robots: { index: false, follow: true } } : {}) }) : {};
 }
 
 export default async function EventPage({ params }: Params) {
@@ -35,10 +36,22 @@ export default async function EventPage({ params }: Params) {
   const t = d.events;
   const others = (await contentService.listEvents(lang)).filter((x) => x.id !== e.id).slice(0, 3);
   const pageUrl = `${SITE_URL}/${lang}/events/${e.slug}`;
+  // Donnees structurees : uniquement pour un evenement reel (jamais pour les donnees de demonstration).
+  const online = e.liveUrl ? { "@type": "VirtualLocation", url: e.liveUrl } : null;
+  const place = e.venue ? { "@type": "Place", name: e.venue.name, address: { "@type": "PostalAddress", ...(e.venue.address ? { streetAddress: e.venue.address } : {}), addressLocality: e.venue.city ?? undefined, addressCountry: "ZM" } } : null;
+  const jsonLd = e.isDemo ? null : {
+    "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.summary, url: pageUrl,
+    startDate: e.startsAt, endDate: e.endsAt, eventStatus: "https://schema.org/EventScheduled", inLanguage: lang,
+    eventAttendanceMode: `https://schema.org/${place && online ? "Mixed" : place ? "Offline" : "Online"}EventAttendanceMode`,
+    location: [place, online].filter(Boolean), ...(e.image ? { image: [e.image] } : {}),
+    organizer: { "@type": "Organization", name: APP_NAME, url: SITE_URL },
+    isAccessibleForFree: !e.registerUrl,
+  };
   const when = isMultiDay(e) ? whenLabel(e, lang) : `${longDate(e.startsAt, lang)}`;
 
   return (
     <>
+      {jsonLd && <JsonLd data={jsonLd} />}
       <section className="ev-hero">
         <div className="container">
           <Breadcrumbs label={d.a11y.breadcrumb} items={[{ href: `/${lang}`, label: d.nav.home }, { href: `/${lang}/events`, label: t.title }, { label: e.title }]} />

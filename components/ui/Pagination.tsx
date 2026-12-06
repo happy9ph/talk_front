@@ -14,7 +14,7 @@ export default function Pagination({ page, totalPages, onChange, labels }: { pag
   }
   return (
     <nav className="pagination" aria-label={labels.nav}>
-      <button type="button" className="pg-btn" onClick={() => onChange(page - 1)} disabled={page <= 1}>
+      <button type="button" className="pg-btn" aria-label={labels.previous} onClick={() => onChange(page - 1)} disabled={page <= 1}>
         <Icon name="chevronLeft" size={18} /> <span>{labels.previous}</span>
       </button>
       <ul>
@@ -27,7 +27,7 @@ export default function Pagination({ page, totalPages, onChange, labels }: { pag
           </li>
         ))}
       </ul>
-      <button type="button" className="pg-btn" onClick={() => onChange(page + 1)} disabled={page >= totalPages}>
+      <button type="button" className="pg-btn" aria-label={labels.next} onClick={() => onChange(page + 1)} disabled={page >= totalPages}>
         <span>{labels.next}</span> <Icon name="chevronRight" size={18} />
       </button>
     </nav>

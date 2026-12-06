@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLocale(lang)) return {};
   const s = await contentService.getShow(lang, slug);
-  return s ? pageMetadata(lang, `/shows/${slug}`, s.title, s.description) : {};
+  return s ? pageMetadata(lang, `/shows/${slug}`, s.title, s.description, { kicker: getDict(lang).shows.title }) : {};
 }
 
 // Accueil d'une emission : videos de la playlist officielle a gauche, lecteur + fiche de l'emission a droite.
