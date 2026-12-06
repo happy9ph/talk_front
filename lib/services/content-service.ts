@@ -1,7 +1,7 @@
 // Interface du service de contenus. Les pages ne dependent que de cette interface :
 // remplacer l'implementation de demonstration par un client API ne demande aucune reecriture des pages.
 import type {
-  Category, ChurchEvent, Collection, Content, EventKind, ContentQuery, ContentType, Locale, Paginated, PodcastSeries, SearchResult, Show, Speaker,
+  Category, ChurchEvent, Clip, Collection, Content, EventKind, ContentQuery, ContentType, Locale, Paginated, PodcastSeries, SearchResult, Show, Speaker,
 } from "@/lib/types/content";
 
 export type HomeData = { hero: Content[]; featured: Content | null; collections: Collection[] };
@@ -24,4 +24,6 @@ export interface ContentService {
   listEvents(locale: Locale, opts?: { kind?: EventKind; now?: Date }): Promise<ChurchEvent[]>;
   getEvent(locale: Locale, slug: string): Promise<ChurchEvent | null>;
   listEventSlugs(): Promise<string[]>;
+  /** Extraits mis en avant dans le fil vertical, dans l'ordre editorial. */
+  listClips(locale: Locale): Promise<Clip[]>;
 }

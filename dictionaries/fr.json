@@ -34,7 +34,8 @@
     "all": "Tout",
     "formats": "Formats vidéo",
     "more": "Plus",
-    "events": "Événements"
+    "events": "Événements",
+    "clips": "Extraits"
   },
   "lang": {
     "label": "Langue",
@@ -464,5 +465,32 @@
       "youth": "Jeunesse",
       "live": "En public"
     }
+  },
+  "clips": {
+    "title": "Extraits",
+    "metaDescription": "Des extraits courts des émissions Talk The Talk, à faire défiler comme un fil vidéo.",
+    "intro": "Des moments forts des émissions, en format court. Faites défiler pour passer au suivant.",
+    "back": "Retour",
+    "feedLabel": "Fil d'extraits vidéo",
+    "mute": "Couper le son",
+    "unmute": "Activer le son",
+    "pause": "Pause",
+    "play": "Lecture",
+    "fullEpisode": "Voir l'épisode complet",
+    "allShows": "Voir les émissions",
+    "share": "Partager",
+    "shareCopied": "Lien copié",
+    "shareFailed": "Impossible de copier le lien",
+    "prev": "Extrait précédent",
+    "next": "Extrait suivant",
+    "position": "{index} sur {count}",
+    "swipeHint": "Glissez vers le haut",
+    "unavailable": "Cet extrait n'est pas disponible.",
+    "openOnYoutube": "Ouvrir sur YouTube",
+    "empty": "Aucun extrait pour le moment.",
+    "homeTitle": "Extraits",
+    "homeText": "Des moments forts en format court, à regarder du bout du doigt.",
+    "homeCta": "Ouvrir le fil",
+    "tapToPlay": "Touchez pour lire"
   }
 }

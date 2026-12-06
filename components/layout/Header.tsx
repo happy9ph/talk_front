@@ -85,7 +85,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
     { href: p("/about"), label: n.about, active: under("/about") },
   ];
   const secondary = [
-    { href: p("/preachings"), label: n.preachings }, { href: p("/teachings"), label: n.teachings },
+    { href: p("/clips"), label: n.clips }, { href: p("/preachings"), label: n.preachings }, { href: p("/teachings"), label: n.teachings },
     { href: p("/bible-stories"), label: n.bibleStories }, { href: p("/events"), label: n.events }, { href: p("/contact"), label: n.contact },
   ];
 

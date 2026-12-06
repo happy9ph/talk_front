@@ -34,7 +34,8 @@
     "all": "Zonse",
     "formats": "Mitundu ya mavidiyo",
     "more": "Zina",
-    "events": "Zochitika"
+    "events": "Zochitika",
+    "clips": "Makanema afupi"
   },
   "lang": {
     "label": "Chilankhulo",
@@ -464,5 +465,32 @@
       "youth": "Achinyamata",
       "live": "Pamaso pa anthu"
     }
+  },
+  "clips": {
+    "title": "Makanema afupi",
+    "metaDescription": "Tizigawo tating'ono ta mapulogalamu a Talk The Talk, mu mndandanda wa makanema.",
+    "intro": "Nthawi zofunika za mapulogalamu mwachidule. Sunthani kuti muone chotsatira.",
+    "back": "Bwererani",
+    "feedLabel": "Mndandanda wa makanema afupi",
+    "mute": "Zimitsani mawu",
+    "unmute": "Yatsani mawu",
+    "pause": "Imitsani",
+    "play": "Sewerani",
+    "fullEpisode": "Onerani pulogalamu yonse",
+    "allShows": "Onani mapulogalamu",
+    "share": "Gawani",
+    "shareCopied": "Ulalo wakopedwa",
+    "shareFailed": "Sitinathe kukopera ulalo",
+    "prev": "Kanema wapitayo",
+    "next": "Kanema wotsatira",
+    "position": "{index} pa {count}",
+    "swipeHint": "Sunthani m'mwamba",
+    "unavailable": "Kanemayu sakupezeka.",
+    "openOnYoutube": "Tsegulani pa YouTube",
+    "empty": "Palibe makanema afupi pakadali pano.",
+    "homeTitle": "Makanema afupi",
+    "homeText": "Nthawi zofunika mwachidule, ndi chala chanu.",
+    "homeCta": "Tsegulani mndandanda",
+    "tapToPlay": "Gwirani kuti musewere"
   }
 }
