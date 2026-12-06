@@ -491,6 +491,17 @@
     "homeTitle": "Clips",
     "homeText": "Highlights in short format, at your fingertips.",
     "homeCta": "Open the feed",
-    "tapToPlay": "Tap to play"
+    "tapToPlay": "Tap to play",
+    "like": "Like",
+    "unlike": "Remove like",
+    "seek": "Playback position",
+    "upNext": "Up next",
+    "endTitle": "You're all caught up",
+    "endText": "New clips arrive regularly. Meanwhile, watch the full episodes.",
+    "replay": "Watch again from the start",
+    "home": "Home",
+    "soundHint": "Turn sound on",
+    "show": "See the show",
+    "shortcuts": "Shortcuts: ↑ ↓ to navigate, M for sound, Space to pause, L to like"
   }
 }

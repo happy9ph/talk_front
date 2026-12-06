@@ -491,6 +491,17 @@
     "homeTitle": "Extraits",
     "homeText": "Des moments forts en format court, à regarder du bout du doigt.",
     "homeCta": "Ouvrir le fil",
-    "tapToPlay": "Touchez pour lire"
+    "tapToPlay": "Touchez pour lire",
+    "like": "J'aime",
+    "unlike": "Retirer le j'aime",
+    "seek": "Position de lecture",
+    "upNext": "À suivre",
+    "endTitle": "Vous avez tout vu",
+    "endText": "De nouveaux extraits arrivent régulièrement. En attendant, retrouvez les épisodes complets.",
+    "replay": "Revoir depuis le début",
+    "home": "Accueil",
+    "soundHint": "Activer le son",
+    "show": "Voir l'émission",
+    "shortcuts": "Raccourcis : ↑ ↓ pour naviguer, M pour le son, Espace pour la pause, L pour aimer"
   }
 }
