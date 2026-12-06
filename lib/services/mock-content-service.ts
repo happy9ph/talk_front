@@ -1,33 +1,36 @@
 // Implementation de DEMONSTRATION du ContentService : lit les donnees locales de lib/mock, sans reseau ni backend.
 import { MOCK_CONTENTS, MOCK_HOME } from "@/lib/mock/contents";
 import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SHOWS, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
-import type { Content, ContentType, Locale, LocalizedContent, Show } from "@/lib/types/content";
+import type { Content, ContentType, Locale, LocalizedContent, LocalizedText, Show } from "@/lib/types/content";
 import type { ContentService } from "./content-service";
 import { ytThumb } from "@/lib/utils/youtube";
 import { countByType, filterContents, queryContents, sortContents } from "./query";
+
+/** Texte dans la langue demandee ; le nyanja retombe sur l'anglais tant qu'une traduction n'est pas fournie. */
+const tx = (t: LocalizedText, l: Locale) => (l === "ny" ? t.ny ?? t.en : t[l]);
 
 // Identite visuelle : un episode prend la couleur de son emission (ou de sa serie de podcasts).
 const resolve = (c: LocalizedContent, l: Locale): Content => {
   const show = MOCK_SHOWS.find((s) => s.slug === c.show);
   const series = MOCK_SERIES.find((s) => s.slug === c.series);
-  return { ...c, tone: show?.tone ?? series?.tone ?? c.tone, title: c.title[l], description: c.description[l], showTitle: show?.title };
+  return { ...c, tone: show?.tone ?? series?.tone ?? c.tone, title: tx(c.title, l), description: tx(c.description, l), showTitle: show?.title };
 };
 const all = (l: Locale) => sortContents(MOCK_CONTENTS.map((c) => resolve(c, l)));
 const bySlugs = (l: Locale, slugs: string[]) =>
   slugs.map((s) => MOCK_CONTENTS.find((c) => c.slug === s)).filter((c): c is LocalizedContent => !!c).map((c) => resolve(c, l));
 
 const toShow = (s: (typeof MOCK_SHOWS)[number], l: Locale): Show => ({
-  slug: s.slug, title: s.title, tagline: s.tagline[l], description: s.description[l], tone: s.tone, schedule: s.schedule?.[l],
+  slug: s.slug, title: s.title, tagline: tx(s.tagline, l), description: tx(s.description, l), tone: s.tone, schedule: s.schedule && tx(s.schedule, l),
   playlistId: s.playlistId, videos: s.videos ?? [],
   // Visuel : miniature officielle de la premiere video de l'emission (tant qu'aucune affiche n'est fournie).
   image: s.videos?.[0] ? ytThumb(s.videos[0].youtubeId) : undefined,
-  category: { slug: s.category, name: MOCK_CATEGORIES.find((k) => k.slug === s.category)?.name[l] ?? s.category },
+  category: { slug: s.category, name: (() => { const k = MOCK_CATEGORIES.find((x) => x.slug === s.category); return k ? tx(k.name, l) : s.category; })() },
   episodes: all(l).filter((c) => c.show === s.slug),
 });
 
 /** Termes supplementaires pour la recherche : noms des themes et des intervenants. */
 const searchExtra = (l: Locale) => (c: Content) => [
-  ...c.categories.map((slug) => MOCK_CATEGORIES.find((x) => x.slug === slug)?.name[l] ?? ""),
+  ...c.categories.map((slug) => (() => { const k = MOCK_CATEGORIES.find((x) => x.slug === slug); return k ? tx(k.name, l) : ""; })()),
   MOCK_SPEAKERS.find((s) => s.slug === c.speaker)?.name ?? "",
   MOCK_SHOWS.find((s) => s.slug === c.show)?.title ?? "",
 ];
@@ -51,14 +54,14 @@ export const mockContentService: ContentService = {
     return others.map((c) => ({ c, s: score(c) })).sort((a, b) => b.s - a.s).slice(0, limit).map((x) => x.c);
   },
   async getCategories(l) {
-    return MOCK_CATEGORIES.map((c) => ({ slug: c.slug, name: c.name[l] }));
+    return MOCK_CATEGORIES.map((c) => ({ slug: c.slug, name: tx(c.name, l) }));
   },
   async getSpeakers(l) {
-    return MOCK_SPEAKERS.map((s) => ({ slug: s.slug, name: s.name, role: s.role[l], isDemo: true }));
+    return MOCK_SPEAKERS.map((s) => ({ slug: s.slug, name: s.name, role: tx(s.role, l), isDemo: true }));
   },
   async getPodcastSeries(l) {
     return MOCK_SERIES.map((s) => ({
-      slug: s.slug, title: s.title[l], description: s.description[l], tone: s.tone,
+      slug: s.slug, title: tx(s.title, l), description: tx(s.description, l), tone: s.tone,
       episodes: all(l).filter((c) => c.series === s.slug).sort((a, b) => (a.episode ?? 0) - (b.episode ?? 0)),
     }));
   },
@@ -73,7 +76,7 @@ export const mockContentService: ContentService = {
     return {
       hero: bySlugs(l, MOCK_HOME.heroSlugs),
       featured: bySlugs(l, [MOCK_HOME.featuredSlug])[0] ?? null,
-      collections: MOCK_HOME.collections.map((c) => ({ slug: c.slug, title: c.title[l], description: c.description[l], items: bySlugs(l, c.slugs) })),
+      collections: MOCK_HOME.collections.map((c) => ({ slug: c.slug, title: tx(c.title, l), description: tx(c.description, l), items: bySlugs(l, c.slugs) })),
     };
   },
   async search(l, query) {

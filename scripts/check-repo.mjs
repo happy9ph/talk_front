@@ -7,7 +7,7 @@ const fail = (m) => { console.error("✗ " + m); failed = true; };
 
 // 1. Parite des cles entre dictionnaires
 const flat = (o, p = "") => Object.entries(o).flatMap(([k, v]) => typeof v === "object" && v ? flat(v, `${p}${k}.`) : [`${p}${k}`]);
-const langs = ["fr", "en", "sw"];
+const langs = ["fr", "en", "sw", "ny"];
 const keys = Object.fromEntries(langs.map((l) => [l, new Set(flat(JSON.parse(readFileSync(`dictionaries/${l}.json`, "utf8"))))]));
 for (const l of langs) for (const k of keys.fr) if (!keys[l].has(k)) fail(`dictionaries/${l}.json : cle manquante "${k}"`);
 for (const l of langs) for (const k of keys[l]) if (!keys.fr.has(k)) fail(`dictionaries/${l}.json : cle en trop "${k}"`);

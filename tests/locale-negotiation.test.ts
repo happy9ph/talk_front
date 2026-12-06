@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { matchAcceptLanguage, negotiateLocale, parseAcceptLanguage } from "@/lib/locale-negotiation";
 
-const LOCALES = ["fr", "en", "sw"] as const;
+const LOCALES = ["fr", "en", "sw", "ny"] as const;
 const opts = { supported: LOCALES, fallback: "fr" as const };
 const neg = (acceptLanguage?: string | null, cookie?: string | null) => negotiateLocale({ acceptLanguage, cookie }, opts);
 
@@ -9,6 +9,7 @@ describe("Accept-Language : coefficients q", () => {
   it("respecte l'ordre des q, pas l'ordre d'ecriture", () => {
     expect(neg("fr;q=0.3, sw;q=0.9, en;q=0.5")).toBe("sw");
     expect(neg("en;q=0.2,fr;q=0.8")).toBe("fr");
+    expect(neg("ny-MW, en;q=0.5")).toBe("ny");
   });
   it("q absent vaut 1 et l'ordre d'ecriture departage les egalites", () => {
     expect(neg("sw, en")).toBe("sw");

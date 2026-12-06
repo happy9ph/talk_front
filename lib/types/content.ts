@@ -1,11 +1,12 @@
 // Contrats de donnees frontend. Ces types decrivent ce que l'interface consomme, independamment de la source
 // (donnees de demonstration aujourd'hui, API FastAPI demain). Voir docs/API_CONTRACTS.md.
 
-export const LOCALES = ["fr", "en", "sw"] as const;
+export const LOCALES = ["fr", "en", "sw", "ny"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 /** Texte disponible dans les trois langues du site. */
-export type LocalizedText = Record<Locale, string>;
+/** Textes de contenu : fr, en, sw obligatoires ; ny (nyanja) facultatif, repli sur l'anglais. */
+export type LocalizedText = Record<Exclude<Locale, "ny">, string> & { ny?: string };
 
 export const CONTENT_TYPES = ["video", "preaching", "teaching", "podcast", "bible-story"] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];

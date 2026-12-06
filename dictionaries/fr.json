@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Talk The Talk",
-    "description": "Média chrétien : prédications, enseignements, podcasts et histoires bibliques en français, anglais et kiswahili."
+    "description": "Média chrétien : prédications, enseignements, podcasts et histoires bibliques en français, anglais, kiswahili et nyanja."
   },
   "a11y": {
     "skip": "Aller au contenu",
@@ -53,7 +53,7 @@
     "seeAll": "Tout voir",
     "missionEyebrow": "Notre mission",
     "missionTitle": "Dire la Parole, et la vivre.",
-    "missionText": "Talk The Talk rassemble des contenus chrétiens choisis avec soin et les rend accessibles en trois langues, pour que chacun puisse découvrir, comprendre et partager la foi.",
+    "missionText": "Talk The Talk rassemble des contenus chrétiens choisis avec soin et les rend accessibles en quatre langues, pour que chacun puisse découvrir, comprendre et partager la foi.",
     "missionCta": "Découvrir notre histoire",
     "supportTitle": "Soutenir la mission",
     "supportText": "Talk The Talk grandit grâce à celles et ceux qui croient en cette mission.",
@@ -61,8 +61,8 @@
     "showsTitle": "Nos émissions",
     "factShows": "{count} émissions",
     "factShowsText": "Des rendez-vous pour grandir dans la foi",
-    "factLangs": "3 langues",
-    "factLangsText": "Français, English, Kiswahili",
+    "factLangs": "4 langues",
+    "factLangsText": "Français, English, Kiswahili, Chinyanja",
     "factFree": "Accès libre",
     "factFreeText": "Sans inscription ni abonnement"
   },
@@ -204,18 +204,18 @@
   },
   "about": {
     "title": "À propos",
-    "intro": "Talk The Talk est un média chrétien qui rend accessibles des contenus de qualité en français, en anglais et en kiswahili.",
+    "intro": "Talk The Talk est un média chrétien qui rend accessibles des contenus de qualité en français, en anglais, en kiswahili et en nyanja.",
     "missionTitle": "Mission",
     "mission": "Rassembler, organiser et partager des contenus chrétiens fidèles aux Écritures, pour aider chacun à découvrir la foi et à la vivre au quotidien.",
     "visionTitle": "Vision",
-    "vision": "Devenir une référence de confiance pour les contenus chrétiens dans l'espace francophone, anglophone et swahiliphone.",
+    "vision": "Devenir une référence de confiance pour les contenus chrétiens dans les espaces francophone, anglophone, swahiliphone et nyanja.",
     "storyTitle": "Histoire",
     "story": "Talk The Talk est né au sein de Viens et Viens Church, du désir de « dire la Parole » et de la vivre. Le média fonctionne comme une rédaction : l'équipe sélectionne, organise et publie les contenus.",
     "valuesTitle": "Nos valeurs",
     "v1Title": "Fidélité",
     "v1Text": "Des contenus enracinés dans la Bible, présentés avec rigueur.",
     "v2Title": "Accessibilité",
-    "v2Text": "Trois langues, une navigation simple, des formats pour tous.",
+    "v2Text": "Quatre langues, une navigation simple, des formats pour tous.",
     "v3Title": "Excellence",
     "v3Text": "Une exigence éditoriale et technique au service du message.",
     "v4Title": "Transparence",
@@ -235,7 +235,7 @@
     "why1Title": "Produire",
     "why1Text": "Réaliser et publier des prédications, enseignements, podcasts et histoires bibliques de qualité.",
     "why2Title": "Traduire",
-    "why2Text": "Rendre chaque contenu accessible en français, en anglais et en kiswahili.",
+    "why2Text": "Rendre chaque contenu accessible en français, en anglais, en kiswahili et en nyanja.",
     "why3Title": "Faire durer",
     "why3Text": "Maintenir la plateforme, son hébergement et sa sécurité.",
     "way1Title": "Prier",
@@ -293,7 +293,7 @@
     "faq1Q": "Puis-je donner chaque mois ?",
     "faq1A": "Oui : par virement permanent depuis votre banque, ou en renouvelant votre envoi Mobile Money chaque mois avec la même référence.",
     "faq2Q": "Comment mon don est-il utilisé ?",
-    "faq2A": "Il finance la production des émissions, leur traduction en français, en anglais et en kiswahili, et le fonctionnement de la plateforme.",
+    "faq2A": "Il finance la production des émissions, leur traduction en français, en anglais, en kiswahili et en nyanja, et le fonctionnement de la plateforme.",
     "faq3Q": "Puis-je obtenir une attestation de don ?",
     "faq3A": "Écrivez-nous depuis la page Contact en précisant la date, le montant et le moyen utilisé : nous vous répondrons.",
     "otherWaysTitle": "Autres façons de soutenir"
@@ -375,7 +375,7 @@
     }
   },
   "footer": {
-    "tagline": "Un média chrétien en français, en anglais et en kiswahili.",
+    "tagline": "Un média chrétien en français, en anglais, en kiswahili et en nyanja.",
     "rights": "Tous droits réservés.",
     "founded": "Founded by Viens et Viens Church",
     "explore": "Explorer",

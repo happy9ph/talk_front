@@ -10,11 +10,17 @@ describe("donnees de demonstration", () => {
     expect(new Set(MOCK_CONTENTS.map((c) => c.slug)).size).toBe(MOCK_CONTENTS.length);
     expect(new Set(MOCK_CONTENTS.map((c) => c.id)).size).toBe(MOCK_CONTENTS.length);
   });
-  it("sont traduites dans les trois langues", () => {
-    for (const c of MOCK_CONTENTS) for (const l of LOCALES) {
+  it("sont traduites en fr, en, sw (le nyanja retombe sur l'anglais)", () => {
+    for (const c of MOCK_CONTENTS) for (const l of LOCALES.filter((x) => x !== "ny")) {
       expect(c.title[l], `${c.slug} title ${l}`).toBeTruthy();
       expect(c.description[l], `${c.slug} description ${l}`).toBeTruthy();
     }
+  });
+  it("servent un texte en nyanja (traduction ou repli anglais)", async () => {
+    const c = await contentService.getBySlug("ny", "walking-in-the-light");
+    expect(c?.title).toBe("Walking in the Light");
+    const show = await contentService.getShow("ny", "come-close-to-god");
+    expect(show?.tagline).toMatch(/Mulungu/);
   });
   it("referencent des themes, intervenants et series existants", () => {
     const cats = new Set(MOCK_CATEGORIES.map((c) => c.slug));

@@ -1,6 +1,7 @@
 import fr from "@/dictionaries/fr.json";
 import en from "@/dictionaries/en.json";
 import sw from "@/dictionaries/sw.json";
+import ny from "@/dictionaries/ny.json";
 import { LOCALES, type Locale } from "@/lib/types/content";
 import { DEFAULT_LOCALE_CONFIG } from "@/lib/config";
 
@@ -8,12 +9,12 @@ export { LOCALES, type Locale };
 export const DEFAULT_LOCALE: Locale = (LOCALES as readonly string[]).includes(DEFAULT_LOCALE_CONFIG) ? (DEFAULT_LOCALE_CONFIG as Locale) : "fr";
 
 export type Dict = typeof fr;
-// Les trois dictionnaires partagent les memes cles : verifie par le typage ci-dessous et par tests/i18n.test.ts.
-const dicts: Record<Locale, Dict> = { fr, en, sw };
+// Les quatre dictionnaires partagent les memes cles : verifie par le typage ci-dessous et par tests/i18n.test.ts.
+const dicts: Record<Locale, Dict> = { fr, en, sw, ny };
 
 export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[]).includes(v);
 export const getDict = (l: Locale): Dict => dicts[l];
-export const LOCALE_NAMES: Record<Locale, string> = { fr: "Français", en: "English", sw: "Kiswahili" };
+export const LOCALE_NAMES: Record<Locale, string> = { fr: "Français", en: "English", sw: "Kiswahili", ny: "Chinyanja" };
 export const LANG_COOKIE = "ttt_lang";
 
 /** Detecte la langue a partir d'un chemin (/fr/videos -> fr). */

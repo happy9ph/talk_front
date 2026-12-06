@@ -86,6 +86,6 @@ Live TV / émissions / grille de programmation.
 
 ## À valider
 
-- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili par un locuteur natif.
+- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili et du nyanja (chinyanja, ajouté en 4e langue ; contenus de démonstration en anglais pour cette langue) par des locuteurs natifs.
 - Moyens de soutien autorisés, coordonnées de contact officielles, présentation de l'équipe.
 - Vidéo YouTube de démonstration (`NEXT_PUBLIC_DEMO_YOUTUBE_ID`).
