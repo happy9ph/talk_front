@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ClipShelf from "@/components/clips/ClipShelf";
 import ContentCard from "@/components/content/ContentCard";
 import EventPromo from "@/components/events/EventPromo";
 import Thumb from "@/components/content/Thumb";
@@ -10,6 +11,7 @@ import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contentHref } from "@/lib/routes";
 import { contentService } from "@/lib/services";
+import { getClipFeed } from "@/lib/services/clips";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 import { formatDurationLong } from "@/lib/utils/format";
 
@@ -26,9 +28,9 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
   const h = d.home;
-  const [home, all, series, speakers, shows, events] = await Promise.all([
+  const [home, all, series, speakers, shows, events, clips] = await Promise.all([
     contentService.getHome(lang), contentService.listAll(lang), contentService.getPodcastSeries(lang), contentService.getSpeakers(lang), contentService.getShows(lang),
-    contentService.listEvents(lang),
+    contentService.listEvents(lang), getClipFeed(lang),
   ]);
   const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
   const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
@@ -48,10 +50,12 @@ export default async function Home({ params }: LangParams) {
 
       <section className="home-hero home-wall">
         <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`}
-          chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
+          chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
             { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
           labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, more: d.shows.watchShow, all: h.allVideos, allText: h.allVideosText, close: d.a11y.close, player: playerLabels }} />
       </section>
+
+      <ClipShelf clips={clips} lang={lang} d={d} />
 
       <EventPromo events={events} lang={lang} d={d} />
 

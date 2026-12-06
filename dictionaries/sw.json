@@ -34,7 +34,8 @@
     "all": "Zote",
     "formats": "Aina za video",
     "more": "Zaidi",
-    "events": "Matukio"
+    "events": "Matukio",
+    "clips": "Video fupi"
   },
   "lang": {
     "label": "Lugha",
@@ -464,5 +465,32 @@
       "youth": "Vijana",
       "live": "Mbele ya hadhira"
     }
+  },
+  "clips": {
+    "title": "Video fupi",
+    "metaDescription": "Vipande vifupi vya vipindi vya Talk The Talk, katika mfululizo wa video wa kusogeza.",
+    "intro": "Matukio muhimu ya vipindi kwa ufupi. Sogeza ili kuona kinachofuata.",
+    "back": "Rudi",
+    "feedLabel": "Mfululizo wa video fupi",
+    "mute": "Zima sauti",
+    "unmute": "Washa sauti",
+    "pause": "Sitisha",
+    "play": "Cheza",
+    "fullEpisode": "Tazama kipindi kizima",
+    "allShows": "Tazama vipindi",
+    "share": "Shiriki",
+    "shareCopied": "Kiungo kimenakiliwa",
+    "shareFailed": "Imeshindikana kunakili kiungo",
+    "prev": "Video iliyotangulia",
+    "next": "Video inayofuata",
+    "position": "{index} kati ya {count}",
+    "swipeHint": "Telezesha juu",
+    "unavailable": "Video hii haipatikani.",
+    "openOnYoutube": "Fungua kwenye YouTube",
+    "empty": "Bado hakuna video fupi.",
+    "homeTitle": "Video fupi",
+    "homeText": "Matukio muhimu kwa ufupi, kwa kugusa kidole.",
+    "homeCta": "Fungua mfululizo",
+    "tapToPlay": "Gusa ili kucheza"
   }
 }

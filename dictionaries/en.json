@@ -34,7 +34,8 @@
     "all": "All",
     "formats": "Video formats",
     "more": "More",
-    "events": "Events"
+    "events": "Events",
+    "clips": "Clips"
   },
   "lang": {
     "label": "Language",
@@ -464,5 +465,32 @@
       "youth": "Youth",
       "live": "Live recording"
     }
+  },
+  "clips": {
+    "title": "Clips",
+    "metaDescription": "Short clips from Talk The Talk shows, in a scrollable video feed.",
+    "intro": "Highlights from the shows in short format. Scroll to move to the next one.",
+    "back": "Back",
+    "feedLabel": "Video clip feed",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "pause": "Pause",
+    "play": "Play",
+    "fullEpisode": "Watch the full episode",
+    "allShows": "See the shows",
+    "share": "Share",
+    "shareCopied": "Link copied",
+    "shareFailed": "Could not copy the link",
+    "prev": "Previous clip",
+    "next": "Next clip",
+    "position": "{index} of {count}",
+    "swipeHint": "Swipe up",
+    "unavailable": "This clip is not available.",
+    "openOnYoutube": "Open on YouTube",
+    "empty": "No clips yet.",
+    "homeTitle": "Clips",
+    "homeText": "Highlights in short format, at your fingertips.",
+    "homeCta": "Open the feed",
+    "tapToPlay": "Tap to play"
   }
 }

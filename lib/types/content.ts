@@ -113,3 +113,32 @@ export type LocalizedChurchEvent = {
 
 /** Evenement resolu dans la langue d'affichage. */
 export type ChurchEvent = Omit<LocalizedChurchEvent, "title" | "summary" | "description"> & { title: string; summary: string; description: string };
+
+/* ---------- Extraits verticaux (fil facon "shorts") ---------- */
+/** "short" : video verticale 9:16 (YouTube Shorts). "episode" : video horizontale 16:9, affichee centree sur fond flou. */
+export type ClipFormat = "short" | "episode";
+
+/** Extrait tel que la source le fournit. Les bornes start/end (secondes) permettent de decouper un extrait dans un episode. */
+export type LocalizedClip = {
+  id: string;
+  youtubeId: string;
+  format: ClipFormat;
+  /** Titre propre a l'extrait. Absent : titre officiel de la video. */
+  title?: LocalizedText;
+  /** Titre officiel (YouTube) de la video, utilise si `title` est absent. */
+  officialTitle?: string;
+  start?: number;
+  end?: number;
+  /** Emission de l'extrait (lien "Voir l'episode complet"). */
+  show?: string;
+  /** Episode complet d'ou vient l'extrait. Absent : la video elle-meme. */
+  episodeYoutubeId?: string;
+};
+
+/** Extrait resolu pour l'affichage. */
+export type Clip = {
+  id: string; youtubeId: string; format: ClipFormat; title: string; start?: number; end?: number;
+  show?: { slug: string; title: string; tone: number };
+  /** Lien vers l'episode complet sur le site (page de l'emission, video choisie). Absent : pas d'episode connu. */
+  episodeHref?: string;
+};

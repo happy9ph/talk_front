@@ -1,9 +1,11 @@
 // Implementation de DEMONSTRATION du ContentService : lit les donnees locales de lib/mock, sans reseau ni backend.
 import { MOCK_CONTENTS, MOCK_HOME } from "@/lib/mock/contents";
+import { MOCK_CLIPS } from "@/lib/mock/clips";
 import { mockEvents } from "@/lib/mock/events";
 import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SHOWS, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
 import type { ChurchEvent, Content, ContentType, Locale, LocalizedChurchEvent, LocalizedContent, LocalizedText, Show } from "@/lib/types/content";
 import type { ContentService } from "./content-service";
+import { clipEpisodeHref } from "@/lib/utils/clips";
 import { ytThumb } from "@/lib/utils/youtube";
 import { countByType, filterContents, queryContents, sortContents } from "./query";
 
@@ -103,6 +105,17 @@ export const mockContentService: ContentService = {
   },
   async listEventSlugs() {
     return mockEvents().map((e) => e.slug);
+  },
+  async listClips(l) {
+    return MOCK_CLIPS.map((c) => {
+      const show = MOCK_SHOWS.find((s) => s.slug === c.show);
+      return {
+        id: c.id, youtubeId: c.youtubeId, format: c.format, start: c.start, end: c.end,
+        title: c.title ? tx(c.title, l) : c.officialTitle ?? show?.title ?? "Talk The Talk",
+        show: show && { slug: show.slug, title: show.title, tone: show.tone },
+        episodeHref: clipEpisodeHref(l, show?.slug, c.episodeYoutubeId ?? (c.format === "episode" ? c.youtubeId : undefined)),
+      };
+    });
   },
 };
 

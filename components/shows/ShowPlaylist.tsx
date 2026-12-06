@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import VideoPlayer from "@/components/media/VideoPlayer";
 import YtImage from "@/components/media/YtImage";
 import Icon from "@/components/ui/Icon";
@@ -22,6 +22,14 @@ export default function ShowPlaylist({ videos, lang, title, labels, info }: {
   const media = useRef<HTMLDivElement>(null);
   const video = videos[current];
   const hasNext = current < videos.length - 1;
+
+  // Lien "Voir l'episode complet" du fil d'extraits (?v=<id>) : la video demandee est chargee dans le lecteur.
+  useEffect(() => {
+    const v = new URLSearchParams(window.location.search).get("v");
+    const i = v ? videos.findIndex((x) => x.youtubeId === v) : -1;
+    // Lecture immediate seulement apres un geste sur le site (clic depuis le fil) ; lien ouvert directement : affiche + bouton lecture.
+    if (i >= 0) { setCurrent(i); setAutoStart(!!navigator.userActivation?.hasBeenActive); }
+  }, [videos]);
 
   const play = (i: number, scroll: boolean) => {
     setCurrent(i);
