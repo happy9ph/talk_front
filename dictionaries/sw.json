@@ -130,7 +130,12 @@
     "navLabel": "Urambazaji wa kipindi",
     "official": "Kipindi rasmi",
     "latestVideo": "Video ya karibuni",
-    "playlist": "Orodha rasmi ya video"
+    "playlist": "Orodha rasmi ya video",
+    "nowPlaying": "Inachezwa sasa",
+    "upNext": "Inayofuata",
+    "videoCount": "Video {count}",
+    "autoNext": "Uchezaji mfululizo: video inayofuata inaanza yenyewe.",
+    "videoOne": "Video 1"
   },
   "preachings": {
     "title": "Mahubiri",

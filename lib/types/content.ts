@@ -54,7 +54,7 @@ export type Show = {
   /** Playlist YouTube officielle de l'emission et ses videos (titres officiels). */
   playlistId?: string; videos: OfficialVideo[];
 };
-export type OfficialVideo = { youtubeId: string; title: string };
+export type OfficialVideo = { youtubeId: string; title: string; publishedAt?: string };
 export type PodcastSeries = { slug: string; title: string; description: string; tone: number; episodes: Content[] };
 export type Collection = { slug: string; title: string; description: string; items: Content[] };
 
