@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
 
 // Garder synchronise avec le selecteur de globals.css (section "Mouvement").
 export const REVEAL_SELECTOR = [
-  ".ph-text", ".ph-aside", ".section-heading", ".rail-wrap", ".cards > *", ".rows > *", ".mag-lead", ".mag-item", ".mini-series",
+  ".ph-text", ".ph-aside", ".section-heading", ".rail > *", ".cards > *", ".rows > *", ".mag-lead", ".mag-item", ".mini-series",
   ".mission-grid > *", ".poster-grid > *", ".story-grid > *", ".series-grid > *", ".ep-list > *", ".values > *", ".mv-grid > *",
   ".faq-grid > *", ".theme-grid > *", ".featured-grid > *", ".speaker-list > *", ".give-block", ".founder-card", ".cta-inner",
 ].map((s) => `main ${s}`).join(",");

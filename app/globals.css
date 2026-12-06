@@ -1232,11 +1232,11 @@ body { background: #fff; }
 @keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* Apparitions au defilement. Garder synchronise avec REVEAL_SELECTOR. */
-html.motion main :is(.ph-text, .ph-aside, .section-heading, .rail-wrap, .cards > *, .rows > *, .mag-lead, .mag-item, .mini-series,
+html.motion main :is(.ph-text, .ph-aside, .section-heading, .rail > *, .cards > *, .rows > *, .mag-lead, .mag-item, .mini-series,
   .mission-grid > *, .poster-grid > *, .story-grid > *, .series-grid > *, .ep-list > *, .values > *, .mv-grid > *,
   .faq-grid > *, .theme-grid > *, .featured-grid > *, .speaker-list > *, .give-block, .founder-card, .cta-inner):not(.is-in) { opacity: 0; }
 /* Filet de securite : si le script ne demarre pas, le contenu s'affiche quand meme apres un instant. */
-html.motion:not(.motion-ready) main :is(.ph-text, .ph-aside, .section-heading, .rail-wrap, .cards > *, .rows > *, .mag-lead, .mag-item, .mini-series,
+html.motion:not(.motion-ready) main :is(.ph-text, .ph-aside, .section-heading, .rail > *, .cards > *, .rows > *, .mag-lead, .mag-item, .mini-series,
   .mission-grid > *, .poster-grid > *, .story-grid > *, .series-grid > *, .ep-list > *, .values > *, .mv-grid > *,
   .faq-grid > *, .theme-grid > *, .featured-grid > *, .speaker-list > *, .give-block, .founder-card, .cta-inner) { animation: rv-safe .4s ease 2.5s forwards; }
 /* fill "backwards" seulement : une fois arrive, plus aucun transform ne reste (les survols gardent la main). */
@@ -1338,3 +1338,76 @@ html.splash:not(.splash-out) .home-wall *, html.splash:not(.splash-out) .page-in
 /* Pied de page et reseaux : petits retours au survol. */
 .site-footer a { transition: color .2s, opacity .2s; }
 .faq summary svg { transition: transform .3s var(--ease-out); }
+
+/* ==========================================================================
+   Chargement des videos : squelettes et apparitions en fondu
+   ========================================================================== */
+/* Miniatures YouTube : un reflet anime occupe la place, puis l'image apparait en fondu (et se pose, legere mise au point). */
+html.js :is(img.yt, img.yt-max) { opacity: 0; transform: scale(1.03); filter: blur(6px); transition: opacity .6s var(--ease-out), transform .9s var(--ease-out), filter .6s var(--ease-out); }
+html.js :is(img.yt, img.yt-max).is-loaded { opacity: 1; transform: none; filter: none; }
+.show-art:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before,
+.thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .22) 50%, rgba(255, 255, 255, 0) 70%) #1a2433;
+  background-size: 220% 100%; animation: vid-shimmer 1.4s ease-in-out infinite;
+}
+.mag .thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before,
+.block:not(.dark) .card .thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before {
+  background-color: #e3e8ef; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .7) 50%, rgba(255, 255, 255, 0) 70%);
+}
+@keyframes vid-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+html:not(.js) .thumb::before { display: none; }
+
+/* Lecteur : pendant le chargement de YouTube, l'affiche reste visible avec un anneau de chargement,
+   puis le lecteur apparait en fondu une fois pret (fini l'ecran noir). */
+.player iframe { opacity: 0; transition: opacity .5s var(--ease-out); }
+.player iframe.is-ready { opacity: 1; }
+.player-loading { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; animation: page-in .3s var(--ease-out) backwards; }
+.pl-poster { position: absolute; inset: 0; }
+.pl-poster .thumb { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; filter: brightness(.55) saturate(.9); }
+.pl-poster .thumb-badges, .pl-poster .dur { display: none; }
+.pl-spinner { position: relative; width: 64px; height: 64px; border-radius: 50%; background: rgba(9, 14, 22, .35); backdrop-filter: blur(6px); }
+.pl-spinner::before, .pl-spinner span { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .18); }
+.pl-spinner span { border-color: #fff transparent transparent transparent; animation: spin .9s cubic-bezier(.5, .1, .5, .9) infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* En mouvement reduit, l'anneau ne tourne pas mais pulse doucement via l'opacite (seule animation conservee). */
+@media (prefers-reduced-motion: reduce) {
+  .pl-spinner span { animation: none !important; border-color: #fff; opacity: .6; }
+  html.js :is(img.yt, img.yt-max) { transform: none; filter: none; }
+}
+
+/* Squelettes de page : vague decalee d'une carte a l'autre, plus naturelle. */
+.sk-card:nth-child(2) .sk::after { animation-delay: .08s; } .sk-card:nth-child(3) .sk::after { animation-delay: .16s; }
+.sk-card:nth-child(4) .sk::after { animation-delay: .24s; } .sk-card:nth-child(5) .sk::after { animation-delay: .32s; }
+.sk-card:nth-child(6) .sk::after { animation-delay: .4s; } .sk-card:nth-child(7) .sk::after { animation-delay: .48s; }
+.sk-card:nth-child(8) .sk::after { animation-delay: .56s; }
+.skeleton-page { animation: page-in .35s var(--ease-out) .12s backwards; }
+.sk-media { border-radius: 8px; }
+
+/* ==========================================================================
+   Defilement : plus de profondeur
+   ========================================================================== */
+/* Les images des blocs qui apparaissent se devoilent de bas en haut et se posent (zoom arriere). */
+html.motion main .is-in :is(.card-media, .mag-media, .mag-thumb, .poster .show-art, .featured-media) { animation: media-in 1.1s var(--ease-out) var(--rv-d, 0ms) backwards; }
+html.motion main .is-in:is(.mag-lead, .mag-item) :is(.mag-media, .mag-thumb) { animation-delay: calc(var(--rv-d, 0ms) + 60ms); }
+@keyframes media-in { from { clip-path: inset(18% 0 0 0 round 8px); transform: scale(1.05); } to { clip-path: inset(0 0 0 0 round 8px); transform: none; } }
+/* Titres de section : le titre monte, le sous-titre suit. */
+html.motion main .section-heading.is-in h2 { animation: rv-in .8s var(--ease-out) var(--rv-d, 0ms) backwards; }
+html.motion main .section-heading.is-in p { animation: rv-in .8s var(--ease-out) calc(var(--rv-d, 0ms) + 90ms) backwards; }
+
+/* Parallaxe legere (navigateurs qui gerent les animations liees au defilement ; ailleurs, rien ne bouge). */
+@supports (animation-timeline: view()) {
+  html.motion .show-banner.has-backdrop .sbn-cover img { animation: parallax-down linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  html.motion .home-wall .tile-lead .tile-hit .thumb img { animation: parallax-soft linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+  html.motion .mission .slogan { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+}
+@keyframes parallax-down { from { transform: scale(1.12); } to { transform: translate3d(0, 10%, 0) scale(1.12); } }
+@keyframes parallax-soft { from { transform: scale(1.1); } to { transform: translate3d(0, 6%, 0) scale(1.1); } }
+@keyframes drift { from { opacity: .2; transform: translate3d(-24px, 0, 0); } to { opacity: 1; transform: none; } }
+
+/* Indicateur de lecture : fine barre de progression du defilement sur les pages video. */
+@supports (animation-timeline: scroll()) {
+  html.motion .detail-body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 1090; transform-origin: 0 50%; background: var(--ardoise);
+    animation: read-progress linear both; animation-timeline: scroll(root); }
+}
+@keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

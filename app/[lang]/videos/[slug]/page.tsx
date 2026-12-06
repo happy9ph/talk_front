@@ -71,7 +71,7 @@ export default async function DetailPage({ params }: P) {
             { href: `/${lang}`, label: d.nav.home }, { href: `/${lang}/${TYPE_SECTION[c.type]}`, label: d.nav[section] }, { label: c.title },
           ]} />
           {c.youtubeId ? (
-            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: c.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry }} />
+            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: c.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
           ) : (
             <div className="player">
               {poster}

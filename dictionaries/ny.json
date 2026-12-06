@@ -188,7 +188,8 @@
     "demoUnavailable": "Vidiyo yachitsanzo sinatseguke. Ichi ndi chitsanzo chabe: palibe vidiyo yeniyeni yolumikizidwa nacho pakadali pano.",
     "videoUnavailable": "Vidiyoyi sikupezeka pakadali pano.",
     "openOnYoutube": "Tsegulani pa YouTube",
-    "retry": "Yesaninso"
+    "retry": "Yesaninso",
+    "loadingVideo": "Kanema ikutsegula…"
   },
   "search": {
     "title": "Sakani",

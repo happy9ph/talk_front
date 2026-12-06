@@ -5,7 +5,7 @@ import Icon from "@/components/ui/Icon";
 const ORIGIN = "https://www.youtube-nocookie.com";
 const READY_TIMEOUT_MS = 12000;
 
-type Labels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string };
+type Labels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string; loading?: string };
 
 // Lecteur YouTube "facade" : rien n'est charge depuis YouTube avant le clic (performance + confidentialite).
 // Apres le clic, le lecteur integre (youtube-nocookie) est surveille via son protocole postMessage :
@@ -70,7 +70,18 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
           </span>
         </button>
       ) : (
+        <>
+        {/* Pendant le chargement du lecteur YouTube : l'affiche reste en place, avec un indicateur de chargement,
+            puis le lecteur apparait en fondu quand il est pret (plus d'ecran noir). */}
+        {state === "loading" && (
+          <div className="player-loading" role="status" aria-live="polite">
+            <span className="pl-poster" aria-hidden="true">{poster}</span>
+            <span className="pl-spinner" aria-hidden="true"><span /></span>
+            <span className="sr-only">{labels.loading ?? labels.play}</span>
+          </div>
+        )}
         <iframe
+          className={state === "ready" ? "is-ready" : undefined}
           ref={frame}
           title={title}
           src={`${ORIGIN}/embed/${id}?autoplay=1${playlistId ? `&list=${encodeURIComponent(playlistId)}` : ""}&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin)}`}
@@ -79,6 +90,7 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
           referrerPolicy="strict-origin-when-cross-origin"
           onLoad={listen}
         />
+        </>
       )}
     </div>
   );

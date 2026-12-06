@@ -188,7 +188,8 @@
     "demoUnavailable": "La vidéo de démonstration n'a pas pu être chargée. Ce contenu est fictif : aucune vraie vidéo ne lui est associée pour le moment.",
     "videoUnavailable": "Cette vidéo n'est pas disponible pour le moment.",
     "openOnYoutube": "Ouvrir sur YouTube",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "loadingVideo": "Chargement de la vidéo…"
   },
   "search": {
     "title": "Recherche",

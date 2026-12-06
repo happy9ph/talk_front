@@ -35,7 +35,7 @@ export default async function Home({ params }: LangParams) {
   const others = all.filter((c) => c.type !== "podcast");
   const lead = home.hero[0] ?? others[0];
   const mag = { lead, side: others.filter((c) => c.slug !== lead?.slug).slice(0, 3) };
-  const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry };
+  const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo };
 
   return (
     <>

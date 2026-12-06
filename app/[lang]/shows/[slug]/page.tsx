@@ -88,7 +88,7 @@ export default async function ShowPage({ params }: P) {
               {lead?.youtubeId ? (
                 <VideoPlayer youtubeId={lead.youtubeId} cover playlistId={officialLead ? show.playlistId : undefined} title={lead.title}
                   poster={<span className="thumb"><YtImage id={lead.youtubeId} priority /></span>}
-                  labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: lead.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry }} />
+                  labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: lead.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
               ) : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
             </div>
             {lead?.isDemo && <p className="sci-demo"><Icon name="info" size={14} /> {d.detail.demoVideo}</p>}
