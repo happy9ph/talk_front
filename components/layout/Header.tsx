@@ -22,8 +22,8 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
 
   useEffect(() => { setMenuOpen(false); setSearchOpen(false); }, [pathname]);
 
-  // Pages d'emission : l'en-tete est transparent par-dessus la grande image du bandeau, puis redevient opaque au defilement.
-  const overlay = /^\/[a-z]{2}\/shows\/[^/]+(\/videos)?\/?$/.test(pathname);
+  // Accueil et pages d'emission : l'en-tete est transparent par-dessus la grande image du bandeau, puis redevient opaque au defilement.
+  const overlay = /^\/[a-z]{2}(\/shows\/[^/]+(\/videos)?)?\/?$/.test(pathname);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     if (!overlay) return;
