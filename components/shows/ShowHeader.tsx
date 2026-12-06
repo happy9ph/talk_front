@@ -1,15 +1,21 @@
 import Link from "next/link";
+import YtImage from "@/components/media/YtImage";
 import Icon from "@/components/ui/Icon";
 import type { Dict, Locale } from "@/lib/i18n";
 import type { Show } from "@/lib/types/content";
+import { ytIdFromThumb } from "@/lib/utils/youtube";
 import ShowArt from "./ShowArt";
 
-// Bandeau d'une emission : fond a motif dans la couleur de l'emission, vignette-logo, nom, horaire, onglets.
+// Bandeau d'une emission, en pleine largeur sous l'en-tete transparent : l'image de l'episode officiel en fond,
+// assombrie pour la lisibilite (repli : motif dans la couleur de l'emission), puis vignette-logo, nom, accroche, horaire, onglets.
 export default function ShowHeader({ show, lang, d, current }: { show: Show; lang: Locale; d: Dict; current: "home" | "videos" }) {
   const base = `/${lang}/shows/${show.slug}`;
+  const backdrop = show.image ? ytIdFromThumb(show.image) : null;
   return (
-    <header className={`show-banner tone-${show.tone % 6}`}>
-      <div className="sbn-cover" aria-hidden="true" />
+    <header className={`show-banner tone-${show.tone % 6}${backdrop ? " has-backdrop" : ""}`}>
+      <div className="sbn-cover" aria-hidden="true">
+        {backdrop && <YtImage id={backdrop} priority />}
+      </div>
       <div className="container sbn-inner">
         <div className="sbn-logo">
           {show.logo ? (
@@ -18,7 +24,9 @@ export default function ShowHeader({ show, lang, d, current }: { show: Show; lan
           ) : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} ratio="square" />}
         </div>
         <div className="sbn-id">
+          <p className="sbn-kicker">{d.detail.show} · {show.category.name}</p>
           <h1>{show.title}</h1>
+          <p className="sbn-tagline">{show.tagline}</p>
           <p className="sbn-schedule"><Icon name="clock" size={15} /> {show.schedule ?? d.shows.scheduleTbd}</p>
         </div>
       </div>

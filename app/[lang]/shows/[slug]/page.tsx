@@ -86,8 +86,8 @@ export default async function ShowPage({ params }: P) {
           <aside className="show-card-info" aria-label={show.title}>
             <div className="sci-media">
               {lead?.youtubeId ? (
-                <VideoPlayer youtubeId={lead.youtubeId} cover={!!officialLead} playlistId={officialLead ? show.playlistId : undefined} title={lead.title}
-                  poster={officialLead ? <span className="thumb"><YtImage id={lead.youtubeId} priority /></span> : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
+                <VideoPlayer youtubeId={lead.youtubeId} cover playlistId={officialLead ? show.playlistId : undefined} title={lead.title}
+                  poster={<span className="thumb"><YtImage id={lead.youtubeId} priority /></span>}
                   labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: lead.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry }} />
               ) : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
             </div>

@@ -11,7 +11,7 @@ Les pages n'importent que `contentService` (`lib/services/index.ts`), qui implé
 
 1. Implémenter `ContentService` dans `lib/api/content-api.ts` avec `apiGet()` (déjà prêt).
 2. Dans `lib/services/index.ts`, choisir cette implémentation quand `NEXT_PUBLIC_API_BASE_URL` est défini et passer `DATA_SOURCE` à `"api"`
-   (le bandeau « démonstration » et le `noindex` disparaissent alors automatiquement).
+   (le `noindex` disparaît alors automatiquement).
 3. Aucune page ni composant n'a besoin d'être réécrit. Les catalogues filtrent aujourd'hui côté client avec
    `lib/services/query.ts` ; avec un gros volume, la page pourra appeler `contentService.list()` avec les paramètres d'URL.
 

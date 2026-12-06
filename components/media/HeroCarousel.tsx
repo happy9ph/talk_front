@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YtImage from "@/components/media/YtImage";
 import Icon from "@/components/ui/Icon";
 
 export type Slide = { slug: string; href: string; title: string; description: string; kicker: string; meta: string; visual: React.ReactNode; youtubeId?: string; playlistId?: string; demoNote?: string };
@@ -20,7 +21,7 @@ export default function HeroCarousel({ slides, labels }: { slides: Slide[]; labe
       <div className="hero-stage">
         {s.youtubeId ? (
           <div className="hero-visual hero-video" key={s.slug}>
-            <VideoPlayer cover={!s.demoNote} youtubeId={s.youtubeId} playlistId={s.playlistId} title={s.title} poster={s.visual} labels={labels.player} />
+            <VideoPlayer cover youtubeId={s.youtubeId} playlistId={s.playlistId} title={s.title} poster={<span className="thumb"><YtImage id={s.youtubeId} priority /></span>} labels={labels.player} />
           </div>
         ) : (
           <Link href={s.href} className="hero-visual" key={s.slug} tabIndex={-1} aria-hidden="true">

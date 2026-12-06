@@ -1,8 +1,7 @@
 {
   "meta": {
     "title": "Talk The Talk",
-    "description": "Christian media: sermons, teachings, podcasts and Bible stories in French, English and Kiswahili.",
-    "demoNotice": "Demo version: the content shown is fictional and used to test the site."
+    "description": "Christian media: sermons, teachings, podcasts and Bible stories in French, English, Kiswahili and Nyanja."
   },
   "a11y": {
     "skip": "Skip to content",
@@ -54,7 +53,7 @@
     "seeAll": "See all",
     "missionEyebrow": "Our mission",
     "missionTitle": "Speak the Word, and live it.",
-    "missionText": "Talk The Talk brings together carefully chosen Christian content and makes it available in three languages, so that everyone can discover, understand and share the faith.",
+    "missionText": "Talk The Talk brings together carefully chosen Christian content and makes it available in four languages, so that everyone can discover, understand and share the faith.",
     "missionCta": "Read our story",
     "supportTitle": "Support the mission",
     "supportText": "Talk The Talk grows thanks to those who believe in this mission.",
@@ -62,8 +61,8 @@
     "showsTitle": "Our shows",
     "factShows": "{count} shows",
     "factShowsText": "Regular programmes to grow in faith",
-    "factLangs": "3 languages",
-    "factLangsText": "Français, English, Kiswahili",
+    "factLangs": "4 languages",
+    "factLangsText": "Français, English, Kiswahili, Chinyanja",
     "factFree": "Free access",
     "factFreeText": "No sign-up, no subscription"
   },
@@ -205,18 +204,18 @@
   },
   "about": {
     "title": "About",
-    "intro": "Talk The Talk is a Christian media platform that makes quality content available in French, English and Kiswahili.",
+    "intro": "Talk The Talk is a Christian media platform that makes quality content available in French, English, Kiswahili and Nyanja.",
     "missionTitle": "Mission",
     "mission": "To gather, organise and share Christian content faithful to Scripture, helping everyone discover the faith and live it every day.",
     "visionTitle": "Vision",
-    "vision": "To become a trusted reference for Christian content across French-, English- and Swahili-speaking audiences.",
+    "vision": "To become a trusted reference for Christian content across French-, English-, Swahili- and Nyanja-speaking audiences.",
     "storyTitle": "Story",
     "story": "Talk The Talk was born within Viens et Viens Church, out of a desire to “talk the talk” and walk it too. The platform works like a newsroom: the team selects, organises and publishes the content.",
     "valuesTitle": "Our values",
     "v1Title": "Faithfulness",
     "v1Text": "Content rooted in the Bible and presented with care.",
     "v2Title": "Accessibility",
-    "v2Text": "Three languages, simple navigation and formats for everyone.",
+    "v2Text": "Four languages, simple navigation and formats for everyone.",
     "v3Title": "Excellence",
     "v3Text": "Editorial and technical standards that serve the message.",
     "v4Title": "Transparency",
@@ -236,7 +235,7 @@
     "why1Title": "Produce",
     "why1Text": "Create and publish quality sermons, teachings, podcasts and Bible stories.",
     "why2Title": "Translate",
-    "why2Text": "Make every piece available in French, English and Kiswahili.",
+    "why2Text": "Make every piece available in French, English, Kiswahili and Nyanja.",
     "why3Title": "Sustain",
     "why3Text": "Maintain the platform, its hosting and its security.",
     "way1Title": "Pray",
@@ -294,7 +293,7 @@
     "faq1Q": "Can I give monthly?",
     "faq1A": "Yes: with a standing order from your bank, or by repeating your Mobile Money transfer each month with the same reference.",
     "faq2Q": "How is my gift used?",
-    "faq2A": "It funds the production of our shows, their translation into French, English and Kiswahili, and the running of the platform.",
+    "faq2A": "It funds the production of our shows, their translation into French, English, Kiswahili and Nyanja, and the running of the platform.",
     "faq3Q": "Can I get a donation receipt?",
     "faq3A": "Write to us from the Contact page with the date, amount and method used, and we will get back to you.",
     "otherWaysTitle": "Other ways to support"
@@ -376,7 +375,7 @@
     }
   },
   "footer": {
-    "tagline": "A Christian media platform in French, English and Kiswahili.",
+    "tagline": "A Christian media platform in French, English, Kiswahili and Nyanja.",
     "rights": "All rights reserved.",
     "founded": "Founded by Viens et Viens Church",
     "explore": "Explore",

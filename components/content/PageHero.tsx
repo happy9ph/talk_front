@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type HeroVariant = "catalog" | "preachings" | "teachings" | "podcasts" | "stories" | "about" | "support" | "quiet";
 
 // En-tete de page. Chaque rubrique a sa propre ambiance (fond, composition, typographie)
-// dans la meme famille de marque : bleu ardoise, IBM Plex, grille commune.
+// dans la meme famille de marque : bleu ardoise, Inter/Fraunces, grille commune.
 export default function PageHero({ eyebrow, title, intro, children, variant = "quiet", aside }: {
   eyebrow?: string; title: string; intro?: string; children?: ReactNode; variant?: HeroVariant; aside?: ReactNode; compact?: boolean;
 }) {

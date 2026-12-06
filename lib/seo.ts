@@ -14,7 +14,7 @@ export function pageAlternates(lang: Locale, path = ""): NonNullable<Metadata["a
   };
 }
 
-const OG_LOCALE: Record<Locale, string> = { fr: "fr_FR", en: "en_GB", sw: "sw_TZ" };
+const OG_LOCALE: Record<Locale, string> = { fr: "fr_FR", en: "en_GB", sw: "sw_TZ", ny: "ny_MW" };
 
 /** Metadonnees completes d'une page : title, description, canonical, hreflang, Open Graph, Twitter. */
 export function pageMetadata(lang: Locale, path: string, title: string | undefined, description: string, extra: Partial<Metadata> = {}): Metadata {

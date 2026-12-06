@@ -5,6 +5,7 @@ import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
 import ShareButton from "@/components/media/ShareButton";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YtImage from "@/components/media/YtImage";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Icon from "@/components/ui/Icon";
 import { LOCALE_NAMES, getDict, isLocale } from "@/lib/i18n";
@@ -70,7 +71,7 @@ export default async function DetailPage({ params }: P) {
             { href: `/${lang}`, label: d.nav.home }, { href: `/${lang}/${TYPE_SECTION[c.type]}`, label: d.nav[section] }, { label: c.title },
           ]} />
           {c.youtubeId ? (
-            <VideoPlayer cover={!c.isDemo} youtubeId={c.youtubeId} title={c.title} poster={poster} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: c.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry }} />
+            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: c.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry }} />
           ) : (
             <div className="player">
               {poster}

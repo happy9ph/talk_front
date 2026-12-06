@@ -1,8 +1,7 @@
 {
   "meta": {
     "title": "Talk The Talk",
-    "description": "Chombo cha habari cha Kikristo: mahubiri, mafundisho, podikasti na hadithi za Biblia kwa Kifaransa, Kiingereza na Kiswahili.",
-    "demoNotice": "Toleo la majaribio: maudhui yanayoonyeshwa si halisi na yanatumika kujaribu tovuti."
+    "description": "Chombo cha habari cha Kikristo: mahubiri, mafundisho, podikasti na hadithi za Biblia kwa Kifaransa, Kiingereza, Kiswahili na Kinyanja."
   },
   "a11y": {
     "skip": "Ruka hadi maudhui",
@@ -54,7 +53,7 @@
     "seeAll": "Tazama zote",
     "missionEyebrow": "Dhamira yetu",
     "missionTitle": "Kulisema Neno, na kuliishi.",
-    "missionText": "Talk The Talk inakusanya maudhui ya Kikristo yaliyochaguliwa kwa uangalifu na kuyafanya yapatikane kwa lugha tatu, ili kila mtu aweze kugundua, kuelewa na kushiriki imani.",
+    "missionText": "Talk The Talk inakusanya maudhui ya Kikristo yaliyochaguliwa kwa uangalifu na kuyafanya yapatikane kwa lugha nne, ili kila mtu aweze kugundua, kuelewa na kushiriki imani.",
     "missionCta": "Soma historia yetu",
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk inakua kwa sababu ya wale wanaoamini huduma hii.",
@@ -62,8 +61,8 @@
     "showsTitle": "Vipindi vyetu",
     "factShows": "Vipindi {count}",
     "factShowsText": "Vipindi vya kukua katika imani",
-    "factLangs": "Lugha 3",
-    "factLangsText": "Français, English, Kiswahili",
+    "factLangs": "Lugha 4",
+    "factLangsText": "Français, English, Kiswahili, Chinyanja",
     "factFree": "Bila malipo",
     "factFreeText": "Bila kujisajili wala usajili wa kulipia"
   },
@@ -205,18 +204,18 @@
   },
   "about": {
     "title": "Kuhusu sisi",
-    "intro": "Talk The Talk ni chombo cha habari cha Kikristo kinachotoa maudhui bora kwa Kifaransa, Kiingereza na Kiswahili.",
+    "intro": "Talk The Talk ni chombo cha habari cha Kikristo kinachotoa maudhui bora kwa Kifaransa, Kiingereza, Kiswahili na Kinyanja.",
     "missionTitle": "Dhamira",
     "mission": "Kukusanya, kupanga na kushiriki maudhui ya Kikristo yaliyo aminifu kwa Maandiko, ili kumsaidia kila mtu kuigundua imani na kuiishi kila siku.",
     "visionTitle": "Maono",
-    "vision": "Kuwa chanzo kinachoaminika cha maudhui ya Kikristo kwa wazungumzaji wa Kifaransa, Kiingereza na Kiswahili.",
+    "vision": "Kuwa chanzo kinachoaminika cha maudhui ya Kikristo kwa wazungumzaji wa Kifaransa, Kiingereza, Kiswahili na Kinyanja.",
     "storyTitle": "Historia",
     "story": "Talk The Talk ilizaliwa ndani ya Viens et Viens Church, kutokana na shauku ya kulisema Neno na kuliishi. Jukwaa hili linafanya kazi kama chumba cha habari: timu huchagua, hupanga na huchapisha maudhui.",
     "valuesTitle": "Maadili yetu",
     "v1Title": "Uaminifu",
     "v1Text": "Maudhui yaliyojengwa juu ya Biblia na kuwasilishwa kwa uangalifu.",
     "v2Title": "Upatikanaji",
-    "v2Text": "Lugha tatu, urambazaji rahisi na maudhui kwa kila mtu.",
+    "v2Text": "Lugha nne, urambazaji rahisi na maudhui kwa kila mtu.",
     "v3Title": "Ubora",
     "v3Text": "Viwango vya uhariri na vya kiufundi vinavyotumikia ujumbe.",
     "v4Title": "Uwazi",
@@ -236,7 +235,7 @@
     "why1Title": "Kutengeneza",
     "why1Text": "Kuandaa na kuchapisha mahubiri, mafundisho, podikasti na hadithi za Biblia zenye ubora.",
     "why2Title": "Kutafsiri",
-    "why2Text": "Kufanya kila maudhui yapatikane kwa Kifaransa, Kiingereza na Kiswahili.",
+    "why2Text": "Kufanya kila maudhui yapatikane kwa Kifaransa, Kiingereza, Kiswahili na Kinyanja.",
     "why3Title": "Kudumisha",
     "why3Text": "Kutunza jukwaa, uhifadhi wake na usalama wake.",
     "way1Title": "Kuomba",
@@ -294,7 +293,7 @@
     "faq1Q": "Je, ninaweza kutoa kila mwezi?",
     "faq1A": "Ndiyo: kwa uhamisho wa kudumu kutoka benki yako, au kwa kurudia uhamisho wa pesa kwa simu kila mwezi kwa kumbukumbu ileile.",
     "faq2Q": "Sadaka yangu inatumikaje?",
-    "faq2A": "Inagharamia utayarishaji wa vipindi, utafsiri wake kwa Kifaransa, Kiingereza na Kiswahili, na uendeshaji wa jukwaa.",
+    "faq2A": "Inagharamia utayarishaji wa vipindi, utafsiri wake kwa Kifaransa, Kiingereza, Kiswahili na Kinyanja, na uendeshaji wa jukwaa.",
     "faq3Q": "Je, ninaweza kupata risiti ya sadaka?",
     "faq3A": "Tuandikie kupitia ukurasa wa Mawasiliano ukieleza tarehe, kiasi na njia uliyotumia, nasi tutakujibu.",
     "otherWaysTitle": "Njia nyingine za kusaidia"
@@ -376,7 +375,7 @@
     }
   },
   "footer": {
-    "tagline": "Chombo cha habari cha Kikristo kwa Kifaransa, Kiingereza na Kiswahili.",
+    "tagline": "Chombo cha habari cha Kikristo kwa Kifaransa, Kiingereza, Kiswahili na Kinyanja.",
     "rights": "Haki zote zimehifadhiwa.",
     "founded": "Founded by Viens et Viens Church",
     "explore": "Gundua",

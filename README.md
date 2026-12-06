@@ -4,7 +4,7 @@ Frontend du média chrétien **Talk The Talk** (fondé par Viens et Viens Church
 Next.js 15 (App Router) · React 19 · TypeScript · CSS natif (design system centralisé). Trois langues : `fr`, `en`, `sw`.
 
 > **Version de démonstration.** Le site fonctionne sans backend ni réseau, avec des données fictives centralisées
-> et clairement signalées (bandeau, badges « Démo », `noindex`). Le raccordement à FastAPI fera l'objet d'une mission séparée.
+> et clairement signalées (badges « Démo », `noindex`). Le raccordement à FastAPI fera l'objet d'une mission séparée.
 
 ## Démarrer
 
@@ -54,8 +54,8 @@ dictionaries/          fr.json, en.json, sw.json (mêmes clés, vérifiées par 
 ## Design
 
 Système **« Bleu ardoise »** : une seule couleur de marque (bleu ardoise) déclinée en nuances, des neutres froids et un
-neutre chaud (papier/sable) réservé aux espaces éditoriaux. Typographie : superfamille **IBM Plex** (Sans pour
-l'interface, Serif pour les titres éditoriaux, Sans Condensed pour les surtitres et les visuels). Tokens en tête de
+neutre chaud (papier/sable) réservé aux espaces éditoriaux. Typographie : **Inter** (texte et
+interface), **Fraunces** (titres éditoriaux et citations), **Barlow Condensed** (surtitres, badges et visuels). Tokens en tête de
 `app/globals.css`.
 
 - En-tête court : Émissions, Vidéos, Podcasts, À propos (+ recherche, langue, Soutenir). Prédications, enseignements
@@ -77,7 +77,7 @@ l'interface, Serif pour les titres éditoriaux, Sans Condensed pour les surtitre
 
 ## Mode démonstration
 
-Tant que `DATA_SOURCE` vaut `mock` : chaque page porte `<meta name="robots" content="noindex, follow">`, `robots.txt` n'annonce aucun sitemap, aucun JSON-LD n'est émis pour les contenus fictifs, un bandeau « Version de démonstration » est affiché partout et chaque contenu porte un badge « Démo ». Si la vidéo YouTube de test ne se charge pas (erreur ou délai de 12 s), le lecteur affiche un état explicatif avec « Réessayer » et « Ouvrir sur YouTube ».
+Tant que `DATA_SOURCE` vaut `mock` : chaque page porte `<meta name="robots" content="noindex, follow">`, `robots.txt` n'annonce aucun sitemap, aucun JSON-LD n'est émis pour les contenus fictifs et chaque contenu fictif porte un badge « Démo » (le bandeau global a été retiré à la demande du propriétaire). Si la vidéo YouTube de test ne se charge pas (erreur ou délai de 12 s), le lecteur affiche un état explicatif avec « Réessayer » et « Ouvrir sur YouTube ».
 
 ## Hors périmètre de cette version
 
@@ -86,6 +86,6 @@ Live TV / émissions / grille de programmation.
 
 ## À valider
 
-- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili par un locuteur natif.
+- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili et du nyanja (chinyanja, ajouté en 4e langue ; contenus de démonstration en anglais pour cette langue) par des locuteurs natifs.
 - Moyens de soutien autorisés, coordonnées de contact officielles, présentation de l'équipe.
 - Vidéo YouTube de démonstration (`NEXT_PUBLIC_DEMO_YOUTUBE_ID`).

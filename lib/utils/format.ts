@@ -14,8 +14,9 @@ export function formatDurationLong(s?: number): string {
   return h ? `${h} h ${String(m).padStart(2, "0")}` : `${Math.max(1, m)} min`;
 }
 
+// Nyanja : "ny-MW" ; les navigateurs sans donnees nyanja retombent sur l'anglais.
 // Kiswahili : Intl gere "sw" ; la locale "sw-TZ" donne des noms de mois en Kiswahili sur les navigateurs recents.
-const INTL: Record<Locale, string> = { fr: "fr-FR", en: "en-GB", sw: "sw-TZ" };
+const INTL: Record<Locale, string> = { fr: "fr-FR", en: "en-GB", sw: "sw-TZ", ny: "ny-MW" };
 export function formatDate(iso: string, locale: Locale, style: "medium" | "long" = "medium"): string {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString(INTL[locale], { dateStyle: style, timeZone: "UTC" });
 }
