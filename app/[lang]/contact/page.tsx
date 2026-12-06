@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/content/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
+import SocialLinks from "@/components/ui/SocialLinks";
 import Icon from "@/components/ui/Icon";
 import { CONTACT_EMAIL } from "@/lib/config";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
@@ -27,6 +28,8 @@ export default async function ContactPage({ params }: LangParams) {
             {CONTACT_EMAIL ? (
               <p className="contact-line"><Icon name="mail" size={18} /> <span><strong>{c.emailLabel}</strong><br /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></span></p>
             ) : <p className="muted">{c.pending}</p>}
+            <p className="panel-sub">{d.footer.follow}</p>
+            <SocialLinks label={d.footer.follow} className="contact-social" />
             <p className="founded-note">{d.footer.founded}</p>
           </aside>
         </div>

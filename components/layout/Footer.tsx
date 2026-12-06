@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SocialLinks from "@/components/ui/SocialLinks";
 import Logo from "@/components/ui/Logo";
 import { SLOGAN } from "@/lib/config";
 import type { Dict, Locale } from "@/lib/i18n";
@@ -19,6 +20,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             <Link href={`/${lang}`} className="brand" aria-label="Talk The Talk"><Logo size={44} /> <span className="wm">Talk The Talk</span></Link>
             <p className="footer-slogan" lang="en">{SLOGAN}.</p>
             <p className="tagline">{f.tagline}</p>
+            <SocialLinks label={f.follow} className="footer-social" />
           </div>
           {col(f.explore, [
             { href: `/${lang}/shows`, label: n.shows }, { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },

@@ -16,7 +16,8 @@
     "scrollLeft": "Scroll left",
     "scrollRight": "Scroll right",
     "breadcrumb": "Breadcrumb",
-    "pagination": "Pagination"
+    "pagination": "Pagination",
+    "close": "Close"
   },
   "nav": {
     "home": "Home",
@@ -58,7 +59,13 @@
     "supportTitle": "Support the mission",
     "supportText": "Talk The Talk grows thanks to those who believe in this mission.",
     "supportCta": "Ways to support us",
-    "showsTitle": "Our shows"
+    "showsTitle": "Our shows",
+    "wallIntro": "Christian shows for living what we believe, in French, English, Kiswahili and Chinyanja.",
+    "newEpisode": "New episode",
+    "allVideos": "All videos",
+    "allVideosText": "Shows, sermons, teachings and Bible stories",
+    "alsoTitle": "More to watch",
+    "alsoText": "Sermons, teachings and Bible stories."
   },
   "catalog": {
     "searchPlaceholder": "Search a title, theme or passage…",
@@ -378,7 +385,8 @@
     "privacy": "Privacy",
     "terms": "Terms of Use",
     "cookies": "Cookies",
-    "notice": "Legal Notice"
+    "notice": "Legal Notice",
+    "follow": "Follow us"
   },
   "errors": {
     "title": "Something went wrong",

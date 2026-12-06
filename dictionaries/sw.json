@@ -16,7 +16,8 @@
     "scrollLeft": "Sogeza kushoto",
     "scrollRight": "Sogeza kulia",
     "breadcrumb": "Njia ya ukurasa",
-    "pagination": "Kurasa"
+    "pagination": "Kurasa",
+    "close": "Funga"
   },
   "nav": {
     "home": "Nyumbani",
@@ -58,7 +59,13 @@
     "supportTitle": "Unga mkono huduma",
     "supportText": "Talk The Talk inakua kwa sababu ya wale wanaoamini huduma hii.",
     "supportCta": "Njia za kutuunga mkono",
-    "showsTitle": "Vipindi vyetu"
+    "showsTitle": "Vipindi vyetu",
+    "wallIntro": "Vipindi vya Kikristo vya kuishi kile tunachokiamini, kwa Kifaransa, Kiingereza, Kiswahili na Kinyanja.",
+    "newEpisode": "Kipindi kipya",
+    "allVideos": "Video zote",
+    "allVideosText": "Vipindi, mahubiri, mafundisho na hadithi za Biblia",
+    "alsoTitle": "Tazama pia",
+    "alsoText": "Mahubiri, mafundisho na hadithi za Biblia."
   },
   "catalog": {
     "searchPlaceholder": "Tafuta kichwa, mada au kifungu…",
@@ -378,7 +385,8 @@
     "privacy": "Faragha",
     "terms": "Masharti ya Matumizi",
     "cookies": "Vidakuzi",
-    "notice": "Taarifa za Kisheria"
+    "notice": "Taarifa za Kisheria",
+    "follow": "Tufuatilie"
   },
   "errors": {
     "title": "Hitilafu imetokea",

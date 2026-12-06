@@ -16,7 +16,8 @@
     "scrollLeft": "Faire défiler vers la gauche",
     "scrollRight": "Faire défiler vers la droite",
     "breadcrumb": "Fil d'Ariane",
-    "pagination": "Pagination"
+    "pagination": "Pagination",
+    "close": "Fermer"
   },
   "nav": {
     "home": "Accueil",
@@ -58,7 +59,13 @@
     "supportTitle": "Soutenir la mission",
     "supportText": "Talk The Talk grandit grâce à celles et ceux qui croient en cette mission.",
     "supportCta": "Comment nous soutenir",
-    "showsTitle": "Nos émissions"
+    "showsTitle": "Nos émissions",
+    "wallIntro": "Des émissions chrétiennes pour vivre ce que l'on croit, en français, anglais, kiswahili et chinyanja.",
+    "newEpisode": "Nouvel épisode",
+    "allVideos": "Toutes les vidéos",
+    "allVideosText": "Émissions, prédications, enseignements et histoires bibliques",
+    "alsoTitle": "À voir aussi",
+    "alsoText": "Prédications, enseignements et histoires bibliques."
   },
   "catalog": {
     "searchPlaceholder": "Rechercher un titre, un thème, un passage…",
@@ -378,7 +385,8 @@
     "privacy": "Confidentialité",
     "terms": "Conditions d'utilisation",
     "cookies": "Cookies",
-    "notice": "Mentions légales"
+    "notice": "Mentions légales",
+    "follow": "Suivez-nous"
   },
   "errors": {
     "title": "Une erreur est survenue",
