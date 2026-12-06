@@ -491,6 +491,17 @@
     "homeTitle": "Makanema afupi",
     "homeText": "Nthawi zofunika mwachidule, ndi chala chanu.",
     "homeCta": "Tsegulani mndandanda",
-    "tapToPlay": "Gwirani kuti musewere"
+    "tapToPlay": "Gwirani kuti musewere",
+    "like": "Ndakonda",
+    "unlike": "Chotsani ndakonda",
+    "seek": "Malo osewerera",
+    "upNext": "Chotsatira",
+    "endTitle": "Mwaonera zonse",
+    "endText": "Makanema afupi atsopano amabwera pafupipafupi. Pakadali pano, onerani mapulogalamu onse.",
+    "replay": "Onaninso kuyambira pachiyambi",
+    "home": "Kunyumba",
+    "soundHint": "Yatsani mawu",
+    "show": "Onani pulogalamu",
+    "shortcuts": "Njira zachidule: ↑ ↓ kusuntha, M mawu, Space kuimitsa, L kukonda"
   }
 }

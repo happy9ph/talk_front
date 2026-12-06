@@ -491,6 +491,17 @@
     "homeTitle": "Video fupi",
     "homeText": "Matukio muhimu kwa ufupi, kwa kugusa kidole.",
     "homeCta": "Fungua mfululizo",
-    "tapToPlay": "Gusa ili kucheza"
+    "tapToPlay": "Gusa ili kucheza",
+    "like": "Penda",
+    "unlike": "Ondoa kupenda",
+    "seek": "Mahali pa kucheza",
+    "upNext": "Inayofuata",
+    "endTitle": "Umeziona zote",
+    "endText": "Video fupi mpya huja mara kwa mara. Kwa sasa, tazama vipindi kamili.",
+    "replay": "Tazama tena tangu mwanzo",
+    "home": "Mwanzo",
+    "soundHint": "Washa sauti",
+    "show": "Tazama kipindi",
+    "shortcuts": "Njia za mkato: ↑ ↓ kusogea, M kwa sauti, Space kusitisha, L kupenda"
   }
 }
