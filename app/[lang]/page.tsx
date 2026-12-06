@@ -52,9 +52,7 @@ export default async function Home({ params }: LangParams) {
       <h1 className="sr-only">Talk The Talk — {SLOGAN}</h1>
 
       <section className="home-hero">
-        <div className="container">
-          <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo, player: playerLabels }} />
-        </div>
+        <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo, player: playerLabels }} />
       </section>
 
       <section className="home-facts" aria-label="Talk The Talk">
@@ -65,7 +63,7 @@ export default async function Home({ params }: LangParams) {
         </ul>
       </section>
 
-      <section className="block home-shows">
+      <section className="block home-shows dark">
         <div className="container">
           <SectionHeading title={h.showsTitle} href={`/${lang}/shows`} linkLabel={h.seeAll} />
           <div className="show-row">
