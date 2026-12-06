@@ -49,9 +49,9 @@ export default function LanguageSwitcher({ lang, label, switchTo, variant = "men
   if (variant === "list") return <div className="lang lang-list" role="group" aria-label={label}>{links}</div>;
   return (
     <div className="lang lang-dd" ref={root}>
-      <button ref={btn} type="button" className="lang-btn" aria-expanded={open} aria-controls={listId} aria-label={`${label} : ${LOCALE_NAMES[lang]}`}
+      <button ref={btn} type="button" className="lang-btn" aria-expanded={open} aria-controls={listId}
         onClick={() => setOpen((v) => !v)}>
-        <Icon name="globe" size={17} /> <span>{lang.toUpperCase()}</span> <Icon name="chevronDown" size={14} />
+        <Icon name="globe" size={17} /> <span>{lang.toUpperCase()}</span><span className="sr-only"> · {label} : {LOCALE_NAMES[lang]}</span> <Icon name="chevronDown" size={14} />
       </button>
       <div className="lang-menu" id={listId} role="group" aria-label={label} hidden={!open}>{links}</div>
     </div>

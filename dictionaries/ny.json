@@ -337,7 +337,7 @@
     "provisional": "Lemba lakanthawi: chikalatachi chiyenera kuunikidwa ndi akatswiri a malamulo tsambali lisanakhazikitsidwe.",
     "privacy": {
       "title": "Ndondomeko ya Zachinsinsi",
-      "intro": "Ndondomeko yakanthawi iyi ikufotokoza zambiri zomwe tsambali limagwiritsa ntchito pakadali pano. Palibe maakaunti a ogwiritsa ntchito, zotsatsa kapena zida zowunikira zomwe zikugwira ntchito.",
+      "intro": "Ndondomeko yakanthawi iyi ikufotokoza zambiri zomwe tsambali limagwiritsa ntchito pakadali pano. Palibe maakaunti a ogwiritsa ntchito kapena zotsatsa; kuwunika alendo sikudziwa kuti ndinu ndani ndipo sikugwiritsa ntchito ma cookie.",
       "s1Title": "Chilankhulo chomwe mwasankha",
       "s1Text": "Tsambali limasunga chilankhulo chomwe mwasankha mu cookie yogwira ntchito (ttt_lang) kwa chaka chimodzi. Sigwiritsidwa ntchito pazotsatsa.",
       "s2Title": "Mavidiyo a YouTube",
@@ -346,8 +346,10 @@
       "s3Text": "Mu mtundu uwu, zomwe mumalemba mu fomu zimakhala mu msakatuli wanu ndipo sizitumizidwa kapena kusungidwa.",
       "s4Title": "Kusungira tsamba",
       "s4Text": "Tsambali limasungidwa ndi wopereka chithandizo chaukadaulo yemwe angasunge zolemba zaukadaulo (adilesi ya IP, tsiku, tsamba lofunsidwa) chifukwa cha chitetezo.",
-      "s5Title": "Mafunso",
-      "s5Text": "Pa funso lililonse lokhudza zambiri zanu, chonde gwiritsani ntchito tsamba la Lumikizanani nafe."
+      "s5Title": "Kuwunika alendo",
+      "s5Text": "Kuti tidziwe masamba omwe amawerengedwa ndikuwona liwiro la tsambali, timagwiritsa ntchito Vercel Web Analytics ndi Speed Insights. Zidazi siziika ma cookie, sizikutsatirani pamasamba ena ndipo zimasunga ziwerengero zophatikizana zokha (tsamba lowonedwa, dziko, mtundu wa chipangizo, nthawi yotsegula). Palibe zambiri zomwe zimagulitsidwa kapena kugwiritsidwa ntchito potsatsa.",
+      "s6Title": "Mafunso",
+      "s6Text": "Pa funso lililonse lokhudza zambiri zanu, chonde gwiritsani ntchito tsamba la Lumikizanani nafe."
     },
     "terms": {
       "title": "Malamulo Ogwiritsa Ntchito",
@@ -369,7 +371,7 @@
       "s2Title": "Zochokera kwa ena",
       "s2Text": "Chosewerera cha YouTube chimatsegulidwa pokhapokha mutadina “Sewerani”. YouTube ingaike ma cookie ake.",
       "s3Title": "Kuwunika ndi zotsatsa",
-      "s3Text": "Palibe ma cookie owunikira kapena otsatsa omwe akugwiritsidwa ntchito mu mtundu uwu."
+      "s3Text": "Kuwunika alendo (Vercel Web Analytics) kumagwira ntchito popanda ma cookie. Palibe ma cookie otsatsa omwe akugwiritsidwa ntchito."
     },
     "notice": {
       "title": "Zidziwitso Zalamulo",
@@ -377,9 +379,11 @@
       "s1Title": "Wofalitsa",
       "s1Text": "Talk The Talk ndi ntchito ya Viens et Vois Church. Zambiri zonse zalamulo (dzina la bungwe, adilesi, woyang'anira kufalitsa) zidzawonjezedwa zikavomerezedwa.",
       "s2Title": "Kusungira tsamba",
-      "s2Text": "Zambiri za kusungira tsamba zidzamalizidwa.",
+      "s2Text": "Tsambali limasungidwa ndi Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States (vercel.com).",
       "s3Title": "Ufulu wa zinthu zaluso",
-      "s3Text": "Zizindikiro, ma logo ndi zomwe zili patsamba ndi zotetezedwa. Kugwiritsa ntchito kulikonse kopanda chilolezo ndikoletsedwa."
+      "s3Text": "Zizindikiro, ma logo ndi zomwe zili patsamba ndi zotetezedwa. Kugwiritsa ntchito kulikonse kopanda chilolezo ndikoletsedwa.",
+      "s4Title": "Kulumikizana",
+      "s4Text": "Pa funso lililonse lokhudza tsambali kapena zomwe zili mmenemo, gwiritsani ntchito tsamba la Kulumikizana."
     }
   },
   "footer": {
@@ -402,7 +406,10 @@
     "notFoundTitle": "Tsamba silinapezeke",
     "notFoundText": "Tsamba lomwe mukufuna kulibe kapena lasunthidwa.",
     "home": "Bwererani kunyumba",
-    "search": "Sakani patsamba"
+    "search": "Sakani patsamba",
+    "suggest": "Kapena pitirizani kuyang'ana:",
+    "searchLabel": "Sakani patsamba",
+    "searchGo": "Sakani"
   },
   "events": {
     "title": "Zochitika",

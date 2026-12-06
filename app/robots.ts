@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config";
-import { DATA_SOURCE } from "@/lib/services";
+import { INDEXABLE } from "@/lib/seo";
 
-// En mode demonstration, chaque page porte <meta name="robots" content="noindex"> (voir app/[lang]/layout.tsx) :
+// Tant que le site n'est pas indexable (demonstration, apercus), chaque page porte <meta name="robots" content="noindex"> :
 // l'exploration reste autorisee pour que les moteurs lisent ce noindex, mais aucun sitemap n'est annonce.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/*/search"] },
-    ...(DATA_SOURCE === "mock" ? {} : { sitemap: `${SITE_URL}/sitemap.xml` }),
+    ...(!INDEXABLE ? {} : { sitemap: `${SITE_URL}/sitemap.xml` }),
   };
 }

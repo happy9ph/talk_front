@@ -337,7 +337,7 @@
     "provisional": "Texte provisoire : ce document doit être validé juridiquement avant le lancement officiel.",
     "privacy": {
       "title": "Politique de confidentialité",
-      "intro": "Cette politique décrit, à titre provisoire, les données traitées par le site à ce stade. Aucun compte utilisateur, aucune publicité et aucun outil de mesure d'audience ne sont actifs.",
+      "intro": "Cette politique décrit, à titre provisoire, les données traitées par le site à ce stade. Aucun compte utilisateur et aucune publicité ne sont actifs ; la mesure d'audience est anonyme et sans cookie.",
       "s1Title": "Préférence de langue",
       "s1Text": "Le site enregistre votre choix de langue dans un cookie fonctionnel (ttt_lang) valable un an. Il ne sert à aucune fin publicitaire.",
       "s2Title": "Vidéos YouTube",
@@ -346,8 +346,10 @@
       "s3Text": "Dans cette version, les informations saisies dans le formulaire restent dans votre navigateur et ne sont ni envoyées ni conservées.",
       "s4Title": "Hébergement",
       "s4Text": "Le site est hébergé par un prestataire technique susceptible de conserver des journaux techniques (adresse IP, date, page demandée) pour la sécurité du service.",
-      "s5Title": "Questions",
-      "s5Text": "Pour toute question sur vos données, utilisez la page Contact."
+      "s5Title": "Mesure d'audience",
+      "s5Text": "Pour savoir quelles pages sont consultées et vérifier la vitesse du site, nous utilisons Vercel Web Analytics et Speed Insights. Ces outils ne déposent aucun cookie, ne suivent pas votre navigation sur d'autres sites et ne conservent que des statistiques agrégées (page vue, pays, type d'appareil, temps de chargement). Aucune donnée n'est revendue ni utilisée à des fins publicitaires.",
+      "s6Title": "Questions",
+      "s6Text": "Pour toute question sur vos données, utilisez la page Contact."
     },
     "terms": {
       "title": "Conditions d'utilisation",
@@ -369,7 +371,7 @@
       "s2Title": "Contenus tiers",
       "s2Text": "Le lecteur YouTube n'est chargé qu'après votre clic sur « Lire ». YouTube peut alors déposer ses propres cookies.",
       "s3Title": "Mesure d'audience et publicité",
-      "s3Text": "Aucun cookie de mesure d'audience ou de publicité n'est utilisé dans cette version."
+      "s3Text": "La mesure d'audience (Vercel Web Analytics) fonctionne sans cookie. Aucun cookie publicitaire n'est utilisé."
     },
     "notice": {
       "title": "Mentions légales",
@@ -377,9 +379,11 @@
       "s1Title": "Éditeur",
       "s1Text": "Talk The Talk est une initiative de Viens et Vois Church. Les informations légales complètes (dénomination, adresse, responsable de la publication) seront ajoutées après validation.",
       "s2Title": "Hébergement",
-      "s2Text": "Informations d'hébergement à compléter.",
+      "s2Text": "Le site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com).",
       "s3Title": "Propriété intellectuelle",
-      "s3Text": "Les marques, logos et contenus présentés sont protégés. Toute utilisation non autorisée est interdite."
+      "s3Text": "Les marques, logos et contenus présentés sont protégés. Toute utilisation non autorisée est interdite.",
+      "s4Title": "Contact",
+      "s4Text": "Pour toute question sur le site ou son contenu, utilisez la page Contact."
     }
   },
   "footer": {
@@ -402,7 +406,10 @@
     "notFoundTitle": "Page introuvable",
     "notFoundText": "La page demandée n'existe pas ou a été déplacée.",
     "home": "Retour à l'accueil",
-    "search": "Lancer une recherche"
+    "search": "Lancer une recherche",
+    "suggest": "Ou poursuivez la visite :",
+    "searchLabel": "Rechercher sur le site",
+    "searchGo": "Rechercher"
   },
   "events": {
     "title": "Événements",

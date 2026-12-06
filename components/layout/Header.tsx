@@ -92,8 +92,8 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   return (
     <header className={`site-header${overlay ? " is-overlay" : ""}${transparent ? " is-transparent" : ""}${home ? " is-home" : ""}${tucked ? " is-tucked" : ""}`}>
       <div className="container bar">
-        <Link href={p("")} className="brand" aria-label={`Talk The Talk — ${n.home}`}>
-          <Logo size={34} /> <span className="wm">Talk The Talk<small lang="en">{SLOGAN}</small></span>
+        <Link href={p("")} className="brand">
+          <Logo size={34} /> <span className="wm">Talk The Talk<small lang="en">{SLOGAN}</small></span><span className="sr-only"> — {n.home}</span>
         </Link>
         <nav className="main-nav" aria-label={dict.a11y.mainNav}>
           {links.map((l) => <Link key={l.href} href={l.href} aria-current={l.active ? "page" : undefined}>{l.label}</Link>)}
