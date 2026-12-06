@@ -54,8 +54,8 @@ dictionaries/          fr.json, en.json, sw.json (mêmes clés, vérifiées par 
 ## Design
 
 Système **« Bleu ardoise »** : une seule couleur de marque (bleu ardoise) déclinée en nuances, des neutres froids et un
-neutre chaud (papier/sable) réservé aux espaces éditoriaux. Typographie : **Inter** (texte et
-interface), **Fraunces** (titres éditoriaux et citations), **Barlow Condensed** (surtitres, badges et visuels). Tokens en tête de
+neutre chaud (papier/sable) réservé aux espaces éditoriaux. Typographie (3 polices au maximum, comme WhatsApp/Facebook) : **police système** (texte et
+titres : SF Pro, Segoe UI, Roboto selon l’appareil, rien à télécharger), **Roboto Condensed** (surtitres, badges et visuels), **Georgia** (citations). Tokens en tête de
 `app/globals.css`.
 
 - En-tête court : Émissions, Vidéos, Podcasts, À propos (+ recherche, langue, Soutenir). Prédications, enseignements

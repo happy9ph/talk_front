@@ -1,7 +1,7 @@
 /* =====================================================================
    Talk The Talk — systeme visuel « Bleu ardoise »
    Une couleur de marque (bleu ardoise) declinee en nuances, des neutres froids, un neutre chaud (papier/sable)
-   reserve aux espaces editoriaux. Typographie : Inter (texte), Fraunces (titres editoriaux), Barlow Condensed (surtitres).
+   reserve aux espaces editoriaux. Typographie (3 polices max) : police systeme (texte), Roboto Condensed (surtitres), Georgia (citations).
    Breakpoints : 560 · 760 · 1024 · 1280
    ===================================================================== */
 :root {
@@ -33,9 +33,10 @@
   --warn-bg: #fbf1dc; --warn-text: #6b4a0e;
   --danger: #a5281f;
   /* Typographie */
-  --font-sans: var(--font-ui-sans, "Inter"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-ui-serif, "Fraunces"), Georgia, "Times New Roman", serif;
-  --font-cond: var(--font-ui-condensed, "Barlow Condensed"), "Arial Narrow", sans-serif;
+  /* Pile systeme de WhatsApp/Facebook : SF Pro (Apple), Segoe UI (Windows), Roboto (Android), puis Helvetica/Arial. */
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-cond: var(--font-ui-condensed, "Roboto Condensed"), "Arial Narrow", sans-serif-condensed, sans-serif;
   --fs-h1: clamp(2.1rem, 4.4vw, 3.4rem);
   --fs-h2: clamp(1.45rem, 2.3vw, 1.9rem);
   /* Mise en page */
@@ -52,7 +53,7 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light; -webkit-text-size-adjust: 100%; }
-body { font-optical-sizing: auto; font-feature-settings: "cv11", "ss01"; margin: 0; background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+body { margin: 0; background: var(--surface); color: var(--text); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
 h1, h2, h3 { font-family: var(--font-sans); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }

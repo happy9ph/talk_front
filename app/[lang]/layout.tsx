@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Barlow_Condensed, Fraunces, Inter } from "next/font/google";
+import { Roboto_Condensed } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import FloatingPromo from "@/components/events/FloatingPromo";
@@ -16,11 +16,12 @@ import { LOCALES, getDict, headerDict, isLocale } from "@/lib/i18n";
 import { contentService } from "@/lib/services";
 import { pageMetadata, siteJsonLd } from "@/lib/seo";
 
-// Typographie : Inter (texte et interface, concue pour l'ecran, axe optique pour les grands titres),
-// Fraunces (serif editoriale a axe optique pour les titres et citations), Barlow Condensed (surtitres, badges, visuels).
-const sans = Inter({ subsets: ["latin", "latin-ext"], axes: ["opsz"], variable: "--font-ui-sans", display: "swap" });
-const serif = Fraunces({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz", "SOFT"], variable: "--font-ui-serif", display: "swap" });
-const condensed = Barlow_Condensed({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-ui-condensed", display: "swap" });
+// Typographie : 3 polices au maximum, comme WhatsApp et Facebook.
+// 1. Texte et titres : la police systeme de chaque appareil (SF Pro sur iPhone/Mac, Segoe UI sur Windows, Roboto sur Android),
+//    rien a telecharger (voir --font-sans dans globals.css).
+// 2. Surtitres, badges, affiches d'emission : Roboto Condensed, seule police telechargee.
+// 3. Citations et accents editoriaux : Georgia, serif systeme (voir --font-serif).
+const condensed = Roboto_Condensed({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-ui-condensed", display: "swap" });
 
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
 export const viewport: Viewport = { themeColor: "#101826", width: "device-width", initialScale: 1 };
@@ -49,7 +50,7 @@ export default async function RootLayout({ children, params }: { children: React
     place: e.venue ? (e.liveUrl ? t.onsiteOnline : e.venue.name) : t.online,
   }));
   return (
-    <html lang={lang} suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${condensed.variable}`}>
+    <html lang={lang} suppressHydrationWarning className={condensed.variable}>
       <body>
         <JsonLd data={siteJsonLd(lang, d.meta.description)} />
         <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT + MOTION_SCRIPT }} />
