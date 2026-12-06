@@ -9,5 +9,5 @@ export const contentHref = (lang: Locale, slug: string) => `/${lang}/videos/${sl
 
 export const STATIC_PATHS = [
   "", "/shows", "/shows/come-close-to-god", "/shows/do-it-anyway", "/shows/bridging-the-gap", "/videos", "/preachings", "/teachings", "/podcasts", "/bible-stories", "/search",
-  "/about", "/support", "/contact", "/privacy", "/terms", "/cookies", "/legal",
+  "/events", "/about", "/support", "/contact", "/privacy", "/terms", "/cookies", "/legal",
 ];

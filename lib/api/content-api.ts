@@ -13,6 +13,8 @@ export const PROPOSED_ENDPOINTS = {
   podcasts: "GET /podcasts?lang (series + episodes)",
   bibleStories: "GET /bible-stories?lang",
   search: "GET /search?lang&q&category&language&page",
+  events: "GET /events?lang&kind&from (evenements non termines, tries par date)",
+  event: "GET /events/:slug?lang",
 } as const;
 
 /** Client HTTP minimal, pret pour la future implementation de ContentService. Non utilise aujourd'hui. */

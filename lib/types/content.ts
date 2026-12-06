@@ -77,3 +77,39 @@ export type ContentQuery = {
 export type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 export type Paginated<T> = { items: T[]; pagination: Pagination };
 export type SearchResult = Paginated<Content> & { query: string; countsByType: Partial<Record<ContentType, number>> };
+
+/* ---------- Evenements (cultes, prieres, conferences, enregistrements en public) ---------- */
+export const EVENT_KINDS = ["worship", "prayer", "conference", "youth", "live"] as const;
+export type EventKind = (typeof EVENT_KINDS)[number];
+
+/** Lieu d'un evenement. Adresse et ville restent vides (null) tant que l'equipe ne les a pas communiquees. */
+export type EventVenue = { name: string; address: string | null; city: string | null };
+
+/** Evenement tel que la source le fournit (non resolu dans une langue). Dates ISO 8601 avec decalage horaire. */
+export type LocalizedChurchEvent = {
+  id: string;
+  slug: string;
+  kind: EventKind;
+  title: LocalizedText;
+  summary: LocalizedText;
+  description: LocalizedText;
+  startsAt: string;
+  endsAt: string;
+  /** Rendez-vous hebdomadaire : startsAt/endsAt designent alors la prochaine occurrence. */
+  recurrence?: "weekly";
+  /** Absent : evenement uniquement en ligne. */
+  venue?: EventVenue;
+  /** Lien de diffusion en direct (YouTube, Facebook...). */
+  liveUrl?: string;
+  /** Lien d'inscription externe, s'il y en a un. */
+  registerUrl?: string;
+  /** Affiche distante. Absente : l'interface compose une affiche typographique. */
+  image?: string;
+  /** Variante graphique de l'affiche de remplacement (0-5). */
+  tone: number;
+  featured?: boolean;
+  isDemo: boolean;
+};
+
+/** Evenement resolu dans la langue d'affichage. */
+export type ChurchEvent = Omit<LocalizedChurchEvent, "title" | "summary" | "description"> & { title: string; summary: string; description: string };
