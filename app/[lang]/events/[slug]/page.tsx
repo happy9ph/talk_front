@@ -9,7 +9,7 @@ import Icon from "@/components/ui/Icon";
 import { SITE_URL } from "@/lib/config";
 import { contentService } from "@/lib/services";
 import { metaLang, pageMetadata, resolveLang } from "@/lib/seo";
-import { googleCalendarUrl, isMultiDay, longDate, whenLabel } from "@/lib/utils/events";
+import { googleCalendarUrl, isMultiDay, livePlatform, longDate, whenLabel } from "@/lib/utils/events";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -65,7 +65,7 @@ export default async function EventPage({ params }: Params) {
                     <a href={`/${lang}/events/${e.slug}/calendar`} download>{t.downloadIcs}</a>
                   </div>
                 </details>
-                {e.liveUrl && <a className="btn ghost" href={e.liveUrl} target="_blank" rel="noopener noreferrer"><Icon name="play" size={15} />{t.watchLive}</a>}
+                {e.liveUrl && <a className="btn ghost" href={e.liveUrl} target="_blank" rel="noopener noreferrer"><Icon name="play" size={15} />{(() => { const pf = livePlatform(e.liveUrl); return pf ? t.watchLiveOn.replace("{platform}", pf) : t.watchLive; })()}</a>}
                 <ShareButton title={e.title} label={d.detail.share} copiedLabel={d.detail.shareCopied} failedLabel={d.detail.shareFailed} />
               </div>
               <p className="ev-tz"><Icon name="info" size={15} />{t.timezoneNote}</p>

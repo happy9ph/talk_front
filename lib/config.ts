@@ -26,7 +26,11 @@ export const SOCIAL_LINKS: { id: SocialId; label: string; url: string }[] = [
   { id: "tiktok" as const, label: "TikTok", url: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@talkthetalkpodcas" },
   { id: "whatsapp" as const, label: "WhatsApp", url: process.env.NEXT_PUBLIC_WHATSAPP_URL || "" },
 ].filter((s) => /^https:\/\//.test(s.url));
-/** Fuseau horaire de l'eglise pour l'affichage des evenements (heure locale). A confirmer par l'equipe. */
-export const EVENT_TIMEZONE = process.env.NEXT_PUBLIC_EVENT_TIMEZONE || "Africa/Lubumbashi";
+/** Fuseau horaire de l'eglise pour l'affichage des evenements (heure locale). Eglise a Lusaka (Zambie). */
+export const EVENT_TIMEZONE = process.env.NEXT_PUBLIC_EVENT_TIMEZONE || "Africa/Lusaka";
 /** Decalage UTC correspondant (sans heure d'ete), utilise pour dater les evenements de demonstration. */
 export const EVENT_UTC_OFFSET = process.env.NEXT_PUBLIC_EVENT_UTC_OFFSET || "+02:00";
+/** Diffusion en direct des cultes (compte TikTok de l'eglise, fourni par hap le 2026-12-06, parametres de suivi retires). */
+export const CHURCH_LIVE_URL = process.env.NEXT_PUBLIC_CHURCH_LIVE_URL || "https://www.tiktok.com/@viensetvoischurchlusaka";
+/** Ville de l'eglise (l'adresse precise reste a communiquer). */
+export const CHURCH_CITY = "Lusaka";

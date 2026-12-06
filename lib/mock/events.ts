@@ -2,7 +2,7 @@
 // la mise en page de l'agenda. Aucune date, adresse ni inscription reelle : tout est marque isDemo et badge « Démo ».
 // A remplacer par les vrais rendez-vous de Viens et Viens Church (ou par l'API) : voir docs/API_CONTRACTS.md.
 // Les dates sont calculees a partir d'aujourd'hui pour que la demonstration reste toujours « a venir ».
-import { CHANNEL_URL, EVENT_UTC_OFFSET } from "@/lib/config";
+import { CHURCH_CITY, CHURCH_LIVE_URL, EVENT_UTC_OFFSET } from "@/lib/config";
 import type { LocalizedChurchEvent, LocalizedText } from "@/lib/types/content";
 import { ytThumb } from "@/lib/utils/youtube";
 
@@ -36,13 +36,13 @@ const single = (now: Date, days: number, time: string, durationMin: number) => {
   return { startsAt, endsAt: plusMinutes(startsAt, durationMin) };
 };
 
-const CHURCH = { name: "Viens et Viens Church", address: null, city: null };
+const CHURCH = { name: "Viens et Viens Church", address: null, city: CHURCH_CITY };
 
 export const mockEvents = (now = new Date()): LocalizedChurchEvent[] => [
   {
     id: "ev-conference", slug: "conference-do-what-you-say", kind: "conference", tone: 0, featured: true, isDemo: true,
     ...single(now, 40, "09:00", 2 * 24 * 60 + 9 * 60),
-    venue: CHURCH, liveUrl: CHANNEL_URL,
+    venue: CHURCH, liveUrl: CHURCH_LIVE_URL,
     title: t("Conférence « Do what you say »", "“Do what you say” Conference", "Kongamano « Do what you say »", "Msonkhano wa “Do what you say”"),
     summary: t(
       "Trois jours d'enseignement, de louange et de témoignages pour accorder nos paroles et nos actes.",
@@ -50,15 +50,15 @@ export const mockEvents = (now = new Date()): LocalizedChurchEvent[] => [
       "Siku tatu za mafundisho, kuabudu na shuhuda ili maneno yetu yaendane na matendo yetu.",
     ),
     description: t(
-      "Le grand rendez-vous de l'année autour du slogan de Talk The Talk. Au programme : enseignements bibliques, ateliers pour les familles et les jeunes, temps de louange et soirée de prière. Les sessions principales seront diffusées en direct sur la chaîne YouTube.",
-      "The main gathering of the year around the Talk The Talk slogan. On the programme: Bible teaching, workshops for families and young people, worship and an evening of prayer. The main sessions will be streamed live on the YouTube channel.",
-      "Mkusanyiko mkuu wa mwaka kuhusu kauli mbiu ya Talk The Talk. Ratiba: mafundisho ya Biblia, warsha za familia na vijana, kuabudu na usiku wa maombi. Vipindi vikuu vitarushwa mubashara kwenye chaneli ya YouTube.",
+      "Le grand rendez-vous de l'année autour du slogan de Talk The Talk. Au programme : enseignements bibliques, ateliers pour les familles et les jeunes, temps de louange et soirée de prière. Les sessions principales seront diffusées en direct sur TikTok.",
+      "The main gathering of the year around the Talk The Talk slogan. On the programme: Bible teaching, workshops for families and young people, worship and an evening of prayer. The main sessions will be streamed live on TikTok.",
+      "Mkusanyiko mkuu wa mwaka kuhusu kauli mbiu ya Talk The Talk. Ratiba: mafundisho ya Biblia, warsha za familia na vijana, kuabudu na usiku wa maombi. Vipindi vikuu vitarushwa mubashara kwenye TikTok.",
     ),
   },
   {
     id: "ev-sunday", slug: "culte-du-dimanche", kind: "worship", tone: 1, recurrence: "weekly", isDemo: true,
     ...nextWeekly(now, 0, "10:00", 150),
-    venue: CHURCH, liveUrl: CHANNEL_URL,
+    venue: CHURCH, liveUrl: CHURCH_LIVE_URL,
     title: t("Culte du dimanche", "Sunday Service", "Ibada ya Jumapili", "Mapemphero a Lamlungu"),
     summary: t(
       "Louange, prédication et prière ensemble. Ouvert à tous, sur place et en direct.",
@@ -122,7 +122,7 @@ export const mockEvents = (now = new Date()): LocalizedChurchEvent[] => [
   {
     id: "ev-online-prayer", slug: "priere-en-ligne", kind: "prayer", tone: 4, isDemo: true,
     ...single(now, 5, "06:00", 45),
-    liveUrl: CHANNEL_URL,
+    liveUrl: CHURCH_LIVE_URL,
     title: t("Prière du matin en ligne", "Online Morning Prayer", "Maombi ya Asubuhi Mtandaoni", "Pemphero la M'mawa pa Intaneti"),
     summary: t(
       "45 minutes pour commencer la journée avec Dieu, depuis chez vous.",
@@ -130,9 +130,9 @@ export const mockEvents = (now = new Date()): LocalizedChurchEvent[] => [
       "Dakika 45 za kuanza siku na Mungu, ukiwa nyumbani.",
     ),
     description: t(
-      "Un temps de prière guidé, en direct sur la chaîne YouTube de Talk The Talk. Partagez vos sujets de prière dans le chat.",
-      "A guided time of prayer, live on the Talk The Talk YouTube channel. Share your prayer requests in the chat.",
-      "Maombi yanayoongozwa, mubashara kwenye chaneli ya YouTube ya Talk The Talk. Shiriki mahitaji yako ya maombi kwenye gumzo.",
+      "Un temps de prière guidé, en direct sur le TikTok de l'église. Partagez vos sujets de prière dans les commentaires.",
+      "A guided time of prayer, live on the church's TikTok. Share your prayer requests in the comments.",
+      "Maombi yanayoongozwa, mubashara kwenye TikTok ya kanisa. Shiriki mahitaji yako ya maombi kwenye maoni.",
     ),
   },
 ];
