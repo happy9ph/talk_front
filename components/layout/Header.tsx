@@ -34,6 +34,20 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   }, [overlay]);
   const transparent = overlay && !scrolled && !menuOpen && !searchOpen;
 
+  // Accueil : l'en-tete est range au-dessus de l'ecran tant que le mur video occupe le haut de page,
+  // puis glisse en verre depoli des que l'on defile (et se range a nouveau tout en haut).
+  // Il reste dans le DOM et focalisable : la navigation clavier le fait apparaitre (:focus-within en CSS).
+  const home = pathname === `/${lang}` || pathname === `/${lang}/`;
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    if (!home) return;
+    const onScroll = () => setPast(window.scrollY > Math.min(120, window.innerHeight * 0.12));
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [home]);
+  const tucked = home && !past && !menuOpen && !searchOpen;
+
   useEffect(() => {
     if (!searchOpen) return;
     searchRef.current?.querySelector("input")?.focus();
@@ -76,7 +90,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   ];
 
   return (
-    <header className={`site-header${overlay ? " is-overlay" : ""}${transparent ? " is-transparent" : ""}`}>
+    <header className={`site-header${overlay ? " is-overlay" : ""}${transparent ? " is-transparent" : ""}${home ? " is-home" : ""}${tucked ? " is-tucked" : ""}`}>
       <div className="container bar">
         <Link href={p("")} className="brand" aria-label={`Talk The Talk — ${n.home}`}>
           <Logo size={34} /> <span className="wm">Talk The Talk<small lang="en">{SLOGAN}</small></span>

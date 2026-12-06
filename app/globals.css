@@ -1420,3 +1420,41 @@ html.motion main .section-heading.is-in p { animation: rv-in .8s var(--ease-out)
     animation: read-progress linear both; animation-timeline: scroll(root); }
 }
 @keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ==========================================================================
+   Accueil : en-tete escamote. Cache au chargement (le mur video ouvre la page),
+   il descend au premier defilement : glissement souple, verre depoli, liseré ardoise
+   qui se dessine et entrees decalees. Toujours focalisable : il apparait au clavier.
+   ========================================================================== */
+.site-header.is-home {
+  position: fixed; left: 0; right: 0; top: 0;
+  background: rgba(255, 255, 255, .8); backdrop-filter: saturate(180%) blur(18px); -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom-color: rgba(15, 23, 36, .06);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 14px 34px -22px rgba(15, 23, 36, .45);
+  transition: transform .7s var(--ease-out), opacity .45s var(--ease-out), box-shadow .5s var(--ease-out);
+  will-change: transform;
+}
+.site-header.is-home::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--ardoise) 18%, var(--ardoise-light) 55%, transparent);
+  transform: scaleX(0); transform-origin: 50% 50%; opacity: .9;
+  transition: transform 1s var(--ease-out) .18s;
+}
+.site-header.is-home:not(.is-tucked)::after, .site-header.is-tucked:focus-within::after { transform: scaleX(1); }
+.site-header.is-home .bar > * { transition: opacity .5s var(--ease-out), transform .65s var(--ease-out); }
+.site-header.is-home .bar > .main-nav { transition-delay: .08s; }
+.site-header.is-home .bar > .actions { transition-delay: .14s; }
+.site-header.is-tucked { transform: translateY(calc(-100% - 14px)); opacity: 0; box-shadow: none; pointer-events: none; }
+.site-header.is-tucked .bar > * { opacity: 0; transform: translateY(-10px); transition-delay: 0s; }
+/* Clavier : le premier Tab (apres le lien d'evitement) fait descendre l'en-tete. */
+.site-header.is-tucked:focus-within { transform: none; opacity: 1; pointer-events: auto; box-shadow: 0 14px 34px -22px rgba(15, 23, 36, .45); }
+.site-header.is-tucked:focus-within .bar > * { opacity: 1; transform: none; }
+/* Sans en-tete au-dessus, le mur video respire depuis le haut de l'ecran. */
+.site-header.is-home ~ main .wall-wrap { padding-top: clamp(36px, 5vw, 64px); }
+@media (prefers-reduced-motion: reduce) {
+  /* Pas de glissement : simple fondu court (la regle globale coupe les transitions, on la rouvre pour l'opacite). */
+  .site-header.is-home, .site-header.is-tucked { transform: none; }
+  .site-header.is-home { transition: opacity .2s linear !important; }
+  .site-header.is-home .bar > * { transform: none !important; opacity: 1 !important; }
+  .site-header.is-home::after { transform: scaleX(1); }
+}
