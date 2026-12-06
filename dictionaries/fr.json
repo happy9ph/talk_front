@@ -414,6 +414,7 @@
     "googleCalendar": "Google Agenda",
     "downloadIcs": "Apple, Outlook (.ics)",
     "watchLive": "Suivre en direct",
+    "watchLiveOn": "Suivre en direct sur {platform}",
     "register": "S'inscrire",
     "venueTbc": "Adresse communiquée prochainement",
     "online": "En ligne",

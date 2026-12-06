@@ -66,3 +66,9 @@ export const icsFile = (e: ChurchEvent, pageUrl: string) => [
   `LOCATION:${icsText(eventPlace(e))}`, `URL:${pageUrl}`,
   "END:VEVENT", "END:VCALENDAR",
 ].map(fold).join("\r\n");
+
+/** Plateforme d'un lien de direct, pour le libelle du bouton (« Suivre en direct sur TikTok »). */
+export const livePlatform = (url: string): string | null => {
+  const host = (() => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } })();
+  return ({ "tiktok.com": "TikTok", "youtube.com": "YouTube", "youtu.be": "YouTube", "facebook.com": "Facebook", "instagram.com": "Instagram" } as Record<string, string>)[host] ?? null;
+};

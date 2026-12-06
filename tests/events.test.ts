@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mockEvents } from "@/lib/mock/events";
 import { contentService } from "@/lib/services";
-import { daysUntil, googleCalendarUrl, icsFile, isMultiDay } from "@/lib/utils/events";
+import { daysUntil, googleCalendarUrl, icsFile, isMultiDay, livePlatform } from "@/lib/utils/events";
 
 describe("evenements", () => {
   it("tous les evenements de demonstration sont marques isDemo et ont un slug unique", () => {
@@ -45,5 +45,14 @@ describe("evenements", () => {
     const conf = (await contentService.getEvent("fr", "conference-do-what-you-say"))!;
     expect(isMultiDay(conf)).toBe(true);
     expect(isMultiDay(e)).toBe(false);
+  });
+
+  it("le direct des cultes pointe vers le TikTok de l'eglise, a Lusaka", async () => {
+    const e = (await contentService.getEvent("fr", "culte-du-dimanche"))!;
+    expect(e.liveUrl).toBe("https://www.tiktok.com/@viensetvoischurchlusaka");
+    expect(livePlatform(e.liveUrl!)).toBe("TikTok");
+    expect(e.venue?.city).toBe("Lusaka");
+    expect(livePlatform("https://www.youtube.com/@x")).toBe("YouTube");
+    expect(livePlatform("not a url")).toBeNull();
   });
 });

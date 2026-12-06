@@ -414,6 +414,7 @@
     "googleCalendar": "Google Calendar",
     "downloadIcs": "Apple, Outlook (.ics)",
     "watchLive": "Tazama mubashara",
+    "watchLiveOn": "Tazama mubashara kwenye {platform}",
     "register": "Jisajili",
     "venueTbc": "Anwani itatangazwa hivi karibuni",
     "online": "Mtandaoni",
