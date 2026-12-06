@@ -52,3 +52,19 @@ Les pages n'importent que `contentService` (`lib/services/index.ts`), qui implé
 - `isDemo` doit valoir `false` pour les contenus réels ; les données structurées `VideoObject` ne sont émises que dans ce cas.
 - `aiGenerated` doit être renseigné pour tout contenu utilisant des illustrations ou narrations générées par IA.
 - Un podcast sans `audioUrl` ni `youtubeId` affiche un message « audio pas encore disponible » (aucun flux simulé).
+
+## Evenements (proposition)
+
+`GET /events?lang&kind&from` : evenements non termines, tries par `startsAt` croissant. `GET /events/:slug?lang`.
+
+```json
+{
+  "id": "ev-sunday", "slug": "culte-du-dimanche", "kind": "worship | prayer | conference | youth | live",
+  "title": "Culte du dimanche", "summary": "…", "description": "…",
+  "startsAt": "2026-12-06T10:00:00+02:00", "endsAt": "2026-12-06T12:30:00+02:00",
+  "recurrence": "weekly", "venue": { "name": "Viens et Viens Church", "address": null, "city": null },
+  "liveUrl": "https://…", "registerUrl": null, "image": null, "tone": 1, "featured": false, "isDemo": false
+}
+```
+
+Pour un rendez-vous hebdomadaire, `startsAt`/`endsAt` designent la prochaine occurrence. Fichier .ics servi par le frontend : `/{lang}/events/{slug}/calendar`.

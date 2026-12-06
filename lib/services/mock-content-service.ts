@@ -1,7 +1,8 @@
 // Implementation de DEMONSTRATION du ContentService : lit les donnees locales de lib/mock, sans reseau ni backend.
 import { MOCK_CONTENTS, MOCK_HOME } from "@/lib/mock/contents";
+import { mockEvents } from "@/lib/mock/events";
 import { MOCK_CATEGORIES, MOCK_SERIES, MOCK_SHOWS, MOCK_SPEAKERS } from "@/lib/mock/taxonomy";
-import type { Content, ContentType, Locale, LocalizedContent, LocalizedText, Show } from "@/lib/types/content";
+import type { ChurchEvent, Content, ContentType, Locale, LocalizedChurchEvent, LocalizedContent, LocalizedText, Show } from "@/lib/types/content";
 import type { ContentService } from "./content-service";
 import { ytThumb } from "@/lib/utils/youtube";
 import { countByType, filterContents, queryContents, sortContents } from "./query";
@@ -27,6 +28,8 @@ const toShow = (s: (typeof MOCK_SHOWS)[number], l: Locale): Show => ({
   category: { slug: s.category, name: (() => { const k = MOCK_CATEGORIES.find((x) => x.slug === s.category); return k ? tx(k.name, l) : s.category; })() },
   episodes: all(l).filter((c) => c.show === s.slug),
 });
+
+const toEvent = (e: LocalizedChurchEvent, l: Locale): ChurchEvent => ({ ...e, title: tx(e.title, l), summary: tx(e.summary, l), description: tx(e.description, l) });
 
 /** Termes supplementaires pour la recherche : noms des themes et des intervenants. */
 const searchExtra = (l: Locale) => (c: Content) => [
@@ -87,6 +90,19 @@ export const mockContentService: ContentService = {
   },
   async listSlugs() {
     return MOCK_CONTENTS.map((c) => ({ slug: c.slug, publishedAt: c.publishedAt }));
+  },
+  async listEvents(l, { kind, now = new Date() } = {}) {
+    return mockEvents(now)
+      .filter((e) => new Date(e.endsAt) > now && (!kind || e.kind === kind))
+      .sort((a, b) => +new Date(a.startsAt) - +new Date(b.startsAt))
+      .map((e) => toEvent(e, l));
+  },
+  async getEvent(l, slug) {
+    const e = mockEvents().find((x) => x.slug === slug);
+    return e ? toEvent(e, l) : null;
+  },
+  async listEventSlugs() {
+    return mockEvents().map((e) => e.slug);
   },
 };
 

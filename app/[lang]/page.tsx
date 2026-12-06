@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContentCard from "@/components/content/ContentCard";
+import EventPromo from "@/components/events/EventPromo";
 import Thumb from "@/components/content/Thumb";
 import VideoWall, { type WallTile } from "@/components/media/VideoWall";
 import Rail from "@/components/sections/Rail";
@@ -12,6 +13,9 @@ import { contentService } from "@/lib/services";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 import { formatDurationLong } from "@/lib/utils/format";
 
+// Dates des rendez-vous (section evenements) recalculees toutes les heures.
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const m = await metaLang(params);
   return m ? pageMetadata(m.lang, "", undefined, m.d.meta.description) : {};
@@ -22,8 +26,9 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
   const h = d.home;
-  const [home, all, series, speakers, shows] = await Promise.all([
+  const [home, all, series, speakers, shows, events] = await Promise.all([
     contentService.getHome(lang), contentService.listAll(lang), contentService.getPodcastSeries(lang), contentService.getSpeakers(lang), contentService.getShows(lang),
+    contentService.listEvents(lang),
   ]);
   const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
   const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
@@ -47,6 +52,8 @@ export default async function Home({ params }: LangParams) {
             { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
           labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, more: d.shows.watchShow, all: h.allVideos, allText: h.allVideosText, close: d.a11y.close, player: playerLabels }} />
       </section>
+
+      <EventPromo events={events} lang={lang} d={d} />
 
       {mag.lead && (
         <section className="block mag">

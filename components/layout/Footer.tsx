@@ -28,7 +28,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             { href: `/${lang}/bible-stories`, label: n.bibleStories }, { href: `/${lang}/search`, label: n.search },
           ])}
           {col(f.organisation, [
-            { href: `/${lang}/about`, label: n.about }, { href: `/${lang}/support`, label: n.support }, { href: `/${lang}/contact`, label: n.contact },
+            { href: `/${lang}/about`, label: n.about }, { href: `/${lang}/events`, label: n.events }, { href: `/${lang}/support`, label: n.support }, { href: `/${lang}/contact`, label: n.contact },
           ])}
           {col(f.legalTitle, [
             { href: `/${lang}/privacy`, label: f.privacy }, { href: `/${lang}/terms`, label: f.terms },

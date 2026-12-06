@@ -13,6 +13,10 @@ const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
   }));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await contentService.listSlugs();
-  return [...STATIC_PATHS.filter((p) => p !== "/search").flatMap((p) => entry(p)), ...slugs.flatMap((s) => entry(`/videos/${s.slug}`, s.publishedAt))];
+  const [slugs, events] = await Promise.all([contentService.listSlugs(), contentService.listEventSlugs()]);
+  return [
+    ...STATIC_PATHS.filter((p) => p !== "/search").flatMap((p) => entry(p)),
+    ...slugs.flatMap((s) => entry(`/videos/${s.slug}`, s.publishedAt)),
+    ...events.flatMap((s) => entry(`/events/${s}`)),
+  ];
 }
