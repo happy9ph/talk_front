@@ -188,7 +188,8 @@
     "demoUnavailable": "Video ya majaribio haikuweza kupakiwa. Maudhui haya si halisi: bado hakuna video halisi iliyounganishwa nayo.",
     "videoUnavailable": "Video hii haipatikani kwa sasa.",
     "openOnYoutube": "Fungua kwenye YouTube",
-    "retry": "Jaribu tena"
+    "retry": "Jaribu tena",
+    "loadingVideo": "Inapakia video…"
   },
   "search": {
     "title": "Tafuta",

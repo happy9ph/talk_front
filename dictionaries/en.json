@@ -188,7 +188,8 @@
     "demoUnavailable": "The demo video could not be loaded. This item is fictional: no real video is attached to it yet.",
     "videoUnavailable": "This video is not available right now.",
     "openOnYoutube": "Open on YouTube",
-    "retry": "Try again"
+    "retry": "Try again",
+    "loadingVideo": "Loading video…"
   },
   "search": {
     "title": "Search",
