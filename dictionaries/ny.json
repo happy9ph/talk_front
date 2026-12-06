@@ -58,13 +58,7 @@
     "supportTitle": "Thandizani ntchitoyi",
     "supportText": "Talk The Talk ikukula chifukwa cha anthu amene amakhulupirira ntchitoyi.",
     "supportCta": "Njira zotithandizira",
-    "showsTitle": "Mapulogalamu athu",
-    "factShows": "Mapulogalamu {count}",
-    "factShowsText": "Mapulogalamu okhazikika okula m'chikhulupiriro",
-    "factLangs": "Zilankhulo 4",
-    "factLangsText": "Français, English, Kiswahili, Chinyanja",
-    "factFree": "Kwaulere",
-    "factFreeText": "Palibe kulembetsa kapena kulipira"
+    "showsTitle": "Mapulogalamu athu"
   },
   "catalog": {
     "searchPlaceholder": "Sakani mutu, nkhani kapena vesi…",

@@ -791,14 +791,6 @@ main:focus { outline: none; }
 @media (min-width: 1025px) { .hero-stage { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); } }
 .hero-copy h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
 .home-hero { background: radial-gradient(90% 120% at 0% 0%, #1c2a40 0%, var(--night) 55%), var(--night); }
-.home-facts { background: var(--ink); color: var(--on-dark); border-top: 1px solid #1d2a3d; }
-.home-facts ul { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.home-facts li { display: flex; gap: 14px; align-items: center; padding: 22px 24px 22px 0; }
-.home-facts li + li { padding-left: 24px; border-left: 1px solid #1d2a3d; }
-.home-facts svg { flex: none; color: var(--ardoise-light); }
-.home-facts span { display: flex; flex-direction: column; }
-.home-facts strong { font-weight: 600; font-size: 1rem; }
-.home-facts small { color: var(--on-dark-muted); font-size: .85rem; }
 @media (max-width: 760px) { .home-facts ul { grid-template-columns: 1fr; } .home-facts li { padding: 14px 0; } .home-facts li + li { padding-left: 0; border-left: 0; border-top: 1px solid #1d2a3d; } }
 .badge.official { background: var(--ardoise); color: #fff; }
 .ep-official .ep-text small { display: inline-flex; align-items: center; gap: 5px; color: var(--ardoise-strong); }
@@ -943,7 +935,6 @@ span.thumb { display: block; }
 @media (max-width: 560px) { .cine { padding-top: calc(var(--header-h) + 18px); } .cine-actions { gap: 14px; } }
 
 /* Accueil : emissions dans le prolongement sombre du hero, et slogan en grande declaration */
-.home-facts { position: relative; z-index: 1; }
 .home-shows.dark { background: linear-gradient(180deg, #0b111b 0%, #070b12 100%); color: #fff; border: 0; }
 .home-shows .show-card .show-art { box-shadow: 0 18px 40px rgba(0, 0, 0, .45); border-radius: var(--radius); overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .home-shows .show-card:hover .show-art { transform: translateY(-6px) scale(1.015); box-shadow: 0 28px 60px rgba(0, 0, 0, .6), 0 0 0 1px rgba(159, 182, 214, .35); }

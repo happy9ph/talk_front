@@ -55,13 +55,6 @@ export default async function Home({ params }: LangParams) {
         <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo, player: playerLabels }} />
       </section>
 
-      <section className="home-facts" aria-label="Talk The Talk">
-        <ul className="container">
-          <li><Icon name="video" size={22} /><span><strong>{fmt(h.factShows, { count: shows.length })}</strong><small>{h.factShowsText}</small></span></li>
-          <li><Icon name="globe" size={22} /><span><strong>{h.factLangs}</strong><small>{h.factLangsText}</small></span></li>
-          <li><Icon name="heart" size={22} /><span><strong>{h.factFree}</strong><small>{h.factFreeText}</small></span></li>
-        </ul>
-      </section>
 
       <section className="block home-shows dark">
         <div className="container">

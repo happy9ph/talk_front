@@ -58,13 +58,7 @@
     "supportTitle": "Support the mission",
     "supportText": "Talk The Talk grows thanks to those who believe in this mission.",
     "supportCta": "Ways to support us",
-    "showsTitle": "Our shows",
-    "factShows": "{count} shows",
-    "factShowsText": "Regular programmes to grow in faith",
-    "factLangs": "4 languages",
-    "factLangsText": "Français, English, Kiswahili, Chinyanja",
-    "factFree": "Free access",
-    "factFreeText": "No sign-up, no subscription"
+    "showsTitle": "Our shows"
   },
   "catalog": {
     "searchPlaceholder": "Search a title, theme or passage…",
