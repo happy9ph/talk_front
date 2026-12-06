@@ -13,10 +13,11 @@ type Labels = { play: string; note: string; unavailable: string; openOnYoutube: 
 // un etat de repli propre remplace le lecteur casse. Aucun telechargement ni rehebergement.
 // cover : l'affiche est la miniature officielle de la video. Elle reste visible tant que la video ne joue pas,
 // avec un simple bouton lecture (sans voile ni texte par-dessus l'image).
-export default function VideoPlayer({ youtubeId, title, labels, poster, cover = false, playlistId }: {
-  youtubeId: string; title: string; labels: Labels; poster: React.ReactNode; cover?: boolean; playlistId?: string;
+export default function VideoPlayer({ youtubeId, title, labels, poster, cover = false, playlistId, autoStart = false }: {
+  youtubeId: string; title: string; labels: Labels; poster: React.ReactNode; cover?: boolean; playlistId?: string; autoStart?: boolean;
 }) {
-  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  // autoStart : lecteur ouvert par un geste explicite (bouton "Regarder"), la lecture demarre tout de suite.
+  const [state, setState] = useState<"idle" | "loading" | "ready" | "error">(autoStart ? "loading" : "idle");
   const frame = useRef<HTMLIFrameElement>(null);
   const id = encodeURIComponent(youtubeId);
 

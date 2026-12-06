@@ -14,3 +14,15 @@ export const CHANNEL_NAME = "Talk the talk Podcast VVCL";
 export const CHANNEL_URL = "https://www.youtube.com/@TalkthetalkPodcastVVCL";
 /** Slogan de la marque (garde en anglais dans toutes les langues). */
 export const SLOGAN = "Do what you say";
+/** Reseaux sociaux. YouTube : chaine officielle connue. Les autres restent vides (non affiches) tant que l'equipe
+ *  n'a pas fourni les liens officiels : NEXT_PUBLIC_FACEBOOK_URL, NEXT_PUBLIC_WHATSAPP_URL (lien wa.me ou chaine), NEXT_PUBLIC_TIKTOK_URL. */
+export type SocialId = "youtube" | "facebook" | "instagram" | "tiktok" | "whatsapp";
+// Liens officiels fournis par hap (2026-12-06), parametres de suivi retires.
+// Surchargables par variable d'environnement. WhatsApp : en attente du lien officiel.
+export const SOCIAL_LINKS: { id: SocialId; label: string; url: string }[] = [
+  { id: "youtube" as const, label: "YouTube", url: CHANNEL_URL },
+  { id: "facebook" as const, label: "Facebook", url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/share/1FSs3Vc2m4/" },
+  { id: "instagram" as const, label: "Instagram", url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/talkthetalk_podacast_vvcl/" },
+  { id: "tiktok" as const, label: "TikTok", url: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@talkthetalkpodcas" },
+  { id: "whatsapp" as const, label: "WhatsApp", url: process.env.NEXT_PUBLIC_WHATSAPP_URL || "" },
+].filter((s) => /^https:\/\//.test(s.url));

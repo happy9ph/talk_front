@@ -2,18 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
-import YtImage from "@/components/media/YtImage";
-import HeroCarousel, { type Slide } from "@/components/media/HeroCarousel";
+import VideoWall, { type WallTile } from "@/components/media/VideoWall";
 import Rail from "@/components/sections/Rail";
-import ShowCard from "@/components/shows/ShowCard";
-import { CHANNEL_NAME, SLOGAN } from "@/lib/config";
+import { SLOGAN } from "@/lib/config";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contentHref } from "@/lib/routes";
 import { contentService } from "@/lib/services";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
-import { formatDate, formatDurationLong } from "@/lib/utils/format";
-import { fmt } from "@/lib/utils/text";
+import { formatDurationLong } from "@/lib/utils/format";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const m = await metaLang(params);
@@ -21,7 +18,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 // Accueil editorial (pas un tableau de bord) : une sequence de sections qui se lisent de haut en bas,
-// chacune avec une seule idee : a la une, emissions, nouveautes, predications, apprendre/ecouter, Bible Stories, mission.
+// chacune avec une seule idee : mur video des emissions, a voir aussi (magazine), predications, apprendre/ecouter, Bible Stories, mission.
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
   const h = d.home;
@@ -30,52 +27,57 @@ export default async function Home({ params }: LangParams) {
   ]);
   const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
   const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
-  const heroSlugs = new Set(home.hero.map((c) => c.slug));
-  const latest = all.filter((c) => c.type !== "podcast" && !heroSlugs.has(c.slug)).slice(0, 4);
-  // A la une : les videos officielles des emissions (chaine YouTube de Talk The Talk), puis la selection de demonstration.
-  const official: Slide[] = shows.filter((s) => s.videos.length).map((s) => ({
-    slug: `show-${s.slug}`, href: `/${lang}/shows/${s.slug}`, title: s.videos[0].title, description: s.description, kicker: s.title,
-    meta: [d.shows.official, CHANNEL_NAME].join(" · "), youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId,
-    visual: <span className="thumb"><YtImage id={s.videos[0].youtubeId} priority /></span>,
+  // Mur video : une tuile par emission officielle (vraie miniature YouTube).
+  const tiles: WallTile[] = shows.filter((s) => s.videos.length).map((s) => ({
+    key: s.slug, title: s.title, kicker: s.tagline, sub: s.videos[0].title, youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId, href: `/${lang}/shows/${s.slug}`,
   }));
-  const demoSlides: Slide[] = home.hero.map((c) => ({
-    slug: c.slug, href: contentHref(lang, c.slug), title: c.title, description: c.description, kicker: c.showTitle ?? d.types[c.type],
-    meta: [c.speaker ? spk[c.speaker] : c.bibleReference, formatDate(c.publishedAt, lang, "long"), formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · "),
-    visual: <Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} priority showDuration={false} variant="hero" />,
-    youtubeId: c.youtubeId, demoNote: c.isDemo && c.youtubeId ? d.detail.demoVideo : undefined,
-  }));
-  const slides = official.length ? official : demoSlides;
-  const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: official.length ? d.detail.videoUnavailable : d.detail.demoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry };
+  // Magazine : les autres videos (une a la une, trois a cote).
+  const others = all.filter((c) => c.type !== "podcast");
+  const lead = home.hero[0] ?? others[0];
+  const mag = { lead, side: others.filter((c) => c.slug !== lead?.slug).slice(0, 3) };
+  const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry };
 
   return (
     <>
       <h1 className="sr-only">Talk The Talk — {SLOGAN}</h1>
 
-      <section className="home-hero">
-        <HeroCarousel slides={slides} labels={{ region: d.a11y.carousel, watch: h.watch, prev: d.a11y.prev, next: d.a11y.next, goTo: d.a11y.goTo, player: playerLabels }} />
+      <section className="home-hero home-wall">
+        <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`}
+          chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
+            { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
+          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, more: d.shows.watchShow, all: h.allVideos, allText: h.allVideosText, close: d.a11y.close, player: playerLabels }} />
       </section>
 
-
-      <section className="block home-shows dark">
-        <div className="container">
-          <SectionHeading title={h.showsTitle} href={`/${lang}/shows`} linkLabel={h.seeAll} />
-          <div className="show-row">
-            {shows.map((s) => (
-              <ShowCard key={s.slug} href={`/${lang}/shows/${s.slug}`} title={s.title} kicker={d.detail.show} tagline={s.tagline}
-                meta={fmt(d.shows.episodes, { count: s.episodes.length })} tone={s.tone} image={s.image} />
-            ))}
+      {mag.lead && (
+        <section className="block mag">
+          <div className="container">
+            <SectionHeading title={h.alsoTitle} text={h.alsoText} href={`/${lang}/videos`} linkLabel={h.seeAll} />
+            <div className="mag-grid">
+              <Link href={contentHref(lang, mag.lead.slug)} className="mag-lead">
+                <span className="mag-media">
+                  <Thumb c={mag.lead} typeLabel={d.types[mag.lead.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} variant="hero" />
+                  <span className="playbtn lg"><Icon name="play" size={28} /></span>
+                </span>
+                <span className="mag-k">{mag.lead.showTitle ?? d.types[mag.lead.type]}</span>
+                <span className="mag-title">{mag.lead.title}</span>
+                <span className="mag-desc">{mag.lead.description}</span>
+              </Link>
+              <div className="mag-side">
+                {mag.side.map((c) => (
+                  <Link key={c.id} href={contentHref(lang, c.slug)} className="mag-item">
+                    <span className="mag-thumb"><Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} /></span>
+                    <span>
+                      <span className="mag-k">{c.showTitle ?? d.types[c.type]}</span>
+                      <span className="mag-h">{c.title}</span>
+                      <small>{[c.speaker ? spk[c.speaker] : c.bibleReference, formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · ")}</small>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-
-      <section className="block alt">
-        <div className="container">
-          <SectionHeading title={h.latestTitle} href={`/${lang}/videos`} linkLabel={h.seeAll} />
-          <div className="cards four-up">
-            {latest.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} speakerName={c.speaker ? spk[c.speaker] : undefined} />)}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="block">
         <div className="container">
