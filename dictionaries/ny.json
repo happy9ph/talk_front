@@ -502,6 +502,8 @@
     "home": "Kunyumba",
     "soundHint": "Yatsani mawu",
     "show": "Onani pulogalamu",
-    "shortcuts": "Njira zachidule: ↑ ↓ kusuntha, M mawu, Space kuimitsa, L kukonda"
+    "shortcuts": "Njira zachidule: ↑ ↓ kusuntha, M mawu, Space kuimitsa, L kukonda",
+    "newBadge": "Chatsopano",
+    "homeOpenText": "Zonse, pa sikirini yonse"
   }
 }

@@ -176,17 +176,110 @@ html.clips-open .site-header, html.clips-open .site-footer, html.clips-open .ev-
 }
 
 /* ---------- Entree depuis l'accueil : rangee de vignettes verticales ---------- */
-.clip-rail-home { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: thin; }
-.clip-card { position: relative; flex: 0 0 auto; width: clamp(140px, 38vw, 200px); aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: var(--night); color: #fff; text-decoration: none; scroll-snap-align: start; isolation: isolate; }
-.clip-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-.clip-card:hover img { transform: scale(1.05); }
-.clip-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4, 7, 12, .88), transparent 60%); z-index: 1; }
-.clip-card .cc-play { position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(10, 15, 24, .55); }
-.clip-card .cc-text { position: absolute; z-index: 2; left: 10px; right: 10px; bottom: 10px; display: grid; gap: 4px; }
-.clip-card .cc-k { font-family: var(--font-cond); font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ardoise-light); }
-.clip-card .cc-t { font-size: .88rem; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+/* Meme langage que le fil : fond nuit, voile bas, pastille de l'emission a sa couleur, bouton lecture en verre. */
+.clip-shelf { --cc-w: clamp(150px, 40vw, 212px); --cc-gap: 14px; }
+.cr { position: relative; }
+.cr-view { position: relative; }
+.cr-track {
+  display: flex; gap: var(--cc-gap); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 0;
+  padding: 6px 2px 10px; margin: -6px -2px 0; scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  --fl: 0px; --fr: 64px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+}
+.cr-track::-webkit-scrollbar { display: none; }
+.cr:not(.at-start) .cr-track { --fl: 64px; }
+.cr.at-end .cr-track { --fr: 0px; }
+
+/* Fleches : rondes, blanches, a mi-hauteur des vignettes, visibles au survol de la rangee ; absentes en bout de course. */
+.cr-btn {
+  position: absolute; z-index: 3; top: calc(var(--cc-w) * 16 / 9 / 2); width: 44px; height: 44px; margin-top: -22px; border-radius: 50%;
+  display: grid; place-items: center; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  box-shadow: 0 10px 28px -10px rgba(16, 26, 42, .45), 0 2px 6px rgba(16, 26, 42, .08);
+  opacity: 0; transform: scale(.9); transition: opacity .25s var(--ease-out), transform .25s var(--ease-out), background .2s, color .2s, border-color .2s;
+}
+.cr-btn.l { left: -22px; } .cr-btn.r { right: -22px; }
+.cr:hover .cr-btn:not(:disabled), .cr-btn:focus-visible { opacity: 1; transform: none; }
+.cr-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cr-btn:active { transform: scale(.94); }
+.cr-btn:disabled { opacity: 0 !important; pointer-events: none; }
+.cr-btn:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 2px; }
+
+/* Barre de progression fine (remplace la barre de defilement native). */
+.cr-progress { display: block; position: relative; height: 3px; margin-top: 14px; border-radius: 3px; background: var(--border); overflow: hidden; max-width: 160px; }
+.cr-progress > span { position: absolute; inset: 0 auto 0 0; width: var(--w, 30%); border-radius: inherit; background: var(--ardoise); transform: translateX(var(--x, 0%)); transition: transform .12s linear; }
+.cr.fits .cr-progress, .cr.fits .cr-btn { display: none; }
+
+/* Vignette */
+.clip-card {
+  position: relative; flex: 0 0 var(--cc-w); aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: var(--night); color: #fff;
+  text-decoration: none; scroll-snap-align: start; isolation: isolate; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 1px 2px rgba(16, 26, 42, .08), 0 0 0 1px rgba(16, 26, 42, .06);
+  transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out);
+}
+.clip-card .cc-media { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(160deg, #1c2a3f, #0b111b); }
+.clip-card .cc-media img { transition: transform .7s var(--ease-out), opacity .6s var(--ease-out), filter .6s var(--ease-out); }
+/* Voiles : leger en haut (badges), plus dense en bas (texte), sans bande noire marquee. */
+.clip-card::before, .clip-card::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.clip-card::before { top: 0; height: 26%; background: linear-gradient(to bottom, rgba(3, 6, 11, .42), transparent); }
+.clip-card::after { bottom: 0; height: 58%; background: linear-gradient(to top, rgba(3, 6, 11, .94) 0%, rgba(3, 6, 11, .72) 30%, rgba(3, 6, 11, .2) 70%, transparent 100%); }
+
+.clip-card .cc-new {
+  position: absolute; z-index: 2; top: 10px; left: 10px; padding: 3px 8px 2px; border-radius: 999px; background: #fff; color: var(--ink);
+  font-family: var(--font-cond); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.clip-card .cc-play {
+  position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: all .35s var(--ease-out);
+}
+.clip-card .cc-play svg { margin-left: 2px; }
+.clip-card .cc-text { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 6px; transition: transform .35s var(--ease-out); }
+.clip-card .cc-k {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--font-cond); font-size: .7rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.clip-card .cc-k i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--t2); box-shadow: 0 0 0 2px rgba(255, 255, 255, .14); }
+.clip-card .cc-k.tone-2 i, .clip-card .cc-k.tone-4 i { background: var(--ardoise-light); }
+.clip-card .cc-t {
+  font-size: .95rem; font-weight: 650; line-height: 1.25; letter-spacing: -.005em; text-wrap: balance; text-shadow: 0 1px 12px rgba(0, 0, 0, .35);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
 .clip-card:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 3px; }
-.clip-card.cc-open { display: grid; place-content: center; justify-items: center; gap: 10px; padding: 16px; text-align: center; background: var(--ardoise); }
-.clip-card.cc-open::after { display: none; }
-.clip-card.cc-open strong { font-size: 1rem; }
-@media (prefers-reduced-motion: reduce) { .clip-card img { transition: none; } }
+
+/* Survol (souris) : la vignette se souleve, l'image s'avance, le bouton lecture passe au centre en grand. */
+@media (hover: hover) {
+  .clip-card:hover { transform: translateY(-4px); box-shadow: 0 22px 40px -18px rgba(16, 26, 42, .55), 0 0 0 1px rgba(16, 26, 42, .06); }
+  .clip-card:hover .cc-media img.is-loaded { transform: scale(1.06); }
+  .clip-card:not(.cc-open):hover .cc-play { top: calc(50% - 30px); right: calc(50% - 30px); width: 60px; height: 60px; background: rgba(255, 255, 255, .95); color: var(--ink); border-color: transparent; }
+  .clip-card:hover .cc-text { transform: translateY(-2px); }
+}
+.clip-card:active { transform: scale(.98); }
+
+/* Derniere carte : ouvrir le fil, sur un fond fait des premieres vignettes. */
+.clip-card.cc-open {
+  display: grid; align-content: end; justify-items: start; gap: 6px; padding: 16px; text-align: left; background: var(--ink);
+}
+.clip-card.cc-open::before { display: none; }
+.clip-card.cc-open::after { height: 100%; background: linear-gradient(to top, rgba(20, 32, 51, .97) 25%, rgba(20, 32, 51, .78) 60%, rgba(20, 32, 51, .55)); }
+.cc-stack { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; opacity: .9; }
+.cc-stack > span { position: relative; overflow: hidden; background: #111b2a; }
+.cc-open > :not(.cc-stack) { position: relative; z-index: 2; }
+.cc-open-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); margin-bottom: 8px; }
+.cc-open strong { font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+.cc-open small { font-size: .82rem; color: rgba(255, 255, 255, .72); line-height: 1.35; }
+.cc-open-go { position: absolute !important; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--ink); transition: transform .3s var(--ease-out); }
+@media (hover: hover) { .cc-open:hover .cc-open-go { transform: translateX(3px); } }
+
+@media (max-width: 1360px) { .cr-btn.l { left: -14px; } .cr-btn.r { right: -14px; } }
+/* Tactile et petits ecrans : pas de fleches, la rangee deborde jusqu'au bord de l'ecran (on voit qu'il y a une suite). */
+@media (hover: none), (max-width: 760px) {
+  .cr-btn { display: none; }
+  .cr-track { margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scroll-padding-inline: 0; --fr: 0px; }
+  .cr:not(.at-start) .cr-track { --fl: 0px; }
+}
+@media (max-width: 760px) { .clip-shelf { --cc-w: clamp(140px, 42vw, 190px); --cc-gap: 10px; } .clip-card { border-radius: 14px; } .clip-card .cc-t { font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .clip-card, .clip-card .cc-media img, .clip-card .cc-play, .clip-card .cc-text, .cr-btn, .cr-progress > span, .cc-open-go { transition: none; }
+  .clip-card:hover, .clip-card:active { transform: none; }
+}

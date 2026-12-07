@@ -502,6 +502,8 @@
     "home": "Accueil",
     "soundHint": "Activer le son",
     "show": "Voir l'émission",
-    "shortcuts": "Raccourcis : ↑ ↓ pour naviguer, M pour le son, Espace pour la pause, L pour aimer"
+    "shortcuts": "Raccourcis : ↑ ↓ pour naviguer, M pour le son, Espace pour la pause, L pour aimer",
+    "newBadge": "Nouveau",
+    "homeOpenText": "Tout le fil, en plein écran"
   }
 }

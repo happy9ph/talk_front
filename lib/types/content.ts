@@ -141,4 +141,6 @@ export type Clip = {
   show?: { slug: string; title: string; tone: number };
   /** Lien vers l'episode complet sur le site (page de l'emission, video choisie). Absent : pas d'episode connu. */
   episodeHref?: string;
+  /** Date de mise en ligne (flux YouTube), pour le badge "Nouveau". */
+  publishedAt?: string;
 };
