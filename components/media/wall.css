@@ -45,11 +45,11 @@
 .tile-lab { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; display: grid; justify-items: start; gap: 6px; pointer-events: none; transition: transform .45s var(--ease-out); }
 .tile-lab a { pointer-events: auto; }
 .tile-k {
-  display: inline-flex; align-items: center; gap: 7px; font: 600 .7rem/1 var(--font-cond); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .78);
+  display: inline-flex; align-items: center; gap: 7px; font: 600 .8rem/1.2 var(--font-sans); letter-spacing: 0; color: rgba(255, 255, 255, .82);
 }
 .tile-k i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--t2, var(--ardoise-light)); box-shadow: 0 0 0 2px rgba(255, 255, 255, .14); }
 .tile.tone-2 .tile-k i, .tile.tone-4 .tile-k i { background: var(--ardoise-light); }
-.tile-title { margin: 0; font: 700 clamp(1.35rem, 1.9vw, 1.75rem)/.98 var(--font-cond); text-transform: uppercase; letter-spacing: .005em; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .3); }
+.tile-title { margin: 0; font: 700 clamp(1.2rem, 1.6vw, 1.45rem)/1.15 var(--font-sans); letter-spacing: -.015em; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .3); }
 .tile-sub {
   margin: 0; max-width: 40ch; color: rgba(255, 255, 255, .8); font-size: .88rem; line-height: 1.38; text-wrap: pretty;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -59,7 +59,7 @@
 
 /* A la une */
 .tile-lead .tile-lab { left: clamp(20px, 2.4vw, 32px); right: 120px; bottom: clamp(20px, 2.4vw, 30px); gap: 8px; }
-.tile-lead .tile-title { font-size: clamp(2.3rem, 4.4vw, 3.8rem); line-height: .92; }
+.tile-lead .tile-title { font-size: clamp(1.9rem, 3.4vw, 2.9rem); line-height: 1.06; letter-spacing: -.025em; }
 .tile-lead .tile-sub { font-size: .98rem; color: rgba(255, 255, 255, .86); }
 .tile-ep {
   display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 4px 0 0; padding: 6px 12px 6px 9px; border-radius: 999px;
@@ -72,7 +72,7 @@
 
 .tile-new {
   position: absolute; z-index: 2; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px 4px 9px; border-radius: 999px;
-  background: #fff; color: var(--ink); font: 700 .7rem/1 var(--font-cond); letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .5);
+  background: #fff; color: var(--ink); font: 650 .76rem/1 var(--font-sans); letter-spacing: 0; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .5);
 }
 .tile-new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ardoise); animation: live 2s ease-in-out infinite; }
 

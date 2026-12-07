@@ -226,7 +226,7 @@ html.clips-open .site-header, html.clips-open .site-footer, html.clips-open .ev-
 
 .clip-card .cc-new {
   position: absolute; z-index: 2; top: 10px; left: 10px; padding: 3px 8px 2px; border-radius: 999px; background: #fff; color: var(--ink);
-  font-family: var(--font-cond); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--font-sans); font-size: .74rem; font-weight: 650; letter-spacing: 0;
 }
 .clip-card .cc-play {
   position: absolute; z-index: 2; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
@@ -236,8 +236,8 @@ html.clips-open .site-header, html.clips-open .site-footer, html.clips-open .ev-
 .clip-card .cc-play svg { margin-left: 2px; }
 .clip-card .cc-text { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 6px; transition: transform .35s var(--ease-out); }
 .clip-card .cc-k {
-  display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--font-cond); font-size: .7rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .78); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-family: var(--font-sans); font-size: .78rem; font-weight: 600;
+  letter-spacing: 0; color: rgba(255, 255, 255, .82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .clip-card .cc-k i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--t2); box-shadow: 0 0 0 2px rgba(255, 255, 255, .14); }
 .clip-card .cc-k.tone-2 i, .clip-card .cc-k.tone-4 i { background: var(--ardoise-light); }
