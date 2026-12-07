@@ -200,7 +200,7 @@ html.clips-open .site-header, html.clips-open .site-footer, html.clips-open .ev-
 }
 .cr-btn.l { left: -22px; } .cr-btn.r { right: -22px; }
 .cr:hover .cr-btn:not(:disabled), .cr-btn:focus-visible { opacity: 1; transform: none; }
-.cr-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cr-btn:hover { background: var(--fg-strong); color: var(--on-ink); border-color: var(--fg-strong); }
 .cr-btn:active { transform: scale(.94); }
 .cr-btn:disabled { opacity: 0 !important; pointer-events: none; }
 .cr-btn:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 2px; }

@@ -1,0 +1,157 @@
+/* =====================================================================
+   Mode sombre « bleu ardoise »
+   Pose par <html data-theme="dark"> (THEME_SCRIPT avant le premier rendu, bascule dans l'en-tete).
+   Principe : jamais de noir pur. Des fonds ardoise profonds en 3 paliers (page, bande, carte),
+   un texte blanc casse froid, l'ardoise eclaircie pour les liens et accents (contraste AA),
+   et des boutons qui gardent le bleu ardoise de la marque. Les medias (videos, affiches) ne changent pas.
+   Toutes les regles sont prefixees par html[data-theme="dark"] : elles l'emportent sur les feuilles des composants.
+   ===================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Fonds : du plus profond au plus releve */
+  --surface: #0e1521;          /* page */
+  --bg: #121b29;               /* bandes alternees, en-tetes de rubrique */
+  --wash: #121b29;
+  --surface-2: #1a2436;        /* survols, champs, puces */
+  --raised: #162031;           /* cartes et panneaux poses sur la page */
+  /* Texte */
+  --text: #e4e9f1;
+  --fg-strong: #f3f6fa;
+  --on-ink: #0e1521;
+  --muted: #9aa7ba;
+  /* Lignes */
+  --line: #212d40;
+  --border: #243149;
+  --rule: #2d3b54;
+  /* Marque, eclaircie pour le texte sur fond sombre */
+  --ardoise: #8fabd3;
+  --ardoise-strong: #b3c7e4;
+  --ardoise-soft: rgba(143, 171, 211, .14);
+  --ardoise-light: #a9bfdc;
+  --btn: #4a6b98;              /* aplat des boutons : le bleu ardoise de la marque, texte blanc 5,4:1 */
+  --btn-hover: #5878a6;
+  /* Fonds d'accent (autrefois « nuit ») : un cran au-dessus de la page pour rester visibles */
+  --night: #172234;
+  --night-2: #1b273a;
+  --night-3: #223049;
+  --dark-border: #2b3a54;
+  /* Neutres chauds : papier et sable, assombris sans perdre leur chaleur */
+  --paper: #17191d;
+  --sand: #cdb88f;
+  /* Signalements */
+  --warn-bg: #2b2414; --warn-text: #ecd29c;
+  --danger: #f28b82;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .28);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .5);
+}
+html[data-theme="dark"] body { background: var(--surface); color: var(--text); }
+html[data-theme="dark"] ::selection { background: rgba(143, 171, 211, .35); color: #fff; }
+
+/* Bascule : pas de transitions de couleur pendant le changement, fondu enchaine global a la place. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+
+/* ---------- Bouton de bascule ---------- */
+.theme-toggle { position: relative; overflow: hidden; }
+.tt-icon { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
+.tt-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
+html[data-theme="dark"] .tt-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
+html[data-theme="dark"] .tt-sun { opacity: 1; transform: none; }
+
+/* ---------- Boutons, puces, champs ---------- */
+html[data-theme="dark"] .btn:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+html[data-theme="dark"] .btn.light { background: #f3f6fa; border-color: #f3f6fa; color: var(--ink); }
+html[data-theme="dark"] .btn.light:hover { background: #dde6f2; border-color: #dde6f2; }
+html[data-theme="dark"] .chip { background: var(--surface-2); border-color: var(--border); }
+html[data-theme="dark"] .chip:hover { border-color: var(--ardoise); }
+html[data-theme="dark"] .chip[aria-pressed="true"], html[data-theme="dark"] .chip[aria-current="true"] { background: var(--fg-strong); border-color: var(--fg-strong); color: var(--on-ink); }
+html[data-theme="dark"] :is(.field input, .field select, .form-field input, .form-field select, .form-field textarea, .shows-search input, .search-hero-form, .nf-search) { background: var(--surface-2); border-color: var(--rule); color: var(--text); }
+html[data-theme="dark"] :is(input, textarea)::placeholder { color: #7d8a9e; }
+html[data-theme="dark"] .form-field [aria-invalid="true"] { background: rgba(242, 139, 130, .08); }
+html[data-theme="dark"] .form-summary { background: rgba(242, 139, 130, .12); color: #f6b4ad; }
+html[data-theme="dark"] :is(.field input, .field select, .form-field input, .form-field select, .form-field textarea, .shows-search input):focus,
+html[data-theme="dark"] :is(.search-hero-form, .nf-search):focus-within { border-color: var(--ardoise); box-shadow: 0 0 0 3px rgba(143, 171, 211, .22); }
+html[data-theme="dark"] select option { background: var(--surface-2); color: var(--text); }
+html[data-theme="dark"] .notice { background: var(--ardoise-soft); border-left-color: var(--ardoise); color: var(--text); }
+html[data-theme="dark"] .notice.ai, html[data-theme="dark"] .give-pending { background: var(--warn-bg); color: var(--warn-text); border-color: #a77c2c; }
+html[data-theme="dark"] .ai-callout { background: rgba(176, 138, 62, .1); color: var(--warn-text); }
+html[data-theme="dark"] .ai-callout svg { color: #d6ac5c; }
+html[data-theme="dark"] .badge.ai { background: var(--warn-bg); color: var(--warn-text); }
+html[data-theme="dark"] .detail-actions .badge.demo { background: var(--surface-2); color: var(--muted); }
+html[data-theme="dark"] .rail-btn { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+html[data-theme="dark"] .rail-btn:hover, html[data-theme="dark"] .pg-num[aria-current="page"] { background: var(--fg-strong); border-color: var(--fg-strong); color: var(--on-ink); }
+html[data-theme="dark"] :is(.pg-btn, .pg-num) { background: var(--surface-2); }
+
+/* ---------- En-tete ---------- */
+html[data-theme="dark"] .site-header { background: rgba(14, 21, 33, .84); border-bottom-color: var(--line); color: var(--text); }
+html[data-theme="dark"] .site-header .logo-img, html[data-theme="dark"] .site-footer .logo-img, html[data-theme="dark"] .block.dark .logo-img { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .site-header :focus-visible, html[data-theme="dark"] .site-footer :focus-visible { outline-color: var(--ardoise-light); }
+html[data-theme="dark"] .main-nav a { color: #aeb9c9; }
+html[data-theme="dark"] .main-nav a[aria-current="page"]::after { background: var(--ardoise); }
+html[data-theme="dark"] .lang-btn { color: #c3cddb; }
+html[data-theme="dark"] .lang-btn:hover, html[data-theme="dark"] .lang-btn[aria-expanded="true"] { background: var(--surface-2); }
+html[data-theme="dark"] .lang-menu { background: #172132; border-color: var(--border); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+html[data-theme="dark"] .lang-menu a:hover, html[data-theme="dark"] .lang-menu a:focus-visible { background: var(--surface-2); }
+html[data-theme="dark"] :is(.header-search, .mobile-menu) { background: var(--surface); }
+html[data-theme="dark"] .searchbox { background: var(--surface-2); }
+html[data-theme="dark"] .searchbox:focus-within { background: var(--surface-2); }
+html[data-theme="dark"] .searchbox input::placeholder { color: #7d8a9e; }
+html[data-theme="dark"] .lang-list a[aria-current="true"] { color: var(--fg-strong); }
+html[data-theme="dark"] .site-header.is-home { background: rgba(14, 21, 33, .78); border-bottom-color: rgba(255, 255, 255, .05); box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 34px -20px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .site-header.is-tucked:focus-within { box-shadow: 0 14px 34px -20px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .site-header.is-transparent { background: linear-gradient(180deg, rgba(6, 10, 18, .55), rgba(6, 10, 18, 0)); border-bottom-color: transparent; }
+
+/* ---------- En-tetes de rubrique ---------- */
+html[data-theme="dark"] .ph-teachings { background: var(--paper); border-bottom-color: #26282d; }
+html[data-theme="dark"] .ph-stories { background: #1c1a16; }
+html[data-theme="dark"] .ph-stories .eyebrow { color: var(--sand); }
+html[data-theme="dark"] .ph-stories .format-nav a[aria-current="page"]::after { background: var(--sand); }
+html[data-theme="dark"] .ph-podcasts { background: #22385a; }
+html[data-theme="dark"] .ph-support { background: #152236; }
+html[data-theme="dark"] .shows-tabs button { color: #b9c4d4; }
+html[data-theme="dark"] .shows-tabs button:hover { background: var(--surface-2); }
+html[data-theme="dark"] .format-icon, html[data-theme="dark"] .avatar, html[data-theme="dark"] .gt-icon, html[data-theme="dark"] .state-icon.ok { background: var(--ardoise-soft); color: var(--ardoise-strong); }
+
+/* ---------- Cartes, panneaux, sections ---------- */
+html[data-theme="dark"] :is(.panel, .series-card, .form-card, .give, .poster) { background: var(--raised); border-color: var(--border); }
+html[data-theme="dark"] .poster { box-shadow: none; }
+html[data-theme="dark"] .give-tabs { background: var(--surface); }
+html[data-theme="dark"] .give-tabs button[aria-selected="true"] { background: var(--raised); }
+html[data-theme="dark"] .gp-copy { background: var(--surface-2); }
+html[data-theme="dark"] .block.dark, html[data-theme="dark"] .support-band.dark { background: var(--bg); --muted: #9aa7ba; --border: var(--line); --surface: var(--raised); --surface-2: #1a2436; --text: #e4e9f1; }
+html[data-theme="dark"] :is(.support-panel, .trust, .founder-card, .cta-row) { background: #172438; box-shadow: inset 0 0 0 1px rgba(169, 191, 220, .08); }
+html[data-theme="dark"] .card:hover .card-media, html[data-theme="dark"] .card:focus-visible .card-media { box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
+html[data-theme="dark"] .ep.is-current { box-shadow: inset 3px 0 0 var(--ardoise), 0 1px 2px rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .indep { background: var(--bg); }
+
+/* Magazine « A voir aussi » : papier chaud assombri */
+html[data-theme="dark"] .mag { background: #16181c; color: #ece7dd; }
+html[data-theme="dark"] .mag-k { color: #e08a6f; }
+html[data-theme="dark"] .mag-desc { color: #b9b2a5; }
+html[data-theme="dark"] .mag-item { border-bottom-color: #2c2b28; }
+html[data-theme="dark"] .mag-item small { color: #a29b8e; }
+
+/* Squelettes de chargement */
+html[data-theme="dark"] .skeleton { background: linear-gradient(90deg, var(--surface-2), #222e42, var(--surface-2)); background-size: 200% 100%; }
+html[data-theme="dark"] :is(.sk, .sk-dark) { background: #1a2436; }
+html[data-theme="dark"] :is(.sk, .sk-dark)::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent); }
+html[data-theme="dark"] .mag .thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before,
+html[data-theme="dark"] .block:not(.dark) .card .thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before {
+  background-color: #1a2436; background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .07) 50%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* ---------- Pied de page ---------- */
+html[data-theme="dark"] .site-footer { background: #0b111b; border-top-color: var(--line); }
+html[data-theme="dark"] .site-footer a:hover { color: var(--fg-strong); }
+html[data-theme="dark"] .footer-social { color: var(--ardoise-strong); }
+html[data-theme="dark"] .footer-social a:hover { background: var(--surface-2); }
+
+/* ---------- Accueil : mur video ---------- */
+html[data-theme="dark"] .home-wall { background: var(--surface); color: var(--fg-strong); }
+
+/* ---------- Evenements ---------- */
+html[data-theme="dark"] .ev-filter-bar { background: rgba(14, 21, 33, .9); }
+html[data-theme="dark"] .ev-float { background: rgba(22, 32, 49, .96); box-shadow: 0 22px 50px rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .ev-row:hover { border-color: color-mix(in srgb, var(--ardoise) 45%, var(--raised)); box-shadow: 0 12px 30px rgba(0, 0, 0, .4); }
+html[data-theme="dark"] :is(.ev-feature, .ev-side-card, .ev-cal-menu) { box-shadow: 0 18px 44px rgba(0, 0, 0, .4); }
+html[data-theme="dark"] .ev-date { box-shadow: none; }

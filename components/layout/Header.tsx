@@ -6,6 +6,7 @@ import LanguageSwitcher from "@/components/navigation/LanguageSwitcher";
 import SearchBar from "@/components/navigation/SearchBar";
 import Icon from "@/components/ui/Icon";
 import Logo from "@/components/ui/Logo";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import { SLOGAN } from "@/lib/config";
 import type { HeaderDict, Locale } from "@/lib/i18n";
 
@@ -103,6 +104,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
             aria-label={n.search} onClick={() => setSearchOpen((v) => !v)}>
             <Icon name={searchOpen ? "close" : "search"} size={19} strokeWidth={2} />
           </button>
+          <ThemeToggle label={dict.a11y.darkMode} />
           <div className="desktop-only"><LanguageSwitcher lang={lang} label={dict.lang.label} switchTo={dict.lang.switchTo} /></div>
           <Link href={p("/support")} className="btn sm support-btn">{n.support}</Link>
           <button ref={toggleRef} type="button" className="icon-btn menu-toggle" aria-expanded={menuOpen} aria-controls="mobile-menu"
