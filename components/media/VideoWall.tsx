@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import VideoPlayer from "@/components/media/VideoPlayer";
 import YtImage from "@/components/media/YtImage";
 import Icon from "@/components/ui/Icon";
+import { tidyClipTitle } from "@/lib/utils/clips";
+import "./wall.css";
 
-export type WallTile = { key: string; title: string; kicker: string; sub: string; youtubeId: string; playlistId?: string; href: string };
+export type WallTile = { key: string; title: string; kicker: string; sub: string; tone: number; youtubeId: string; playlistId?: string; href: string };
 type PlayerLabels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string };
-type Labels = { region: string; intro: string; newEp: string; play: string; more: string; all: string; allText: string; close: string; player: PlayerLabels };
+type Labels = { region: string; intro: string; newEp: string; play: string; more: string; all: string; allText: string; show: string; library: string; close: string; player: PlayerLabels };
 
 // Accueil "mur video" : le slogan en tres grand, puis une mosaique de grandes tuiles avec les vraies miniatures
 // des episodes. Un clic sur une tuile ouvre le lecteur en grand (fenetre modale, lecture immediate).
@@ -29,39 +31,50 @@ export default function VideoWall({ tiles, chips, allHref, slogan, labels }: {
   }, [open]);
 
   const play = (t: WallTile) => (e: React.MouseEvent<HTMLElement>) => { last.current = e.currentTarget; setOpen(t); };
-  const [lead, ...rest] = tiles;
   return (
     <div className="wall-wrap" role="region" aria-label={labels.region}>
       <div className="container">
         <div className="wall-head">
           <p className="wall-slogan" lang="en" aria-hidden="true"><span>{slogan[0]}</span><em>{slogan[1]}</em></p>
-          <p className="wall-intro">{labels.intro}</p>
+          <div className="wall-aside">
+            <p className="wall-eyebrow"><i aria-hidden="true" />Talk The Talk</p>
+            <p className="wall-intro">{labels.intro}</p>
+          </div>
         </div>
 
         <div className={`wall wall-${tiles.length}`}>
-          {[lead, ...rest].filter(Boolean).map((t, k) => (
-            <article key={t.key} className={`tile${k === 0 ? " tile-lead" : ""}`}>
-              <button type="button" className="tile-hit" onClick={play(t)} aria-label={`${labels.play} : ${t.sub}`}>
-                <span className="thumb"><YtImage id={t.youtubeId} priority={k === 0} /></span>
-                <span className="tile-play"><Icon name="play" size={k === 0 ? 26 : 20} /></span>
-              </button>
-              <div className="tile-lab">
-                {k === 0 && <span className="tile-new">{labels.newEp}</span>}
-                <h2 className="tile-title">{t.title}</h2>
-                <p className="tile-sub">{t.kicker}</p>
-                <Link href={t.href} className="tile-more">{labels.more} <Icon name="arrowRight" size={14} /></Link>
-              </div>
-            </article>
-          ))}
+          {tiles.map((t, k) => {
+            const lead = k === 0;
+            const episode = tidyClipTitle(t.sub, t.title);
+            return (
+              <article key={t.key} className={`tile tone-${t.tone % 6}${lead ? " tile-lead" : ""}`}>
+                <button type="button" className="tile-hit" onClick={play(t)} aria-label={`${labels.play} : ${t.sub}`}>
+                  <span className="thumb"><YtImage id={t.youtubeId} priority={lead} /></span>
+                  <span className="tile-play" aria-hidden="true"><Icon name="play" size={lead ? 26 : 18} /></span>
+                </button>
+                {lead && <span className="tile-new">{labels.newEp}</span>}
+                <div className="tile-lab">
+                  <span className="tile-k"><i aria-hidden="true" />{labels.show}</span>
+                  <h2 className="tile-title">{t.title}</h2>
+                  <p className="tile-sub">{t.kicker}</p>
+                  {lead && <p className="tile-ep"><Icon name="play" size={11} />{episode}</p>}
+                  <Link href={t.href} className="tile-more">{labels.more} <Icon name="arrowRight" size={14} /></Link>
+                </div>
+              </article>
+            );
+          })}
           <Link href={allHref} className="tile tile-all">
-            <span className="tile-collage" aria-hidden="true">
-              {tiles.map((t) => <span key={t.key} className="thumb"><YtImage id={t.youtubeId} /></span>)}
+            <span className="ta-fan" aria-hidden="true">
+              {tiles.slice(0, 3).map((t) => <span key={t.key} className="ta-card"><span className="thumb"><YtImage id={t.youtubeId} /></span></span>)}
             </span>
             <span className="tile-lab">
-              <span className="tile-title">{labels.all}</span>
+              <span className="tile-k"><i aria-hidden="true" />{labels.library}</span>
+              <span className="ta-row">
+                <span className="tile-title">{labels.all}</span>
+                <span className="ta-go" aria-hidden="true"><Icon name="arrowRight" size={18} /></span>
+              </span>
               <span className="tile-sub">{labels.allText}</span>
             </span>
-            <span className="tile-play"><Icon name="arrowRight" size={20} /></span>
           </Link>
         </div>
 
