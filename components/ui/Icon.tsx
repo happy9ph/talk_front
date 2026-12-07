@@ -15,6 +15,7 @@ const PATHS = {
   volumeOff: <><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></>,
   clips: <><rect x="6.5" y="2.5" width="11" height="19" rx="2.5" /><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor" /></>,
   arrowRight: <path d="M5 12h14M13 6l6 6-6 6" />,
+  repeat: <path d="M17 2.5 20.5 6 17 9.5M3.5 11V9a3 3 0 0 1 3-3h14M7 21.5 3.5 18 7 14.5M20.5 13v2a3 3 0 0 1-3 3h-14" />,
   share: <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13" />,
   heart: <path d="M12 20s-7-4.4-9-8.8C1.7 8.3 3.3 5 6.4 5c1.9 0 3.1 1 3.9 2h3.4c.8-1 2-2 3.9-2 3.1 0 4.7 3.3 3.4 6.2C19 15.6 12 20 12 20Z" />,
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,

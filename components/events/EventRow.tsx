@@ -16,7 +16,7 @@ export default function EventRow({ e, lang, d, compact }: { e: ChurchEvent; lang
       <span className="ev-row-body">
         <span className="ev-row-meta">
           <span className="ev-kind-txt">{t.kinds[e.kind]}</span>
-          {e.recurrence === "weekly" && <span className="ev-pill">{t.weekly}</span>}
+          {e.recurrence === "weekly" && <span className="ev-pill"><Icon name="repeat" size={12} />{t.weekly}</span>}
           {e.isDemo && <span className="badge demo">{d.detail.demoBadge}</span>}
         </span>
         <span className="ev-row-title">{e.title}</span>
