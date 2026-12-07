@@ -1,0 +1,88 @@
+/* ===== Index des emissions : cartes =====
+   Meme vocabulaire que le mur video de l'accueil : miniature cadree par le haut (bandeaux incrustes hors champ),
+   voiles doux, pastille "Emission", texte pose sur l'image. Une seule zone de texte, plus de titre en double. */
+
+.show-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.show-tile {
+  position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden; isolation: isolate; color: #fff; background: var(--night);
+  box-shadow: 0 1px 2px rgba(16, 26, 42, .08), 0 0 0 1px rgba(16, 26, 42, .06);
+  transition: transform .4s var(--ease-out), box-shadow .4s var(--ease-out);
+}
+.show-tile:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 3px; }
+
+/* Visuel : miniature HD cadree par le haut et rognee en bas (noms d'invites, "PODCAST VVCL"...). */
+.st-media { position: absolute; inset: 0; z-index: 0; }
+.st-media .thumb, .st-media .show-art { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; border-radius: 0; background: linear-gradient(160deg, #1c2a3f, #0b111b);
+  transition: transform .9s var(--ease-out), filter .6s var(--ease-out); }
+.st-media .thumb img.yt-max { position: absolute; inset: 0 0 auto 0; height: 122%; object-position: 50% 0; }
+.st-media .thumb img.yt { position: absolute; inset: auto 0; top: -20.3%; height: 162.6%; }
+
+/* Voiles */
+.show-tile::before, .show-tile::after { content: ""; position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
+.show-tile::before { top: 0; height: 28%; background: linear-gradient(to bottom, rgba(3, 6, 11, .42), transparent); }
+.show-tile::after { bottom: 0; height: 66%; background: linear-gradient(to top, rgba(3, 6, 11, .96) 0%, rgba(3, 6, 11, .8) 30%, rgba(3, 6, 11, .32) 64%, transparent 100%); }
+
+/* Haut : pastille + fleche en verre */
+.st-top { position: absolute; z-index: 2; top: 14px; left: 14px; right: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.st-chip {
+  display: inline-flex; align-items: center; gap: 7px; min-width: 0; padding: 6px 11px 6px 9px; border-radius: 999px; white-space: nowrap; overflow: hidden;
+  font: 600 .68rem/1 var(--font-cond); letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .24); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.st-chip i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--t2, var(--ardoise-light)); }
+.show-tile.tone-2 .st-chip i, .show-tile.tone-4 .st-chip i { background: var(--ardoise-light); }
+.st-cat { overflow: hidden; text-overflow: ellipsis; color: rgba(255, 255, 255, .72); line-height: 1.5; margin-block: -.25em; } /* hauteur pour les accents (È, É) */
+.st-cat::before { content: "·"; margin-right: 7px; }
+.st-go {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff;
+  background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: transform .35s var(--ease-out), background .3s, color .3s;
+}
+
+/* Texte */
+.st-body { position: absolute; z-index: 2; left: clamp(18px, 2vw, 24px); right: clamp(18px, 2vw, 24px); bottom: clamp(18px, 2vw, 22px); display: grid; justify-items: start; gap: 8px;
+  transition: transform .45s var(--ease-out); }
+.st-title { font: 700 clamp(1.7rem, 2.5vw, 2.2rem)/.95 var(--font-cond); text-transform: uppercase; letter-spacing: .005em; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, .3); }
+.st-tagline { color: rgba(255, 255, 255, .84); font-size: .94rem; line-height: 1.4; text-wrap: pretty;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.st-latest {
+  display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin-top: 2px; padding: 6px 12px 6px 9px; border-radius: 999px;
+  font-size: .78rem; font-weight: 600; line-height: 1.2; color: #fff;
+  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.st-latest svg { flex: none; opacity: .9; }
+.st-latest-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-cta {
+  display: inline-flex; align-items: center; gap: 6px; width: 100%; margin-top: 6px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .16);
+  font-size: .86rem; font-weight: 600; color: rgba(255, 255, 255, .9);
+}
+.st-cta svg { transition: transform .3s var(--ease-out); }
+
+@media (hover: hover) {
+  .show-tile:hover { transform: translateY(-4px); box-shadow: 0 26px 48px -24px rgba(16, 26, 42, .65), 0 0 0 1px rgba(16, 26, 42, .06); }
+  .show-tile:hover .st-media .thumb, .show-tile:hover .st-media .show-art { transform: scale(1.05); filter: saturate(1.06) brightness(1.04); }
+  .show-tile:hover .st-body { transform: translate3d(0, -3px, 0); }
+  .show-tile:hover .st-go { background: rgba(255, 255, 255, .96); color: var(--ink); border-color: transparent; transform: scale(1.08); }
+  .show-tile:hover .st-cta svg { transform: translateX(4px); }
+}
+.show-tile:active { transform: scale(.99); }
+
+@media (max-width: 1024px) {
+  .show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .show-grid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .show-grid > li:last-child:nth-child(odd) .show-tile { aspect-ratio: 16 / 9; }
+  .show-grid > li:last-child:nth-child(odd) .st-body { right: 40%; }
+}
+@media (max-width: 640px) {
+  .show-grid { grid-template-columns: 1fr; gap: 14px; }
+  .show-grid > li:last-child:nth-child(odd) .st-body { right: clamp(18px, 2vw, 24px); }
+  .show-tile, .show-grid > li:last-child:nth-child(odd) .show-tile { aspect-ratio: 5 / 4; border-radius: 14px; }
+  .st-title { font-size: 1.75rem; }
+  .st-tagline { font-size: .9rem; -webkit-line-clamp: 1; }
+  .st-cta { display: none; }
+  .st-go { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show-tile, .st-media .thumb, .st-media .show-art, .st-body, .st-go, .st-cta svg { transition: none; }
+}
