@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildClipFeed } from "@/lib/services/clips";
 import { mockContentService } from "@/lib/services/mock-content-service";
-import { clipEpisodeHref, shortsPlaylistId } from "@/lib/utils/clips";
+import { clipEpisodeHref, shortsPlaylistId, tidyClipTitle } from "@/lib/utils/clips";
 import type { Show } from "@/lib/types/content";
 
 const show = (slug: string, tone = 1): Show => ({ slug, title: slug.toUpperCase(), tagline: "", description: "", tone, category: { slug: "c", name: "c" }, episodes: [], videos: [] });
@@ -39,5 +39,15 @@ describe("fil d'extraits", () => {
     expect(shortsPlaylistId(undefined)).toBeNull();
     expect(clipEpisodeHref("en", "do-it-anyway", "gtvLWngdXIg")).toBe("/en/shows/do-it-anyway?v=gtvLWngdXIg");
     expect(clipEpisodeHref("en", undefined, "x")).toBeUndefined();
+  });
+});
+
+describe("titres d'extraits", () => {
+  it("remet en casse de titre les titres en majuscules et retire les prefixes redondants", () => {
+    expect(tidyClipTitle("DO IT ANYWAY WITH BROTHER NODIER", "Do It Anyway")).toBe("Do It Anyway with Brother Nodier");
+    expect(tidyClipTitle("DO IT ANYWAY : COURAGE, WITH BROTHER RODRIGUE", "Do It Anyway")).toBe("Courage, with Brother Rodrigue");
+    expect(tidyClipTitle("NEW EPISODE, DO IT ANYWAY WITH BROTHER RODRIGUE", "Do It Anyway")).toBe("Do It Anyway with Brother Rodrigue");
+    expect(tidyClipTitle("Do It Anyway: The Renewal of Intelligence with Bro Rodrigue", "Do It Anyway")).toBe("The Renewal of Intelligence with Bro Rodrigue");
+    expect(tidyClipTitle("Come Close to God with Sister Abigael", "Come Close to God")).toBe("Come Close to God with Sister Abigael");
   });
 });

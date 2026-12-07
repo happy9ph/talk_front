@@ -502,6 +502,8 @@
     "home": "Home",
     "soundHint": "Turn sound on",
     "show": "See the show",
-    "shortcuts": "Shortcuts: ↑ ↓ to navigate, M for sound, Space to pause, L to like"
+    "shortcuts": "Shortcuts: ↑ ↓ to navigate, M for sound, Space to pause, L to like",
+    "newBadge": "New",
+    "homeOpenText": "The whole feed, full screen"
   }
 }

@@ -502,6 +502,8 @@
     "home": "Mwanzo",
     "soundHint": "Washa sauti",
     "show": "Tazama kipindi",
-    "shortcuts": "Njia za mkato: ↑ ↓ kusogea, M kwa sauti, Space kusitisha, L kupenda"
+    "shortcuts": "Njia za mkato: ↑ ↓ kusogea, M kwa sauti, Space kusitisha, L kupenda",
+    "newBadge": "Mpya",
+    "homeOpenText": "Mfululizo wote, skrini nzima"
   }
 }

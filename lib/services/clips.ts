@@ -1,5 +1,5 @@
 import type { Clip, Locale, OfficialVideo, Show } from "@/lib/types/content";
-import { clipEpisodeHref, shortsPlaylistId } from "@/lib/utils/clips";
+import { clipEpisodeHref, shortsPlaylistId, tidyClipTitle } from "@/lib/utils/clips";
 import { contentService } from "./index";
 import { getPlaylistVideos } from "./youtube-playlist";
 
@@ -13,14 +13,14 @@ export function buildClipFeed({ curated, shorts, shows }: Sources, lang: Locale)
   const out: Clip[] = [];
   const seen = new Set<string>();
   const push = (c: Clip) => { if (!seen.has(c.youtubeId) && out.length < MAX_CLIPS) { seen.add(c.youtubeId); out.push(c); } };
-  shorts.forEach((v) => push({ id: `short-${v.youtubeId}`, youtubeId: v.youtubeId, format: "short", title: v.title }));
-  curated.forEach(push);
+  shorts.forEach((v) => push({ id: `short-${v.youtubeId}`, youtubeId: v.youtubeId, format: "short", title: tidyClipTitle(v.title), publishedAt: v.publishedAt }));
+  curated.forEach((c) => push({ ...c, title: tidyClipTitle(c.title, c.show?.title) }));
   const longest = Math.max(0, ...shows.map((s) => s.videos.length));
   for (let i = 0; i < longest; i++) {
     for (const { show, videos } of shows) {
       const v = videos[i];
       if (v) push({
-        id: `${show.slug}-${v.youtubeId}`, youtubeId: v.youtubeId, format: "episode", title: v.title,
+        id: `${show.slug}-${v.youtubeId}`, youtubeId: v.youtubeId, format: "episode", title: tidyClipTitle(v.title, show.title), publishedAt: v.publishedAt,
         show: { slug: show.slug, title: show.title, tone: show.tone }, episodeHref: clipEpisodeHref(lang, show.slug, v.youtubeId),
       });
     }
