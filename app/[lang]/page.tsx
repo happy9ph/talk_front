@@ -36,7 +36,7 @@ export default async function Home({ params }: LangParams) {
   const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
   // Mur video : une tuile par emission officielle (vraie miniature YouTube).
   const tiles: WallTile[] = shows.filter((s) => s.videos.length).map((s) => ({
-    key: s.slug, title: s.title, kicker: s.tagline, sub: s.videos[0].title, youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId, href: `/${lang}/shows/${s.slug}`,
+    key: s.slug, title: s.title, kicker: s.tagline, sub: s.videos[0].title, tone: s.tone, youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId, href: `/${lang}/shows/${s.slug}`,
   }));
   // Magazine : les autres videos (une a la une, trois a cote).
   const others = all.filter((c) => c.type !== "podcast");
@@ -52,7 +52,7 @@ export default async function Home({ params }: LangParams) {
         <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`}
           chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
             { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
-          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, more: d.shows.watchShow, all: h.allVideos, allText: h.allVideosText, close: d.a11y.close, player: playerLabels }} />
+          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, more: d.shows.watchShow, all: h.allVideos, allText: h.allVideosText, show: h.wallShow, library: h.wallLibrary, close: d.a11y.close, player: playerLabels }} />
       </section>
 
       <ClipShelf clips={clips} lang={lang} d={d} />
