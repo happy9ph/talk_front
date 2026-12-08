@@ -70,7 +70,8 @@
     "wallLibrary": "Library",
     "heroWatch": "Watch the episode",
     "wallExplore": "Explore",
-    "heroShows": "All shows",
+    "heroPause": "Pause rotation",
+    "heroResume": "Resume rotation",
     "alsoTitle": "More to watch",
     "alsoText": "Sermons, teachings and Bible stories."
   },
