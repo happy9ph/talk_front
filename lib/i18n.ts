@@ -25,7 +25,7 @@ export const localeFromPath = (pathname: string): Locale =>
 export type CardDict = { types: Dict["types"]; detail: Pick<Dict["detail"], "demoBadge" | "aiBadge">; podcasts: Pick<Dict["podcasts"], "episode"> };
 export type ExplorerDict = CardDict & { catalog: Dict["catalog"]; a11y: Pick<Dict["a11y"], "pagination"> };
 export type SearchDict = ExplorerDict & { search: Dict["search"]; nav: Pick<Dict["nav"], "videos"> };
-export type HeaderDict = { nav: Dict["nav"]; a11y: Pick<Dict["a11y"], "mainNav" | "menu" | "closeMenu">; lang: Dict["lang"]; search: Pick<Dict["search"], "placeholder"> };
+export type HeaderDict = { nav: Dict["nav"]; a11y: Pick<Dict["a11y"], "mainNav" | "menu" | "closeMenu" | "darkMode">; lang: Dict["lang"]; search: Pick<Dict["search"], "placeholder"> };
 
 export const explorerDict = (d: Dict): ExplorerDict => ({
   types: d.types, detail: { demoBadge: d.detail.demoBadge, aiBadge: d.detail.aiBadge }, podcasts: { episode: d.podcasts.episode },
@@ -33,5 +33,5 @@ export const explorerDict = (d: Dict): ExplorerDict => ({
 });
 export const searchDict = (d: Dict): SearchDict => ({ ...explorerDict(d), search: d.search, nav: { videos: d.nav.videos } });
 export const headerDict = (d: Dict): HeaderDict => ({
-  nav: d.nav, a11y: { mainNav: d.a11y.mainNav, menu: d.a11y.menu, closeMenu: d.a11y.closeMenu }, lang: d.lang, search: { placeholder: d.search.placeholder },
+  nav: d.nav, a11y: { mainNav: d.a11y.mainNav, menu: d.a11y.menu, closeMenu: d.a11y.closeMenu, darkMode: d.a11y.darkMode }, lang: d.lang, search: { placeholder: d.search.placeholder },
 });

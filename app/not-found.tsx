@@ -1,12 +1,15 @@
 import Link from "next/link";
 import "./globals.css";
+import "./theme-dark.css";
+import { THEME_SCRIPT } from "@/lib/boot-scripts";
 
 // Filet de securite hors langue (rarement atteint : le middleware ajoute toujours une langue).
 export default function GlobalNotFound() {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head><meta name="robots" content="noindex" /><title>404 · Talk The Talk</title></head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <section className="not-found">
           <div className="container">
             <p className="nf-code" aria-hidden="true">404</p>

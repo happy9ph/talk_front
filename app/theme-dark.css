@@ -1,0 +1,205 @@
+/* =====================================================================
+   Mode sombre « bleu ardoise »
+   Pose par <html data-theme="dark"> (THEME_SCRIPT avant le premier rendu, bascule dans l'en-tete).
+   Principe : jamais de noir pur. Des fonds ardoise profonds en 3 paliers (page, bande, carte),
+   un texte blanc casse froid, l'ardoise eclaircie pour les liens et accents (contraste AA),
+   et des boutons qui gardent le bleu ardoise de la marque. Les medias (videos, affiches) ne changent pas.
+   Toutes les regles sont prefixees par html[data-theme="dark"] : elles l'emportent sur les feuilles des composants.
+   ===================================================================== */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Direction « graphite + ardoise » (choix de hap, 8 dec.) : des neutres anthracite sans teinte,
+     l'ardoise reservee aux accents (boutons, liens, halos, etats actifs). */
+  --page: #111214;  --page-rgb: 17 18 20;
+  --deep: #0b0c0d;
+  --surface: var(--page);
+  --bg: #16171a;  --wash: #16171a;
+  --raised: #1b1d21;  --raised-rgb: 27 29 33;
+  --surface-2: #232529;  --field: #232529;
+  --panel-a: #1f2530;  --panel-b: #191b20;
+  --pod-a: #26324a;  --pod-b: #15181e;
+  --glow-rgb: 90 120 170;       /* ardoise des halos */
+  --accent-rgb: 200 210 225;
+  --glow: rgb(var(--glow-rgb) / .22);
+  --hairline: rgb(255 255 255 / .08);
+  --edge: inset 0 1px 0 rgb(255 255 255 / .04);
+  /* Texte */
+  --text: #e3e4e7;  --text-c: #e3e4e7;
+  --fg-strong: #ffffff;
+  --on-ink: #111214;
+  --muted: #9a9ca3;  --muted-c: #9a9ca3;
+  /* Lignes */
+  --line: #222428;  --border: #2a2d32;  --rule: #34373d;
+  /* Marque : l'ardoise, seule couleur */
+  --ardoise: #9ab8e6;  --ardoise-strong: #bcd0ef;  --ardoise-soft: rgb(var(--glow-rgb) / .18);  --ardoise-light: #a9c3ea;
+  --btn: #4b72b0;  --btn-hover: #5780bf;   /* texte blanc >= 4,6:1 */
+  --night: #1d2028;  --night-2: #202329;  --night-3: #282b31;  --dark-border: #34373d;
+  --paper: var(--bg);  --sand: #d8bf90;
+  --warn-bg: rgba(214, 170, 82, .1); --warn-text: #ecd29c;
+  --danger: #f28b82;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px rgba(0, 0, 0, .45);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, .7);
+}
+html[data-theme="dark"] body { background: var(--page); color: var(--text); }
+html[data-theme="dark"] ::selection { background: rgba(143, 171, 211, .35); color: #fff; }
+
+/* Bascule : pas de transitions de couleur pendant le changement, fondu enchaine global a la place. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .32s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+
+/* ---------- Bouton de bascule ---------- */
+.theme-toggle { position: relative; overflow: hidden; }
+.tt-icon { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .3s; }
+.tt-sun { opacity: 0; transform: rotate(-90deg) scale(.6); }
+html[data-theme="dark"] .tt-moon { opacity: 0; transform: rotate(90deg) scale(.6); }
+html[data-theme="dark"] .tt-sun { opacity: 1; transform: none; }
+
+/* ---------- Boutons, puces, champs ---------- */
+html[data-theme="dark"] .btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
+html[data-theme="dark"] .btn:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 24px -6px rgba(91, 129, 186, .55); }
+html[data-theme="dark"] .btn.ghost { box-shadow: none; border-color: rgba(205, 214, 227, .22); }
+html[data-theme="dark"] .btn.ghost:hover { background: rgba(255, 255, 255, .05); border-color: rgba(205, 214, 227, .5); box-shadow: none; }
+html[data-theme="dark"] .btn.light { background: #f3f6fa; border-color: #f3f6fa; color: var(--ink); }
+html[data-theme="dark"] .btn.light:hover { background: #dde6f2; border-color: #dde6f2; }
+html[data-theme="dark"] .chip { background: rgba(255, 255, 255, .03); border-color: var(--hairline); }
+html[data-theme="dark"] .chip:hover { border-color: var(--ardoise); }
+html[data-theme="dark"] .chip[aria-pressed="true"], html[data-theme="dark"] .chip[aria-current="true"] { background: var(--fg-strong); border-color: var(--fg-strong); color: var(--on-ink); }
+html[data-theme="dark"] :is(.field input, .field select, .form-field input, .form-field select, .form-field textarea, .shows-search input, .search-hero-form, .nf-search) { background: var(--surface-2); border-color: var(--rule); color: var(--text); }
+html[data-theme="dark"] :is(input, textarea)::placeholder { color: #7d8a9e; }
+html[data-theme="dark"] .form-field [aria-invalid="true"] { background: rgba(242, 139, 130, .08); }
+html[data-theme="dark"] .form-summary { background: rgba(242, 139, 130, .12); color: #f6b4ad; }
+html[data-theme="dark"] :is(.field input, .field select, .form-field input, .form-field select, .form-field textarea, .shows-search input):focus,
+html[data-theme="dark"] :is(.search-hero-form, .nf-search):focus-within { border-color: var(--ardoise); box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .2); }
+html[data-theme="dark"] select option { background: var(--surface-2); color: var(--text); }
+html[data-theme="dark"] .notice { background: var(--ardoise-soft); border-left-color: var(--ardoise); color: var(--text); }
+html[data-theme="dark"] .notice.ai, html[data-theme="dark"] .give-pending { background: var(--warn-bg); color: var(--warn-text); border-color: #a77c2c; }
+html[data-theme="dark"] .ai-callout { background: rgba(176, 138, 62, .1); color: var(--warn-text); }
+html[data-theme="dark"] .ai-callout svg { color: #d6ac5c; }
+html[data-theme="dark"] .badge.ai { background: var(--warn-bg); color: var(--warn-text); }
+html[data-theme="dark"] .detail-actions .badge.demo { background: var(--surface-2); color: var(--muted); }
+html[data-theme="dark"] .rail-btn { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+html[data-theme="dark"] .rail-btn:hover, html[data-theme="dark"] .pg-num[aria-current="page"] { background: var(--fg-strong); border-color: var(--fg-strong); color: var(--on-ink); }
+html[data-theme="dark"] :is(.pg-btn, .pg-num) { background: var(--surface-2); }
+
+/* ---------- En-tete ---------- */
+html[data-theme="dark"] .site-header { background: rgb(var(--page-rgb) / .72); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px); border-bottom-color: var(--hairline); color: var(--text); }
+html[data-theme="dark"] .site-header .logo-img, html[data-theme="dark"] .site-footer .logo-img, html[data-theme="dark"] .block.dark .logo-img { filter: brightness(0) invert(1); }
+html[data-theme="dark"] .site-header :focus-visible, html[data-theme="dark"] .site-footer :focus-visible { outline-color: var(--ardoise-light); }
+html[data-theme="dark"] .main-nav a { color: #aeb9c9; }
+html[data-theme="dark"] .main-nav a[aria-current="page"]::after { background: var(--ardoise); }
+html[data-theme="dark"] .lang-btn { color: #c3cddb; }
+html[data-theme="dark"] .lang-btn:hover, html[data-theme="dark"] .lang-btn[aria-expanded="true"] { background: var(--surface-2); }
+html[data-theme="dark"] .lang-menu { background: var(--raised); border-color: var(--border); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+html[data-theme="dark"] .lang-menu a:hover, html[data-theme="dark"] .lang-menu a:focus-visible { background: var(--surface-2); }
+html[data-theme="dark"] :is(.header-search, .mobile-menu) { background: var(--page); }
+html[data-theme="dark"] .searchbox { background: var(--surface-2); }
+html[data-theme="dark"] .searchbox:focus-within { background: var(--surface-2); }
+html[data-theme="dark"] .searchbox input::placeholder { color: #7d8a9e; }
+html[data-theme="dark"] .lang-list a[aria-current="true"] { color: var(--fg-strong); }
+html[data-theme="dark"] .site-header.is-home { background: rgb(var(--page-rgb) / .7); border-bottom-color: var(--hairline); box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 14px 34px -20px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .site-header.is-tucked:focus-within { box-shadow: 0 14px 34px -20px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .site-header.is-transparent { background: linear-gradient(180deg, rgba(6, 10, 18, .55), rgba(6, 10, 18, 0)); border-bottom-color: transparent; }
+
+/* ---------- En-tetes de rubrique : un halo ardoise qui descend du haut, jamais un bloc plat ---------- */
+html[data-theme="dark"] :is(.page-hero, .shows-head, .sk-hero, .ev-hero) {
+  background: radial-gradient(70% 120% at 12% -10%, var(--glow), transparent 62%), radial-gradient(50% 90% at 100% 0%, rgb(var(--glow-rgb) / .08), transparent 70%), var(--page);
+  border-bottom-color: var(--hairline);
+}
+html[data-theme="dark"] .ph-about { background: radial-gradient(60% 110% at 0% 0%, var(--glow), transparent 65%), var(--page); }
+/* Enseignements et Bible Stories : la chaleur du sable dans le halo */
+html[data-theme="dark"] :is(.ph-teachings, .ph-stories) { background: radial-gradient(70% 120% at 12% -10%, rgba(214, 189, 142, .12), transparent 62%), radial-gradient(50% 90% at 100% 0%, rgb(var(--glow-rgb) / .08), transparent 70%), var(--page); border-bottom: 1px solid var(--hairline); }
+html[data-theme="dark"] .ph-stories .eyebrow { color: var(--sand); }
+html[data-theme="dark"] :is(.ph-stories, .ph-teachings) .format-nav a[aria-current="page"]::after { background: var(--sand); }
+/* Podcasts : bleu profond, onde lumineuse */
+html[data-theme="dark"] .ph-podcasts { background: radial-gradient(80% 140% at 85% 120%, rgba(120, 160, 220, .32), transparent 60%), linear-gradient(160deg, var(--pod-a) 0%, var(--pod-b) 100%); }
+html[data-theme="dark"] .ph-support { background: radial-gradient(70% 130% at 85% 0%, rgb(var(--glow-rgb) / .26), transparent 60%), radial-gradient(60% 120% at 0% 100%, rgba(214, 189, 142, .07), transparent 70%), var(--page); }
+html[data-theme="dark"] .shows-tabs { background: var(--raised); border-color: var(--hairline); }
+html[data-theme="dark"] .shows-tabs button { color: #b3bfd0; }
+html[data-theme="dark"] .shows-tabs button:hover { background: var(--surface-2); }
+html[data-theme="dark"] .shows-index { background: var(--page); }
+html[data-theme="dark"] :is(.format-icon, .avatar, .gt-icon, .state-icon.ok) { background: var(--ardoise-soft); color: var(--ardoise-strong); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / .12); }
+
+/* ---------- Sections : la page reste une seule nuit ; les bandes alternees ne sont qu'une lueur et un filet ---------- */
+html[data-theme="dark"] :is(.block.alt, .block.dark, .support-band.dark, .stories-band, .home-row.dark) {
+  background: linear-gradient(180deg, rgb(var(--glow-rgb) / .045) 0%, rgb(var(--glow-rgb) / 0) 42%), var(--page);
+  border-top: 1px solid var(--hairline);
+}
+html[data-theme="dark"] :is(.block.dark, .support-band.dark) { --muted: var(--muted-c); --border: var(--line); --surface: var(--raised); --surface-2: var(--field); --text: var(--text-c); }
+html[data-theme="dark"] .mission { border-top-color: var(--hairline); }
+html[data-theme="dark"] .ev-promo { background: linear-gradient(180deg, rgb(var(--glow-rgb) / .045) 0%, rgb(var(--glow-rgb) / 0) 42%), var(--page); border-top-color: var(--hairline); }
+
+/* ---------- Cartes et panneaux : releves d'un cran, liseré de lumiere, filet discret ---------- */
+html[data-theme="dark"] :is(.panel, .series-card, .form-card, .give, .poster, .ep, .ev-row, .ev-feature, .ev-side-card, .gp-accounts li) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .025), rgba(255, 255, 255, 0) 40%), var(--raised);
+  border-color: var(--hairline); box-shadow: var(--edge), 0 12px 32px -18px rgba(0, 0, 0, .7);
+}
+html[data-theme="dark"] :is(.ev-row:hover, .poster:hover) { border-color: rgb(var(--accent-rgb) / .28); box-shadow: var(--edge), 0 18px 40px -16px rgba(0, 0, 0, .8), 0 0 0 1px rgb(var(--accent-rgb) / .08); }
+html[data-theme="dark"] .give-tabs { background: rgba(0, 0, 0, .14); border-color: var(--hairline); }
+html[data-theme="dark"] .give-tabs button { border-color: var(--hairline); }
+html[data-theme="dark"] .give-tabs button[aria-selected="true"] { background: var(--raised); }
+html[data-theme="dark"] .gp-copy { background: var(--surface-2); }
+/* Panneaux d'accent : halo ardoise en coin, comme une lumiere de plateau */
+html[data-theme="dark"] :is(.support-panel, .trust, .founder-card) {
+  background: radial-gradient(120% 120% at 100% 0%, rgb(var(--glow-rgb) / .3), transparent 55%), linear-gradient(180deg, var(--panel-a), var(--panel-b));
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / .12), inset 0 1px 0 rgba(255, 255, 255, .06), 0 24px 60px -30px rgba(0, 0, 0, .9);
+}
+html[data-theme="dark"] .cta-row { background: radial-gradient(60% 160% at 100% 50%, rgb(var(--glow-rgb) / .2), transparent 60%), var(--page); border-top: 1px solid var(--hairline); }
+html[data-theme="dark"] .card-media { box-shadow: 0 0 0 1px rgba(255, 255, 255, .05); }
+html[data-theme="dark"] .card:hover .card-media, html[data-theme="dark"] .card:focus-visible .card-media { box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / .22), 0 18px 40px -12px rgba(0, 0, 0, .75); }
+html[data-theme="dark"] .ep.is-current { box-shadow: inset 3px 0 0 var(--ardoise), var(--edge); }
+html[data-theme="dark"] .indep { background: var(--raised); box-shadow: inset 0 0 0 1px var(--hairline); }
+html[data-theme="dark"] :is(.mv, .why li) { border-top-color: rgb(var(--accent-rgb) / .35); }
+html[data-theme="dark"] .detail-facts dl { border-top-color: rgb(var(--accent-rgb) / .35); }
+html[data-theme="dark"] .featured { background: radial-gradient(60% 120% at 80% 50%, rgb(var(--glow-rgb) / .12), transparent 65%), var(--page); }
+
+/* Cartons des videos sans miniature : les teintes claires (papier, brume) passent en version nuit */
+html[data-theme="dark"] .tone-2 { --t1: #23221f; --t2: #d6bd8e; --t3: #f1ece2; }
+html[data-theme="dark"] .tone-4 { --t1: #22262e; --t2: #a9c1e4; --t3: #eef3fa; }
+html[data-theme="dark"] .show-band.tone-2 .btn, html[data-theme="dark"] .show-band.tone-4 .btn { background: var(--t3); border-color: var(--t3); color: var(--t1); }
+
+/* Magazine « A voir aussi » : nuit ardoise, accents sable */
+html[data-theme="dark"] .mag { background: linear-gradient(180deg, rgba(214, 189, 142, .05) 0%, rgba(214, 189, 142, 0) 40%), var(--page); color: #eef2f8; border-top: 1px solid var(--hairline); }
+html[data-theme="dark"] .mag-k { color: var(--sand); }
+html[data-theme="dark"] .mag-desc { color: #a9b4c4; }
+html[data-theme="dark"] .mag-item { border-bottom-color: var(--hairline); }
+html[data-theme="dark"] .mag-item small { color: var(--muted); }
+html[data-theme="dark"] :is(.mag-media, .mag-thumb) { box-shadow: 0 0 0 1px rgba(255, 255, 255, .05); }
+
+/* Squelettes de chargement */
+html[data-theme="dark"] .skeleton { background: linear-gradient(90deg, var(--surface-2), var(--rule), var(--surface-2)); background-size: 200% 100%; }
+html[data-theme="dark"] :is(.sk, .sk-dark) { background: var(--raised); }
+html[data-theme="dark"] :is(.sk, .sk-dark)::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .05), transparent); }
+html[data-theme="dark"] .mag .thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before,
+html[data-theme="dark"] .block:not(.dark) .card .thumb:has(> img.yt:not(.is-loaded), > img.yt-max:not(.is-loaded))::before {
+  background-color: var(--raised); background-image: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .06) 50%, rgba(255, 255, 255, 0) 70%);
+}
+
+/* ---------- Pied de page : la nuit s'approfondit ---------- */
+html[data-theme="dark"] .site-footer { background: radial-gradient(50% 80% at 0% 0%, rgb(var(--glow-rgb) / .08), transparent 70%), linear-gradient(180deg, var(--page), var(--deep)); border-top-color: var(--hairline); }
+html[data-theme="dark"] .site-footer .bottom { border-top-color: var(--hairline); }
+html[data-theme="dark"] .site-footer a:hover { color: var(--fg-strong); }
+html[data-theme="dark"] .footer-social { color: var(--ardoise); }
+html[data-theme="dark"] .footer-social a:hover { background: var(--ardoise-soft); }
+
+/* ---------- Accueil : mur video ---------- */
+
+/* ---------- Evenements ---------- */
+html[data-theme="dark"] .ev-filter-bar { background: rgb(var(--page-rgb) / .82); border-bottom-color: var(--hairline); }
+html[data-theme="dark"] .ev-filters a:not([aria-current="page"]) { background: var(--surface-2); border-color: var(--hairline); }
+html[data-theme="dark"] .ev-float { background: rgb(var(--raised-rgb) / .94); border-color: rgb(var(--accent-rgb) / .14); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 24px 60px rgba(0, 0, 0, .6); }
+html[data-theme="dark"] .ev-row-go { background: var(--surface-2); }
+html[data-theme="dark"] .ev-cal-menu { background: var(--raised); border-color: var(--hairline); box-shadow: 0 22px 50px rgba(0, 0, 0, .6); }
+html[data-theme="dark"] .ev-hero-poster .ev-poster { box-shadow: 0 30px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .05); }
+html[data-theme="dark"] .ev-date { box-shadow: 0 0 0 1px var(--hairline); }
+
+/* ---------- Accueil : mur video ---------- */
+html[data-theme="dark"] .home-wall { background: radial-gradient(55% 420px at 18% 0%, rgb(var(--glow-rgb) / .26), transparent 75%), radial-gradient(40% 360px at 92% 8%, rgba(214, 189, 142, .07), transparent 75%), var(--page); color: var(--fg-strong); }
+html[data-theme="dark"] .wall-eyebrow i { box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .18), 0 0 12px rgb(var(--accent-rgb) / .6); }
+html[data-theme="dark"] .wall-chips a:not(.is-on) { background: rgba(255, 255, 255, .035); border-color: var(--hairline); color: #c3cddb; }
+html[data-theme="dark"] .wall-chips a:not(.is-on):hover { border-color: rgb(var(--accent-rgb) / .45); color: var(--fg-strong); }
+
+/* Scene du lecteur : le lecteur flotte dans un halo, sans bloc plus clair derriere */
+html[data-theme="dark"] .detail-stage.dark { background: radial-gradient(70% 90% at 50% 35%, rgb(var(--glow-rgb) / .16), transparent 70%), var(--page); border-bottom: 1px solid var(--hairline); }
+html[data-theme="dark"] .detail-stage .player { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 90px -20px rgba(0, 0, 0, .85); }
+html[data-theme="dark"] .home-wall .tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 24px 50px -24px rgba(0, 0, 0, .9); }
+html[data-theme="dark"] .home-wall .tile:hover { box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / .25), 0 30px 60px -22px rgba(0, 0, 0, .95); }
