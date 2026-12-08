@@ -17,7 +17,8 @@
     "scrollRight": "Scroll right",
     "breadcrumb": "Breadcrumb",
     "pagination": "Pagination",
-    "close": "Close"
+    "close": "Close",
+    "darkMode": "Dark mode"
   },
   "nav": {
     "home": "Home",

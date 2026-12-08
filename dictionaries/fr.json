@@ -17,7 +17,8 @@
     "scrollRight": "Faire défiler vers la droite",
     "breadcrumb": "Fil d'Ariane",
     "pagination": "Pagination",
-    "close": "Fermer"
+    "close": "Fermer",
+    "darkMode": "Mode sombre"
   },
   "nav": {
     "home": "Accueil",
