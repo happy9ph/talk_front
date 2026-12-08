@@ -35,18 +35,10 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   }, [overlay]);
   const transparent = overlay && !scrolled && !menuOpen && !searchOpen;
 
-  // Accueil : l'en-tete est range au-dessus de l'ecran tant que le mur video occupe le haut de page,
-  // puis glisse en verre depoli des que l'on defile (et se range a nouveau tout en haut).
-  // Il reste dans le DOM et focalisable : la navigation clavier le fait apparaitre (:focus-within en CSS).
+  // Accueil : l'en-tete reste range au-dessus de l'ecran tant que l'on n'a pas clique sur le bouton menu du hero
+  // (choix de hap : pas d'apparition au defilement). Il reste dans le DOM et focalisable : la navigation clavier
+  // le fait apparaitre (:focus-within en CSS).
   const home = pathname === `/${lang}` || pathname === `/${lang}/`;
-  const [past, setPast] = useState(false);
-  useEffect(() => {
-    if (!home) return;
-    const onScroll = () => setPast(window.scrollY > Math.min(120, window.innerHeight * 0.12));
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [home]);
   // Le bouton menu du hero (VideoWall) peut aussi la faire descendre sans defiler : evenement "ttt:nav".
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -62,7 +54,7 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   }, [home]);
   useEffect(() => { setShown(false); }, [pathname]);
   useEffect(() => { window.dispatchEvent(new CustomEvent("ttt:nav-state", { detail: shown })); }, [shown]);
-  const tucked = home && !past && !shown && !menuOpen && !searchOpen;
+  const tucked = home && !shown && !menuOpen && !searchOpen;
 
   useEffect(() => {
     if (!searchOpen) return;
