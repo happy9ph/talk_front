@@ -8,20 +8,21 @@ import { tidyClipTitle } from "@/lib/utils/clips";
 import "./wall.css";
 
 export type WallTile = { key: string; title: string; kicker: string; sub: string; tone: number; youtubeId: string; playlistId?: string; href: string };
-/** Prochain rendez-vous, deja mis en forme cote serveur (pas de date relative recalculee au navigateur). */
-export type WallEvent = { title: string; summary: string; href: string; day: string; month: string; when: string; live?: string };
+/** Rendez-vous de l'agenda, deja mis en forme cote serveur (pas de date relative recalculee au navigateur). */
+export type WallEvent = { title: string; summary: string; href: string; day: string; month: string; time: string };
 type PlayerLabels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string };
+type Links = { about: string; support: string; search: string; events: string; shows: string };
 type Labels = {
-  region: string; intro: string; newEp: string; play: string; all: string; allText: string; shows: string; library: string; close: string;
-  watch: string; more: string; explore: string; langs: string; next: string; church: string; player: PlayerLabels;
+  region: string; intro: string; play: string; all: string; allText: string; shows: string; showsText: string; library: string; close: string;
+  watch: string; more: string; explore: string; langs: string; agenda: string; church: string;
+  about: string; support: string; search: string; events: string; player: PlayerLabels;
 };
 
-// Accueil : "tableau de widgets" sur fond photo.
-// L'episode a la une occupe tout le fond ; le slogan est centre en haut ; dessous, des cartes en verre
-// (regarder, emissions, prochain rendez-vous, message de bienvenue, bibliotheque, chiffres) apparaissent
-// une a une a l'arrivee, et leur contenu (lignes, bulles, avatars) se pose ensuite. Tout est coupe en mouvement reduit.
-export default function VideoWall({ tiles, chips, allHref, showsHref, next, slogan, labels }: {
-  tiles: WallTile[]; chips: { href: string; label: string }[]; allHref: string; showsHref: string; next?: WallEvent; slogan: [string, string]; labels: Labels;
+// Accueil : "tableau de widgets", calque sur la reference choisie par hap (barre d'icones rondes, titre centre,
+// six cartes anthracite aux coins tres arrondis) sur un fond clair en degrade. Les cartes apparaissent une a une,
+// puis leur contenu se pose (lignes, bulles, avatars). Tout est coupe en mouvement reduit.
+export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan, labels }: {
+  tiles: WallTile[]; agenda: WallEvent[]; chips: { href: string; label: string }[]; links: Links; allHref: string; slogan: [string, string]; labels: Labels;
 }) {
   const [open, setOpen] = useState<WallTile | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
@@ -39,7 +40,7 @@ export default function VideoWall({ tiles, chips, allHref, showsHref, next, slog
 
   const lead = tiles[0];
   if (!lead) return null;
-  const others = tiles.slice(1, 3);
+  const pair = tiles.slice(1, 3);
   const play = (t: WallTile) => (e: React.MouseEvent<HTMLElement>) => { last.current = e.currentTarget; setOpen(t); };
   const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
@@ -49,82 +50,87 @@ export default function VideoWall({ tiles, chips, allHref, showsHref, next, slog
         <span className="wb-bg" aria-hidden="true" />
 
         <div className="container wb-inner">
-          <header className="wb-head">
-            <p className="wb-eyebrow">Talk The Talk</p>
-            <p className="wb-slogan" lang="en" aria-hidden="true"><span>{slogan[0]}</span> <em>{slogan[1]}</em></p>
-            <p className="wb-church">{labels.church}</p>
-          </header>
+          {/* Barre du haut : pastilles rondes a gauche et a droite, titre au centre */}
+          <div className="wb-bar">
+            <span className="wb-side">
+              <Link href={links.about} className="wb-round wb-me" aria-label={labels.about}>TT</Link>
+              <Link href={links.support} className="wb-round" aria-label={labels.support}><Icon name="heart" size={17} /></Link>
+            </span>
+            <header className="wb-head">
+              <p className="wb-slogan" lang="en" aria-hidden="true"><span>{slogan[0]}</span> <em>{slogan[1]}</em></p>
+              <p className="wb-church">{labels.church}</p>
+            </header>
+            <span className="wb-side is-end">
+              <Link href={links.search} className="wb-round" aria-label={labels.search}><Icon name="search" size={17} /></Link>
+              <Link href={links.events} className="wb-round" aria-label={labels.events}><Icon name="calendar" size={17} /></Link>
+            </span>
+          </div>
 
           <div className="wb-grid">
-            {/* 1. Regarder l'episode a la une */}
+            {/* 1. Regarder : zone givree, sans cadre (comme "Start stream") */}
             <button type="button" className="w w-watch" style={d(0)} onClick={play(lead)}>
               <span className="ww-bg" aria-hidden="true"><span className="thumb"><YtImage id={lead.youtubeId} priority /></span></span>
-              <span className="w-new">{labels.newEp}</span>
-              <span className="ww-ic" aria-hidden="true"><Icon name="play" size={22} /></span>
+              <span className="ww-ic" aria-hidden="true"><Icon name="video" size={24} /></span>
               <span className="ww-t">{labels.watch}</span>
               <span className="ww-s">{tidyClipTitle(lead.sub, lead.title)}</span>
             </button>
 
-            {/* 2. Les emissions, presentees comme une liste de conversations */}
-            <section className="w w-shows" style={d(1)} aria-label={labels.shows}>
-              <div className="w-top"><h2 className="w-h">{labels.shows}</h2><Link href={showsHref} className="w-ico" aria-label={labels.shows}><Icon name="arrowRight" size={16} /></Link></div>
-              <ul className="ws-list">
-                {tiles.slice(0, 3).map((t, k) => (
-                  <li key={t.key} style={{ "--i": k } as React.CSSProperties}>
-                    <button type="button" className="ws-row" onClick={play(t)} aria-label={`${labels.play} : ${t.sub}`}>
-                      <span className="ws-av"><span className="thumb"><YtImage id={t.youtubeId} /></span></span>
-                      <span className="ws-txt"><span className="ws-t">{t.title}</span><span className="ws-s">{t.kicker}</span></span>
-                      <span className="ws-go" aria-hidden="true"><Icon name="play" size={11} /></span>
-                    </button>
+            {/* 2. Agenda, presente comme une liste de conversations (heure a droite, "Plus" en bas) */}
+            <section className="w w-list" style={d(1)} aria-label={labels.agenda}>
+              <div className="w-top"><h2 className="w-h">{labels.agenda}</h2><Link href={links.events} className="w-plus" aria-label={labels.events}>+</Link></div>
+              <ul className="wl-rows">
+                {agenda.slice(0, 2).map((e, k) => (
+                  <li key={e.href} style={{ "--i": k } as React.CSSProperties}>
+                    <Link href={e.href} className="wl-row">
+                      <span className="wl-av" aria-hidden="true"><b>{e.day}</b>{e.month}</span>
+                      <span className="wl-txt"><span className="wl-t">{e.title}</span><span className="wl-s">{e.summary}</span></span>
+                      <span className="wl-time">{e.time}</span>
+                    </Link>
                   </li>
                 ))}
               </ul>
-              <Link href={showsHref} className="ws-more">{labels.more}</Link>
+              <Link href={links.events} className="w-more">{labels.more}</Link>
             </section>
 
-            {/* 3. Prochain rendez-vous */}
-            <Link href={next?.href ?? allHref} className="w w-next" style={d(2)}>
-              <span className="w-top"><span className="w-h">{next ? labels.next : labels.all}</span><span className="w-ico" aria-hidden="true"><Icon name="chevronRight" size={16} /></span></span>
-              {next ? (
-                <>
-                  <span className="wn-t">{next.title}</span>
-                  <span className="wn-s">{next.when}</span>
-                  <span className="wn-sum">{next.summary}</span>
-                  <span className="wn-foot">
-                    <span className="wn-date" aria-hidden="true"><b>{next.day}</b>{next.month}</span>
-                    {next.live && <span className="wn-live"><i aria-hidden="true" />{next.live}</span>}
-                  </span>
-                </>
-              ) : <span className="wn-s">{labels.allText}</span>}
+            {/* 3. Emissions : texte + avatars empiles (comme "Near you") */}
+            <Link href={links.shows} className="w w-near" style={d(2)}>
+              <span className="w-top"><span className="w-h">{labels.shows}</span><span className="w-chev" aria-hidden="true"><Icon name="chevronRight" size={18} /></span></span>
+              <span className="wn-s">{labels.showsText}</span>
+              <span className="wn-stack">
+                {tiles.slice(0, 3).map((t) => <span key={t.key} className="wn-av"><span className="thumb"><YtImage id={t.youtubeId} /></span></span>)}
+                <span className="wn-av wn-count">{tiles.length}+</span>
+              </span>
             </Link>
 
-            {/* 4. Message de bienvenue : les bulles arrivent l'une apres l'autre */}
+            {/* 4. Message de bienvenue en bulles (comme la carte de conversation) */}
             <section className="w w-chat" style={d(3)} aria-label="Talk The Talk">
               <div className="w-top">
                 <span className="wc-who"><span className="wc-av" aria-hidden="true">TT</span><span className="w-h">Talk The Talk</span></span>
                 <span className="wc-dots" aria-hidden="true">•••</span>
               </div>
               <p className="wc-b b1" lang="en">{slogan[0]} {slogan[1]}</p>
-              <p className="wc-b b2">{labels.intro}</p>
-              <p className="wc-b b3"><span className="wc-typing" aria-hidden="true"><i /><i /><i /></span><span className="wc-msg">{labels.allText}</span></p>
+              <p className="wc-b b2"><span className="wc-typing" aria-hidden="true"><i /><i /><i /></span><span className="wc-msg">{labels.intro}</span></p>
             </section>
 
-            {/* 5. Bibliotheque : deux images cote a cote */}
-            <Link href={allHref} className="w w-lib" style={d(4)}>
-              <span className="w-h wl-h">{labels.all}</span>
-              <span className="wl-pics">
-                {others.map((t) => <span key={t.key} className="wl-pic"><span className="thumb"><YtImage id={t.youtubeId} /></span></span>)}
+            {/* 5. Deux photos cote a cote (comme "It's a match!") */}
+            <div className="w w-pair" style={d(4)}>
+              <Link href={allHref} className="w-h wp-h">{labels.all}</Link>
+              <span className="wp-pics">
+                {pair.map((t) => (
+                  <button key={t.key} type="button" className="wp-pic" onClick={play(t)} aria-label={`${labels.play} : ${t.sub}`}>
+                    <span className="thumb"><YtImage id={t.youtubeId} /></span>
+                  </button>
+                ))}
               </span>
-              <span className="wl-go" aria-hidden="true"><Icon name="arrowRight" size={16} /></span>
-            </Link>
+            </div>
 
-            {/* 6. En chiffres (donnees reelles : nombre d'emissions et de langues) */}
+            {/* 6. Chiffres reels, en pastilles rondes (comme "Last stream") */}
             <section className="w w-stats" style={d(5)} aria-label={labels.library}>
               <h2 className="w-h">{labels.library}</h2>
-              <p className="wst-s">Talk The Talk</p>
+              <p className="wst-s">{labels.allText}</p>
               <div className="wst-row">
-                <span className="wst"><span className="wst-ic" aria-hidden="true"><Icon name="video" size={18} /></span><b>{tiles.length}</b><small>{labels.shows}</small></span>
-                <span className="wst"><span className="wst-ic" aria-hidden="true"><Icon name="globe" size={18} /></span><b>4</b><small>{labels.langs}</small></span>
+                <span className="wst"><Icon name="video" size={18} /><b>{tiles.length}</b><span className="sr-only">{labels.shows}</span></span>
+                <span className="wst"><Icon name="globe" size={18} /><b>4</b><span className="sr-only">{labels.langs}</span></span>
               </div>
             </section>
           </div>
