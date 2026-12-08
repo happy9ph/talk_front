@@ -194,12 +194,9 @@ html[data-theme="dark"] .ev-date { box-shadow: 0 0 0 1px var(--hairline); }
 
 /* ---------- Accueil : mur video ---------- */
 html[data-theme="dark"] .home-wall { background: radial-gradient(55% 420px at 18% 0%, rgb(var(--glow-rgb) / .26), transparent 75%), radial-gradient(40% 360px at 92% 8%, rgba(214, 189, 142, .07), transparent 75%), var(--page); color: var(--fg-strong); }
-html[data-theme="dark"] .wall-eyebrow i { box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .18), 0 0 12px rgb(var(--accent-rgb) / .6); }
-html[data-theme="dark"] .wall-chips a:not(.is-on) { background: rgba(255, 255, 255, .035); border-color: var(--hairline); color: #c3cddb; }
-html[data-theme="dark"] .wall-chips a:not(.is-on):hover { border-color: rgb(var(--accent-rgb) / .45); color: var(--fg-strong); }
+html[data-theme="dark"] .wb-chips a:not(.is-on) { background: rgba(255, 255, 255, .035); border-color: var(--hairline); color: #c3cddb; }
+html[data-theme="dark"] .wb-chips a:not(.is-on):hover { border-color: rgb(var(--accent-rgb) / .45); color: var(--fg-strong); }
 
 /* Scene du lecteur : le lecteur flotte dans un halo, sans bloc plus clair derriere */
 html[data-theme="dark"] .detail-stage.dark { background: radial-gradient(70% 90% at 50% 35%, rgb(var(--glow-rgb) / .16), transparent 70%), var(--page); border-bottom: 1px solid var(--hairline); }
 html[data-theme="dark"] .detail-stage .player { box-shadow: 0 0 0 1px rgba(255, 255, 255, .06), 0 40px 90px -20px rgba(0, 0, 0, .85); }
-html[data-theme="dark"] .home-wall .tile { box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 24px 50px -24px rgba(0, 0, 0, .9); }
-html[data-theme="dark"] .home-wall .tile:hover { box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / .25), 0 30px 60px -22px rgba(0, 0, 0, .95); }

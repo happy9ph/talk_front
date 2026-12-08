@@ -1209,19 +1209,7 @@ html.motion main .ph-aside { animation-delay: .15s; }
 .route-bar.run.done { transform: scaleX(1); opacity: 0; transition: transform .25s var(--ease-out), opacity .3s ease .2s; }
 
 /* ---------- Accueil : entree du mur video ---------- */
-.wall-slogan span, .wall-slogan em { display: block; animation: line-up 1s var(--ease-out) backwards; }
-.wall-slogan em { animation-delay: .12s; }
 @keyframes line-up { from { opacity: .01; transform: translate3d(0, 38%, 0); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-20% -10% -25% -10%); } }
-.wall-intro { animation: fade-up .8s var(--ease-out) .35s backwards; }
-.wall > .tile { animation: tile-in .9s var(--ease-out) backwards; }
-.wall > .tile:nth-child(1) { animation-delay: .2s; } .wall > .tile:nth-child(2) { animation-delay: .3s; }
-.wall > .tile:nth-child(3) { animation-delay: .38s; } .wall > .tile:nth-child(4) { animation-delay: .46s; } .wall > .tile:nth-child(5) { animation-delay: .54s; }
-.wall > .tile .tile-hit .thumb { animation: settle 1.6s var(--ease-out) backwards; }
-.wall > .tile:nth-child(1) .tile-hit .thumb { animation-delay: .2s; } .wall > .tile:nth-child(2) .tile-hit .thumb { animation-delay: .3s; }
-.wall > .tile:nth-child(3) .tile-hit .thumb { animation-delay: .38s; } .wall > .tile:nth-child(4) .tile-hit .thumb { animation-delay: .46s; }
-.wall-chips a { animation: fade-up .6s var(--ease-out) backwards; }
-.wall-chips a:nth-child(1) { animation-delay: .6s; } .wall-chips a:nth-child(2) { animation-delay: .65s; } .wall-chips a:nth-child(3) { animation-delay: .7s; }
-.wall-chips a:nth-child(4) { animation-delay: .75s; } .wall-chips a:nth-child(5) { animation-delay: .8s; } .wall-chips a:nth-child(6) { animation-delay: .85s; }
 @keyframes tile-in { from { opacity: .01; transform: translate3d(0, 28px, 0) scale(.98); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { transform: scale(1.12); } to { transform: none; } }
 @keyframes fade-up { from { opacity: .01; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
@@ -1341,7 +1329,6 @@ html.motion main .section-heading.is-in p { animation: rv-in .8s var(--ease-out)
 /* Parallaxe legere (navigateurs qui gerent les animations liees au defilement ; ailleurs, rien ne bouge). */
 @supports (animation-timeline: view()) {
   html.motion .show-banner.has-backdrop .sbn-cover img { animation: parallax-down linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-  html.motion .home-wall .tile-lead .tile-hit .thumb img { animation: parallax-soft linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   html.motion .mission .slogan { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
 }
 @keyframes parallax-down { from { transform: scale(1.12); } to { transform: translate3d(0, 10%, 0) scale(1.12); } }
@@ -1384,7 +1371,6 @@ html.motion main .section-heading.is-in p { animation: rv-in .8s var(--ease-out)
 .site-header.is-tucked:focus-within { transform: none; opacity: 1; pointer-events: auto; box-shadow: 0 14px 34px -22px rgba(15, 23, 36, .45); }
 .site-header.is-tucked:focus-within .bar > * { opacity: 1; transform: none; }
 /* Sans en-tete au-dessus, le mur video respire depuis le haut de l'ecran. */
-.site-header.is-home ~ main .wall-wrap { padding-top: clamp(36px, 5vw, 64px); }
 @media (prefers-reduced-motion: reduce) {
   /* Pas de glissement : simple fondu court (la regle globale coupe les transitions, on la rouvre pour l'opacite). */
   .site-header.is-home, .site-header.is-tucked { transform: none; }
