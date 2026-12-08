@@ -8,32 +8,32 @@
    ===================================================================== */
 html[data-theme="dark"] {
   color-scheme: dark;
-  /* Direction « bleu ardoise franc » : la page elle-meme est bleu ardoise (pas une nuit noire bleutee),
-     trois paliers de bleu (page, cartes, champs), titres blancs purs, halos ardoise lumineux. */
-  --page: #0e1a2e;  --page-rgb: 14 26 46;
-  --deep: #0a1322;
+  /* Direction « graphite + ardoise » (choix de hap, 8 dec.) : des neutres anthracite sans teinte,
+     l'ardoise reservee aux accents (boutons, liens, halos, etats actifs). */
+  --page: #111214;  --page-rgb: 17 18 20;
+  --deep: #0b0c0d;
   --surface: var(--page);
-  --bg: #122039;  --wash: #122039;
-  --raised: #162843;  --raised-rgb: 22 40 67;
-  --surface-2: #1d3152;  --field: #1d3152;
-  --panel-a: #20375c;  --panel-b: #172a47;
-  --pod-a: #24426f;  --pod-b: #13243f;
-  --glow-rgb: 120 160 220;      /* ardoise lumineuse des halos */
-  --accent-rgb: 170 198 238;
-  --glow: rgb(var(--glow-rgb) / .26);
-  --hairline: rgb(170 198 238 / .12);
+  --bg: #16171a;  --wash: #16171a;
+  --raised: #1b1d21;  --raised-rgb: 27 29 33;
+  --surface-2: #232529;  --field: #232529;
+  --panel-a: #1f2530;  --panel-b: #191b20;
+  --pod-a: #26324a;  --pod-b: #15181e;
+  --glow-rgb: 90 120 170;       /* ardoise des halos */
+  --accent-rgb: 200 210 225;
+  --glow: rgb(var(--glow-rgb) / .22);
+  --hairline: rgb(255 255 255 / .08);
   --edge: inset 0 1px 0 rgb(255 255 255 / .04);
-  /* Texte : contraste eleve */
-  --text: #d9e3f1;  --text-c: #d9e3f1;
+  /* Texte */
+  --text: #e3e4e7;  --text-c: #e3e4e7;
   --fg-strong: #ffffff;
-  --on-ink: #0e1a2e;
-  --muted: #93a6c2;  --muted-c: #93a6c2;
+  --on-ink: #111214;
+  --muted: #9a9ca3;  --muted-c: #9a9ca3;
   /* Lignes */
-  --line: #1c2d4a;  --border: #223657;  --rule: #2c4268;
-  /* Marque */
-  --ardoise: #a8c4ee;  --ardoise-strong: #c8daf5;  --ardoise-soft: rgb(var(--glow-rgb) / .16);  --ardoise-light: #a6c2ec;
+  --line: #222428;  --border: #2a2d32;  --rule: #34373d;
+  /* Marque : l'ardoise, seule couleur */
+  --ardoise: #9ab8e6;  --ardoise-strong: #bcd0ef;  --ardoise-soft: rgb(var(--glow-rgb) / .18);  --ardoise-light: #a9c3ea;
   --btn: #4b72b0;  --btn-hover: #5780bf;   /* texte blanc >= 4,6:1 */
-  --night: #182b48;  --night-2: #1b2f4e;  --night-3: #213759;  --dark-border: #2c4268;
+  --night: #1d2028;  --night-2: #202329;  --night-3: #282b31;  --dark-border: #34373d;
   --paper: var(--bg);  --sand: #d8bf90;
   --warn-bg: rgba(214, 170, 82, .1); --warn-text: #ecd29c;
   --danger: #f28b82;
@@ -153,8 +153,8 @@ html[data-theme="dark"] .detail-facts dl { border-top-color: rgb(var(--accent-rg
 html[data-theme="dark"] .featured { background: radial-gradient(60% 120% at 80% 50%, rgb(var(--glow-rgb) / .12), transparent 65%), var(--page); }
 
 /* Cartons des videos sans miniature : les teintes claires (papier, brume) passent en version nuit */
-html[data-theme="dark"] .tone-2 { --t1: #1b2230; --t2: #d6bd8e; --t3: #f1ece2; }
-html[data-theme="dark"] .tone-4 { --t1: #1a2840; --t2: #a9c1e4; --t3: #eef3fa; }
+html[data-theme="dark"] .tone-2 { --t1: #23221f; --t2: #d6bd8e; --t3: #f1ece2; }
+html[data-theme="dark"] .tone-4 { --t1: #22262e; --t2: #a9c1e4; --t3: #eef3fa; }
 html[data-theme="dark"] .show-band.tone-2 .btn, html[data-theme="dark"] .show-band.tone-4 .btn { background: var(--t3); border-color: var(--t3); color: var(--t1); }
 
 /* Magazine « A voir aussi » : nuit ardoise, accents sable */
