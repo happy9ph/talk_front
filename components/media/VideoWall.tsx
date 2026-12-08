@@ -15,7 +15,7 @@ type Links = { about: string; support: string; search: string; events: string; s
 type Labels = {
   region: string; intro: string; play: string; all: string; allText: string; shows: string; showsText: string; library: string; close: string;
   watch: string; more: string; explore: string; langs: string; agenda: string; church: string;
-  about: string; support: string; search: string; events: string; player: PlayerLabels;
+  about: string; support: string; search: string; events: string; menu: string; closeMenu: string; player: PlayerLabels;
 };
 
 // Accueil : "tableau de widgets", calque sur la reference choisie par hap (barre d'icones rondes, titre centre,
@@ -25,6 +25,13 @@ export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan
   tiles: WallTile[]; agenda: WallEvent[]; chips: { href: string; label: string }[]; links: Links; allHref: string; slogan: [string, string]; labels: Labels;
 }) {
   const [open, setOpen] = useState<WallTile | null>(null);
+  // Bouton menu : fait descendre la barre de navigation (rangee en haut de l'accueil) ; l'en-tete renvoie son etat.
+  const [navShown, setNavShown] = useState(false);
+  useEffect(() => {
+    const onState = (e: Event) => setNavShown(Boolean((e as CustomEvent<boolean>).detail));
+    window.addEventListener("ttt:nav-state", onState);
+    return () => window.removeEventListener("ttt:nav-state", onState);
+  }, []);
   const dialog = useRef<HTMLDivElement>(null);
   const last = useRef<HTMLElement | null>(null);
 
@@ -45,7 +52,7 @@ export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan
   const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
   return (
-    <div className="wb" role="region" aria-label={labels.region}>
+    <div className={`wb${navShown ? " nav-on" : ""}`} role="region" aria-label={labels.region}>
       <div className="wb-stage">
         <span className="wb-bg" aria-hidden="true" />
 
@@ -54,7 +61,10 @@ export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan
           <div className="wb-bar">
             <span className="wb-side">
               <Link href={links.about} className="wb-round wb-me" aria-label={labels.about}>TT</Link>
-              <Link href={links.support} className="wb-round" aria-label={labels.support}><Icon name="heart" size={17} /></Link>
+              <button type="button" className={`wb-round wb-menu${navShown ? " is-on" : ""}`} aria-label={navShown ? labels.closeMenu : labels.menu} aria-expanded={navShown}
+                onClick={() => window.dispatchEvent(new CustomEvent("ttt:nav", { detail: !navShown }))}>
+                <Icon name={navShown ? "close" : "menu"} size={18} />
+              </button>
             </span>
             <header className="wb-head">
               <p className="wb-slogan" lang="en" aria-hidden="true"><span>{slogan[0]}</span> <em>{slogan[1]}</em></p>

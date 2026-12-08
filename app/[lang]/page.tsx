@@ -58,7 +58,7 @@ export default async function Home({ params }: LangParams) {
           links={{ about: `/${lang}/about`, support: `/${lang}/support`, search: `/${lang}/search`, events: `/${lang}/events`, shows: `/${lang}/shows` }}
           chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
             { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
-          labels={{ region: d.a11y.carousel, intro: h.wallIntro, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, showsText: d.shows.intro, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, more: d.nav.more, explore: h.wallExplore, langs: h.heroLangs, agenda: d.nav.events, church: `Viens et Vois Church · ${CHURCH_CITY}`, about: d.nav.about, support: d.nav.support, search: d.nav.search, events: d.nav.events, player: playerLabels }} />
+          labels={{ region: d.a11y.carousel, intro: h.wallIntro, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, showsText: d.shows.intro, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, more: d.nav.more, explore: h.wallExplore, langs: h.heroLangs, agenda: d.nav.events, church: `Viens et Vois Church · ${CHURCH_CITY}`, about: d.nav.about, support: d.nav.support, search: d.nav.search, events: d.nav.events, menu: d.a11y.menu, closeMenu: d.a11y.closeMenu, player: playerLabels }} />
       </section>
 
       <ClipShelf clips={clips} lang={lang} d={d} />

@@ -47,7 +47,22 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [home]);
-  const tucked = home && !past && !menuOpen && !searchOpen;
+  // Le bouton menu du hero (VideoWall) peut aussi la faire descendre sans defiler : evenement "ttt:nav".
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!home) return;
+    const onNav = (e: Event) => setShown(Boolean((e as CustomEvent<boolean>).detail));
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setShown(false); };
+    // Un clic ailleurs que dans l'en-tete (ou sur le bouton du hero) la range de nouveau.
+    const onDown = (e: PointerEvent) => { const t = e.target as Element | null; if (t && !t.closest(".site-header, .wb-menu")) setShown(false); };
+    window.addEventListener("ttt:nav", onNav);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("ttt:nav", onNav); document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
+  }, [home]);
+  useEffect(() => { setShown(false); }, [pathname]);
+  useEffect(() => { window.dispatchEvent(new CustomEvent("ttt:nav-state", { detail: shown })); }, [shown]);
+  const tucked = home && !past && !shown && !menuOpen && !searchOpen;
 
   useEffect(() => {
     if (!searchOpen) return;

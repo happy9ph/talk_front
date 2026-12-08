@@ -209,3 +209,11 @@ html[data-theme="dark"] .wb-me { box-shadow: 0 0 0 3px var(--page, #111214); }
   .wc-typing { display: none; }
   .w, .wb-round, .wp-pic .thumb, .ww-ic { transition: none; }
 }
+
+/* Bouton menu (fait descendre la navigation) */
+.wb-menu { border: 0; cursor: pointer; }
+.wb-menu.is-on { background: var(--ardoise); }
+/* Quand la navigation descend, le haut du hero glisse dessous pour que les pastilles restent visibles. */
+.wb .wb-inner { transition: padding-top .6s var(--ease-out); }
+.wb.nav-on .wb-inner { padding-top: calc(clamp(28px, 4vw, 44px) + 72px); }
+@media (prefers-reduced-motion: reduce) { .wb .wb-inner { transition: none; } }
