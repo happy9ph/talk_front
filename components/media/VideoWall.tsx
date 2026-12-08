@@ -13,7 +13,7 @@ export type WallEvent = { title: string; summary: string; href: string; day: str
 type PlayerLabels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string };
 type Labels = {
   region: string; intro: string; newEp: string; play: string; all: string; allText: string; shows: string; library: string; close: string;
-  watch: string; explore: string; langs: string; next: string; church: string; player: PlayerLabels;
+  watch: string; more: string; explore: string; langs: string; next: string; church: string; player: PlayerLabels;
 };
 
 // Accueil : "tableau de widgets" sur fond photo.
@@ -46,7 +46,7 @@ export default function VideoWall({ tiles, chips, allHref, showsHref, next, slog
   return (
     <div className="wb" role="region" aria-label={labels.region}>
       <div className="wb-stage">
-        <span className="wb-bg" aria-hidden="true"><span className="thumb"><YtImage id={lead.youtubeId} priority /></span></span>
+        <span className="wb-bg" aria-hidden="true" />
 
         <div className="container wb-inner">
           <header className="wb-head">
@@ -58,6 +58,7 @@ export default function VideoWall({ tiles, chips, allHref, showsHref, next, slog
           <div className="wb-grid">
             {/* 1. Regarder l'episode a la une */}
             <button type="button" className="w w-watch" style={d(0)} onClick={play(lead)}>
+              <span className="ww-bg" aria-hidden="true"><span className="thumb"><YtImage id={lead.youtubeId} priority /></span></span>
               <span className="w-new">{labels.newEp}</span>
               <span className="ww-ic" aria-hidden="true"><Icon name="play" size={22} /></span>
               <span className="ww-t">{labels.watch}</span>
@@ -78,6 +79,7 @@ export default function VideoWall({ tiles, chips, allHref, showsHref, next, slog
                   </li>
                 ))}
               </ul>
+              <Link href={showsHref} className="ws-more">{labels.more}</Link>
             </section>
 
             {/* 3. Prochain rendez-vous */}

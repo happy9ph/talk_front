@@ -1,35 +1,41 @@
-/* ===== Accueil : tableau de widgets sur fond photo (hero) =====
-   Fond : l'episode a la une, bord a bord, assombri. En haut, le slogan centre.
-   Dessous, six cartes en verre sombre aux coins tres arrondis, qui apparaissent une a une (--d = rang),
-   puis leur contenu se pose (lignes, bulles de message, pastilles). Le hero est un media : il reste sombre
-   dans les deux themes ; seules les rubriques en dessous suivent le theme (--raised / --fg-strong / --line). */
+/* ===== Accueil : tableau de widgets (hero), d'apres la reference choisie par hap =====
+   Fond : degrade clair "pro" (halos ardoise et sable, trame de points), graphite en mode sombre. Slogan centre en haut.
+   Dessous, six cartes gris anthracite aux coins tres arrondis, comme la reference, qui apparaissent une a une
+   (--d = rang), puis leur contenu se pose (lignes, bulles de message, pastilles). La carte "Regarder" montre
+   l'episode a la une floute derriere le bouton. */
 
 .home-wall { background: var(--surface, #fff); color: var(--fg-strong, var(--ink)); }
 .wb { position: relative; padding-bottom: clamp(24px, 3.4vw, 44px); }
 
-/* ---------- Scene ---------- */
-.wb-stage { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #0b0d12; }
-.wb-bg { position: absolute; inset: 0; z-index: -1; }
-.wb-bg .thumb { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; background: #0b0d12; animation: wb-zoom 18s var(--ease-out) both; }
-.wb-bg .thumb img.yt-max { inset: 0 0 auto 0; height: 118%; object-position: 50% 0; }
-.wb-bg .thumb img.yt { top: -18%; height: 156%; }
-@keyframes wb-zoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
-.wb-bg::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
+/* ---------- Scene : degrade clair (page claire), graphite en mode sombre ---------- */
+.wb-stage { position: relative; isolation: isolate; overflow: hidden; color: var(--fg-strong, var(--ink));
+  background: linear-gradient(180deg, #f7f9fc 0%, #edf2f8 55%, var(--surface, #fff) 100%); }
+.wb-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(9, 11, 16, .25), rgba(9, 11, 16, .7) 70%),
-    linear-gradient(to bottom, rgba(9, 11, 16, .55), rgba(9, 11, 16, .35) 35%, rgba(9, 11, 16, .8) 100%);
-}
+    radial-gradient(42% 55% at 12% 18%, rgba(70, 101, 143, .16), transparent 70%),
+    radial-gradient(38% 50% at 90% 12%, rgba(169, 191, 220, .38), transparent 70%),
+    radial-gradient(45% 50% at 78% 88%, rgba(200, 179, 138, .14), transparent 70%),
+    radial-gradient(40% 45% at 25% 92%, rgba(120, 150, 196, .14), transparent 70%); }
+/* Trame de points tres legere, estompee vers les bords. */
+.wb-bg::after { content: ""; position: absolute; inset: 0; opacity: .55;
+  background-image: radial-gradient(rgba(15, 23, 36, .09) 1px, transparent 1px); background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 80%); mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent 80%); }
+html[data-theme="dark"] .wb-stage { background: linear-gradient(180deg, #16181c 0%, #111214 70%, var(--page, #111214) 100%); }
+html[data-theme="dark"] .wb-bg { background:
+    radial-gradient(42% 55% at 12% 18%, rgb(90 120 170 / .22), transparent 70%),
+    radial-gradient(38% 50% at 90% 12%, rgb(90 120 170 / .16), transparent 70%),
+    radial-gradient(45% 50% at 78% 88%, rgba(214, 189, 142, .06), transparent 70%); }
+html[data-theme="dark"] .wb-bg::after { background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px); }
 
 .wb .wb-inner { position: relative; padding-top: clamp(84px, 11vh, 128px); padding-bottom: clamp(36px, 5vw, 64px); }
 
 /* En-tete centre (a la place de l'heure de la reference) */
 .wb-head { text-align: center; margin-bottom: clamp(26px, 3.6vw, 46px); }
-.wb-eyebrow { margin: 0 0 12px; font: 600 .74rem/1 var(--font-cond); letter-spacing: .24em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
-.wb-slogan { margin: 0; font-size: clamp(3rem, 7.4vw, 6.4rem); line-height: .9; text-shadow: 0 6px 40px rgba(0, 0, 0, .35); }
-.wb-slogan span { font: 700 1em/.9 var(--font-cond); text-transform: uppercase; letter-spacing: -.02em; color: #fff; }
-.wb-slogan em { font: italic 400 1.06em/.9 var(--font-serif); letter-spacing: -.02em; color: #b9cdea; }
-.wb-church { margin: 12px 0 0; font-size: .95rem; color: rgba(255, 255, 255, .72); }
+.wb-eyebrow { margin: 0 0 12px; font: 600 .74rem/1 var(--font-cond); letter-spacing: .24em; text-transform: uppercase; color: var(--ardoise); }
+.wb-slogan { margin: 0; font-size: clamp(3rem, 7.4vw, 6.4rem); line-height: .9; }
+.wb-slogan span { font: 700 1em/.9 var(--font-cond); text-transform: uppercase; letter-spacing: -.02em; color: var(--fg-strong, var(--ink)); }
+.wb-slogan em { font: italic 400 1.06em/.9 var(--font-serif); letter-spacing: -.02em; color: var(--ardoise); }
+.wb-church { margin: 12px 0 0; font-size: .95rem; color: var(--muted); }
 
 /* ---------- Grille de widgets ---------- */
 .wb-grid {
@@ -41,8 +47,8 @@
 
 .w {
   position: relative; display: flex; flex-direction: column; min-width: 0; padding: 20px; border-radius: 30px; color: #fff; text-align: left; font: inherit;
-  background: rgba(28, 30, 36, .62); border: 1px solid rgba(255, 255, 255, .1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 50px -30px rgba(0, 0, 0, .9);
+  background: rgba(40, 41, 45, .94); border: 1px solid rgba(255, 255, 255, .06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 2px 6px rgba(15, 23, 36, .08), 0 30px 60px -30px rgba(15, 23, 36, .55);
   -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4);
   transition: transform .35s var(--ease-out), background .3s, border-color .3s;
 }
@@ -50,10 +56,14 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
 .w-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .w-h { margin: 0; font: 600 1.15rem/1.2 var(--font-sans); letter-spacing: -.01em; color: #fff; }
 .w-ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: rgba(255, 255, 255, .08); transition: background .2s, transform .25s var(--ease-out); }
-.w :focus-visible, .w:focus-visible { outline: 3px solid #b9cdea; outline-offset: 3px; }
+.w :focus-visible { outline: 3px solid #b9cdea; outline-offset: 3px; }
+.w:focus-visible { outline: 3px solid var(--ardoise); outline-offset: 3px; }
 
 /* 1. Regarder */
-.w-watch { align-items: center; justify-content: center; gap: 10px; min-height: 220px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .1); text-align: center; }
+.w-watch { align-items: center; justify-content: center; gap: 10px; min-height: 220px; overflow: hidden; isolation: isolate; text-align: center; background: #1c1d21; }
+.ww-bg { position: absolute; inset: 0; z-index: -1; }
+.ww-bg .thumb { position: absolute; inset: -12%; height: auto; aspect-ratio: auto; filter: blur(14px) saturate(1.2) brightness(.62); transform: scale(1.05); }
+.ww-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20, 21, 25, .15), rgba(20, 21, 25, .55)); }
 .ww-ic { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: #0f1724; box-shadow: 0 0 0 10px rgba(255, 255, 255, .1); }
 .ww-ic svg { margin-left: 3px; }
 .ww-t { margin-top: 8px; font: 600 1.2rem/1.2 var(--font-sans); }
@@ -73,6 +83,9 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
 .ws-s { font-size: .82rem; color: rgba(255, 255, 255, .62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ws-go { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .1); }
 .ws-go svg { margin-left: 2px; }
+
+.ws-more { align-self: center; margin-top: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #fff; font-size: .84rem; font-weight: 600; transition: background .2s; }
+.ws-more:hover { background: rgba(255, 255, 255, .18); }
 
 /* 3. Prochain rendez-vous */
 .w-next { gap: 4px; }
@@ -117,8 +130,7 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
 
 /* ---------- Survol ---------- */
 @media (hover: hover) {
-  .w:is(a, button):hover { transform: translateY(-4px); background: rgba(40, 43, 51, .7); border-color: rgba(255, 255, 255, .18); }
-  .w-watch:hover { background: rgba(255, 255, 255, .16); }
+  .w:is(a, button):hover { transform: translateY(-4px); background: rgba(48, 50, 55, .96); border-color: rgba(255, 255, 255, .12); }
   .w-watch:hover .ww-ic { transform: scale(1.06); }
   .ww-ic { transition: transform .35s var(--ease-out); }
   .ws-row:hover { background: rgba(255, 255, 255, .07); }
@@ -191,7 +203,7 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
   .wb-chips a { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wb-bg .thumb, .wb-eyebrow, .wb-slogan span, .wb-slogan em, .wb-church, .w, .ws-list li, .wn-foot > *, .wl-pic, .wst, .wc-b, .wc-msg, .w-new::before, .wc-typing i { animation: none; }
+  .wb-eyebrow, .wb-slogan span, .wb-slogan em, .wb-church, .w, .ws-list li, .wn-foot > *, .wl-pic, .wst, .wc-b, .wc-msg, .w-new::before, .wc-typing i { animation: none; }
   .wc-typing { display: none; }
   .w, .ws-row, .w-ico, .wl-pic .thumb, .wl-go, .ww-ic { transition: none; }
 }

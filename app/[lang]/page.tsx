@@ -60,7 +60,7 @@ export default async function Home({ params }: LangParams) {
         <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`} showsHref={`/${lang}/shows`} next={nextEvent}
           chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
             { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
-          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, explore: h.wallExplore, langs: h.heroLangs, next: d.events.floatingLabel, church: `Viens et Vois Church · ${CHURCH_CITY}`, player: playerLabels }} />
+          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, more: d.nav.more, explore: h.wallExplore, langs: h.heroLangs, next: d.events.floatingLabel, church: `Viens et Vois Church · ${CHURCH_CITY}`, player: playerLabels }} />
       </section>
 
       <ClipShelf clips={clips} lang={lang} d={d} />
