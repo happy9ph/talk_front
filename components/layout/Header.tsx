@@ -35,19 +35,26 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   }, [overlay]);
   const transparent = overlay && !scrolled && !menuOpen && !searchOpen;
 
-  // Accueil : l'en-tete est range au-dessus de l'ecran tant que le mur video occupe le haut de page,
-  // puis glisse en verre depoli des que l'on defile (et se range a nouveau tout en haut).
-  // Il reste dans le DOM et focalisable : la navigation clavier le fait apparaitre (:focus-within en CSS).
+  // Accueil : l'en-tete reste range au-dessus de l'ecran tant que l'on n'a pas clique sur le bouton menu du hero
+  // (choix de hap : pas d'apparition au defilement). Il reste dans le DOM et focalisable : la navigation clavier
+  // le fait apparaitre (:focus-within en CSS).
   const home = pathname === `/${lang}` || pathname === `/${lang}/`;
-  const [past, setPast] = useState(false);
+  // Le bouton menu du hero (VideoWall) peut aussi la faire descendre sans defiler : evenement "ttt:nav".
+  const [shown, setShown] = useState(false);
   useEffect(() => {
     if (!home) return;
-    const onScroll = () => setPast(window.scrollY > Math.min(120, window.innerHeight * 0.12));
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const onNav = (e: Event) => setShown(Boolean((e as CustomEvent<boolean>).detail));
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setShown(false); };
+    // Un clic ailleurs que dans l'en-tete (ou sur le bouton du hero) la range de nouveau.
+    const onDown = (e: PointerEvent) => { const t = e.target as Element | null; if (t && !t.closest(".site-header, .wb-menu")) setShown(false); };
+    window.addEventListener("ttt:nav", onNav);
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("ttt:nav", onNav); document.removeEventListener("keydown", onKey); document.removeEventListener("pointerdown", onDown); };
   }, [home]);
-  const tucked = home && !past && !menuOpen && !searchOpen;
+  useEffect(() => { setShown(false); }, [pathname]);
+  useEffect(() => { window.dispatchEvent(new CustomEvent("ttt:nav-state", { detail: shown })); }, [shown]);
+  const tucked = home && !shown && !menuOpen && !searchOpen;
 
   useEffect(() => {
     if (!searchOpen) return;
