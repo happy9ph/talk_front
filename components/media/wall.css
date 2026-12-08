@@ -78,6 +78,7 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
 .w-next { gap: 4px; }
 .wn-t { font: 600 1.05rem/1.25 var(--font-sans); color: #fff; }
 .wn-s { color: rgba(255, 255, 255, .68); font-size: .9rem; line-height: 1.4; }
+.wn-sum { margin-top: 10px; color: rgba(255, 255, 255, .78); font-size: .88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .wn-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 16px; }
 .wn-date { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .14); font: 600 .68rem/1 var(--font-cond); letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
 .wn-date b { display: block; font: 700 1.3rem/1 var(--font-sans); letter-spacing: 0; color: #fff; }
@@ -173,7 +174,8 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
   .wb-church { font-size: .86rem; }
   .wb-grid { gap: 10px; grid-template-areas: "watch watch" "shows shows" "next stats" "chat chat" "lib lib"; }
   .w { padding: 16px; border-radius: 24px; }
-  .w-watch { min-height: 170px; }
+  .w-watch { min-height: 170px; padding-top: 52px; }
+  .wn-sum { display: none; }
   .ww-ic { width: 54px; height: 54px; }
   .w-h { font-size: 1.02rem; }
   .wn-t { font-size: .95rem; }

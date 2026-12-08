@@ -9,7 +9,7 @@ import "./wall.css";
 
 export type WallTile = { key: string; title: string; kicker: string; sub: string; tone: number; youtubeId: string; playlistId?: string; href: string };
 /** Prochain rendez-vous, deja mis en forme cote serveur (pas de date relative recalculee au navigateur). */
-export type WallEvent = { title: string; href: string; day: string; month: string; when: string; live?: string };
+export type WallEvent = { title: string; summary: string; href: string; day: string; month: string; when: string; live?: string };
 type PlayerLabels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string };
 type Labels = {
   region: string; intro: string; newEp: string; play: string; all: string; allText: string; shows: string; library: string; close: string;
@@ -87,6 +87,7 @@ export default function VideoWall({ tiles, chips, allHref, showsHref, next, slog
                 <>
                   <span className="wn-t">{next.title}</span>
                   <span className="wn-s">{next.when}</span>
+                  <span className="wn-sum">{next.summary}</span>
                   <span className="wn-foot">
                     <span className="wn-date" aria-hidden="true"><b>{next.day}</b>{next.month}</span>
                     {next.live && <span className="wn-live"><i aria-hidden="true" />{next.live}</span>}

@@ -46,7 +46,7 @@ export default async function Home({ params }: LangParams) {
   // Prochain rendez-vous (widget du hero) : textes formates ici, cote serveur.
   const ne = events[0];
   const nextEvent: WallEvent | undefined = ne && {
-    title: ne.title, href: `/${lang}/events/${ne.slug}`, ...dateParts(ne.startsAt, lang),
+    title: ne.title, summary: ne.summary, href: `/${lang}/events/${ne.slug}`, ...dateParts(ne.startsAt, lang),
     when: `${shortDate(ne.startsAt, lang)} · ${timeOf(ne.startsAt, lang)}`,
     live: ne.liveUrl ? d.events.watchLiveOn.replace("{platform}", livePlatform(ne.liveUrl) ?? "") : undefined,
   };
