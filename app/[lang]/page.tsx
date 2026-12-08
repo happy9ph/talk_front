@@ -4,9 +4,9 @@ import ClipShelf from "@/components/clips/ClipShelf";
 import ContentCard from "@/components/content/ContentCard";
 import EventPromo from "@/components/events/EventPromo";
 import Thumb from "@/components/content/Thumb";
-import VideoWall, { type WallTile } from "@/components/media/VideoWall";
+import VideoWall, { type WallEvent, type WallTile } from "@/components/media/VideoWall";
 import Rail from "@/components/sections/Rail";
-import { SLOGAN } from "@/lib/config";
+import { CHURCH_CITY, SLOGAN } from "@/lib/config";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { contentHref } from "@/lib/routes";
@@ -14,6 +14,7 @@ import { contentService } from "@/lib/services";
 import { getClipFeed } from "@/lib/services/clips";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 import { formatDurationLong } from "@/lib/utils/format";
+import { dateParts, livePlatform, shortDate, timeOf } from "@/lib/utils/events";
 
 // Dates des rendez-vous (section evenements) recalculees toutes les heures.
 export const revalidate = 3600;
@@ -42,6 +43,13 @@ export default async function Home({ params }: LangParams) {
   const others = all.filter((c) => c.type !== "podcast");
   const lead = home.hero[0] ?? others[0];
   const mag = { lead, side: others.filter((c) => c.slug !== lead?.slug).slice(0, 3) };
+  // Prochain rendez-vous (widget du hero) : textes formates ici, cote serveur.
+  const ne = events[0];
+  const nextEvent: WallEvent | undefined = ne && {
+    title: ne.title, href: `/${lang}/events/${ne.slug}`, ...dateParts(ne.startsAt, lang),
+    when: `${shortDate(ne.startsAt, lang)} · ${timeOf(ne.startsAt, lang)}`,
+    live: ne.liveUrl ? d.events.watchLiveOn.replace("{platform}", livePlatform(ne.liveUrl) ?? "") : undefined,
+  };
   const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo };
 
   return (
@@ -49,10 +57,10 @@ export default async function Home({ params }: LangParams) {
       <h1 className="sr-only">Talk The Talk — {SLOGAN}</h1>
 
       <section className="home-hero home-wall">
-        <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`}
+        <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`} showsHref={`/${lang}/shows`} next={nextEvent}
           chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
             { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
-          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, more: d.shows.watchShow, all: h.allVideos, allText: h.allVideosText, show: h.wallShow, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, pause: h.heroPause, resume: h.heroResume, explore: h.wallExplore, player: playerLabels }} />
+          labels={{ region: d.a11y.carousel, intro: h.wallIntro, newEp: h.newEpisode, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, explore: h.wallExplore, langs: h.heroLangs, next: d.events.floatingLabel, church: `Viens et Vois Church · ${CHURCH_CITY}`, player: playerLabels }} />
       </section>
 
       <ClipShelf clips={clips} lang={lang} d={d} />
