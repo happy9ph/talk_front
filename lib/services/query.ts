@@ -32,7 +32,8 @@ export function sortContents(items: Content[], sort: SortKey = "recent", locale 
     case "oldest": return out.sort((a, b) => a.publishedAt.localeCompare(b.publishedAt));
     case "title": return out.sort((a, b) => a.title.localeCompare(b.title, locale));
     case "duration": return out.sort((a, b) => (a.durationSeconds ?? 0) - (b.durationSeconds ?? 0));
-    default: return out.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    // Les demonstrations portent des dates fictives : elles passent apres les contenus reels.
+    default: return out.sort((a, b) => Number(a.isDemo) - Number(b.isDemo) || b.publishedAt.localeCompare(a.publishedAt));
   }
 }
 

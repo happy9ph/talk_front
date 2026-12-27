@@ -3,8 +3,8 @@
 export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Talk The Talk";
 export const DEFAULT_LOCALE_CONFIG = process.env.NEXT_PUBLIC_DEFAULT_LOCALE || "fr";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-/** Reserve a la future integration FastAPI. Vide = services de demonstration. Aucun appel reseau n'est fait dans cette version. */
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+/** Adresse de l'API Talk The Talk, sans /api/v1 (ex. https://api.exemple.org). Vide = donnees de demonstration. */
+export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
 /** Video YouTube publique utilisee par le lecteur de demonstration. */
 export const DEMO_YOUTUBE_ID = process.env.NEXT_PUBLIC_DEMO_YOUTUBE_ID || "GQI72THyO5I";
 /** Coordonnees de contact publiques : vides tant qu'elles ne sont pas validees. */

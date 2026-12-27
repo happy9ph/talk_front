@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { APP_NAME, CHURCH_CITY, SITE_URL, SLOGAN, SOCIAL_LINKS } from "./config";
-import { DATA_SOURCE } from "./services";
 import { DEFAULT_LOCALE, LOCALES, getDict, isLocale, type Dict, type Locale } from "./i18n";
 
 export type LangParams = { params: Promise<{ lang: string }> };
@@ -15,12 +14,11 @@ export function pageAlternates(lang: Locale, path = ""): NonNullable<Metadata["a
 }
 
 /**
- * Indexation par les moteurs de recherche. Verrou par defaut tant que le site affiche des contenus de demonstration :
- * on l'ouvre en passant aux donnees reelles (API) ou, avant cela, avec NEXT_PUBLIC_ALLOW_INDEXING=true.
+ * Indexation par les moteurs de recherche. Verrou par defaut : c'est l'equipe qui decide de l'ouvrir, avec
+ * NEXT_PUBLIC_ALLOW_INDEXING=true (meme avec l'API, il reste des contenus de demonstration dans certaines rubriques).
  * Les deploiements d'apercu Vercel ne sont jamais indexes.
  */
-export const INDEXABLE = process.env.NEXT_PUBLIC_IS_PRODUCTION !== "false"
-  && (DATA_SOURCE === "api" || process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true");
+export const INDEXABLE = process.env.NEXT_PUBLIC_IS_PRODUCTION !== "false" && process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 const ROBOTS: Metadata["robots"] = INDEXABLE ? { index: true, follow: true } : { index: false, follow: true };
 
 /** Image d'apercu generee (WhatsApp, Facebook, X...) : 1200x630, titre et surtitre de la page. */
