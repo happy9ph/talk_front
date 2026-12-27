@@ -11,7 +11,11 @@ import type { ContentType, LocalizedChurchEvent, LocalizedContent, LocalizedText
 import { tidyClipTitle } from "@/lib/utils/clips";
 
 const REVALIDATE_SECONDS = 900;
-const TIMEOUT_MS = 8000;
+/**
+ * L'API gratuite s'endort sans visite et met jusqu'a une minute a redemarrer. Les pages se regenerent en arriere-plan :
+ * attendre ne ralentit pas le visiteur, alors qu'abandonner trop tot ferait revenir les demonstrations.
+ */
+const TIMEOUT_MS = 75_000;
 /** En dessous, ce sont des generiques, logos et annonces de la chaine, pas des emissions. */
 const MIN_VIDEO_SECONDS = 300;
 /** L'API ne rend pas la fin obligatoire : duree supposee pour l'agenda et le fichier .ics. */

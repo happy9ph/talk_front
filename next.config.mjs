@@ -9,6 +9,8 @@ const isProductionBuild = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // Au-dela du delai laisse a l'API pour redemarrer (lib/api/content-api.ts), sinon le build abandonne la page.
+  staticPageGenerationTimeout: 180,
   env: { NEXT_PUBLIC_SITE_URL: siteUrl, NEXT_PUBLIC_IS_PRODUCTION: isProductionBuild ? "true" : "false" },
   images: { remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com" }] },
   async headers() {
