@@ -1039,7 +1039,8 @@ html.splash body { overflow: hidden; }
 .stream-dots button[aria-current="true"] { color: #fff; }
 .stream-dots button[aria-current="true"] .sd-thumb { opacity: 1; outline-color: #fff; }
 .stream-modal { position: fixed; inset: 0; z-index: 200; background: rgba(4, 6, 10, .88); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 24px; animation: cine-fade .25s var(--ease) both; }
-.sm-box { position: relative; width: min(1200px, 100%); }
+/* Hauteur reservee au bouton fermer et a la legende : rien ne sort des petits ecrans. */
+.sm-box { position: relative; width: min(1200px, 100%, calc((100svh - 190px) * 16 / 9)); }
 .sm-box .player { max-width: none; border-radius: var(--radius); }
 .sm-close { position: absolute; right: 0; top: -52px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .sm-close:hover { background: rgba(255, 255, 255, .18); }
