@@ -10,9 +10,9 @@ export const SUPPORT_DETAILS = {
   reference: "Don Talk The Talk" as string | null,
   /** Operateurs proposes. Retirez ceux qui ne seront pas utilises. */
   mobileMoney: [
-    { provider: "M-Pesa", number: null, name: null },
     { provider: "Airtel Money", number: null, name: null },
-    { provider: "Orange Money", number: null, name: null },
+    { provider: "MTN MoMo", number: null, name: null },
+    { provider: "Zamtel Money", number: null, name: null },
   ] as MobileMoneyAccount[],
   bank: {
     bankName: null as string | null,
@@ -37,3 +37,6 @@ export const hasSupportDetails = () => {
   const s = SUPPORT_DETAILS;
   return s.mobileMoney.some((m) => m.number) || Object.values(s.bank).some(Boolean) || Object.values(s.online).some(Boolean) || !!s.onsite.address;
 };
+
+/** Dons en ligne ouverts. A activer sur Vercel seulement quand les cles du prestataire sont saisies cote API. */
+export const DONATIONS_ONLINE = process.env.DONATIONS_ONLINE === "true";
