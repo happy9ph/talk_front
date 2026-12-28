@@ -5,6 +5,7 @@ import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
 import ShareButton from "@/components/media/ShareButton";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import YtImage from "@/components/media/YtImage";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -16,6 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { ContentType } from "@/lib/types/content";
 import { formatDate, formatDurationLong, isoDuration } from "@/lib/utils/format";
 import { fmt } from "@/lib/utils/text";
+import { ytWatchUrl } from "@/lib/utils/youtube";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -101,6 +103,7 @@ export default async function DetailPage({ params }: P) {
           <h1>{c.title}</h1>
           <div className="detail-actions">
             <ShareButton title={c.title} label={d.detail.share} copiedLabel={d.detail.shareCopied} failedLabel={d.detail.shareFailed} />
+            {c.youtubeId && !c.isDemo && <YoutubeLink href={ytWatchUrl(c.youtubeId)} label={d.detail.openOnYoutube} />}
             {c.isDemo && <span className="badge demo">{d.detail.demoBadge}</span>}
             {c.aiGenerated && <span className="badge ai">{d.detail.aiBadge}</span>}
           </div>

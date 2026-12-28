@@ -2,9 +2,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import YtImage from "@/components/media/YtImage";
 import Icon from "@/components/ui/Icon";
 import { tidyClipTitle } from "@/lib/utils/clips";
+import { ytWatchUrl } from "@/lib/utils/youtube";
 import "./wall.css";
 
 export type WallTile = { key: string; title: string; kicker: string; sub: string; tone: number; youtubeId: string; playlistId?: string; href: string };
@@ -162,6 +164,10 @@ export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan
             <button type="button" className="sm-close" aria-label={labels.close} onClick={() => setOpen(null)}><Icon name="close" size={22} /></button>
             <VideoPlayer cover autoStart youtubeId={open.youtubeId} playlistId={open.playlistId} title={open.sub}
               poster={<span className="thumb"><YtImage id={open.youtubeId} /></span>} labels={labels.player} />
+            <div className="sm-cap">
+              <p>{open.sub}</p>
+              <YoutubeLink href={ytWatchUrl(open.youtubeId)} label={labels.player.openOnYoutube} />
+            </div>
           </div>
         </div>
       )}

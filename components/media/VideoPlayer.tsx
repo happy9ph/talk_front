@@ -1,16 +1,20 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Icon from "@/components/ui/Icon";
+import { ytEmbedUrl, ytWatchUrl } from "@/lib/utils/youtube";
 
 const ORIGIN = "https://www.youtube-nocookie.com";
-const READY_TIMEOUT_MS = 12000;
+/** Lecteur charge mais muet (reseau lent, evenements bloques) : on l'affiche quand meme, la video est lisible sur le site. */
+const SILENT_MS = 6000;
+/** Rien n'a charge du tout : etat de repli. */
+const LOAD_TIMEOUT_MS = 30000;
 
 type Labels = { play: string; note: string; unavailable: string; openOnYoutube: string; retry: string; loading?: string };
 
 // Lecteur YouTube "facade" : rien n'est charge depuis YouTube avant le clic (performance + confidentialite).
 // Apres le clic, le lecteur integre (youtube-nocookie) est surveille via son protocole postMessage :
-// si YouTube signale une erreur (video supprimee, privee, integration interdite) ou ne repond pas,
-// un etat de repli propre remplace le lecteur casse. Aucun telechargement ni rehebergement.
+// si YouTube signale une erreur (video supprimee, privee, integration interdite) ou ne charge pas,
+// un etat de repli propre remplace le lecteur casse. La lecture reste sur le site ; YouTube n'est qu'un choix du visiteur. Aucun telechargement ni rehebergement.
 // cover : l'affiche est la miniature officielle de la video. Elle reste visible tant que la video ne joue pas,
 // avec un simple bouton lecture (sans voile ni texte par-dessus l'image).
 // onEnded : appele quand la video est terminee (lecture enchainee d'une liste de videos).
@@ -20,7 +24,7 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
   // autoStart : lecteur ouvert par un geste explicite (bouton "Regarder"), la lecture demarre tout de suite.
   const [state, setState] = useState<"idle" | "loading" | "ready" | "error">(autoStart ? "loading" : "idle");
   const frame = useRef<HTMLIFrameElement>(null);
-  const id = encodeURIComponent(youtubeId);
+  const [loaded, setLoaded] = useState(false);
   const endedRef = useRef(onEnded);
   useEffect(() => { endedRef.current = onEnded; }, [onEnded]);
   const live = state === "loading" || state === "ready";
@@ -46,18 +50,33 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
 
   useEffect(() => {
     if (state !== "loading") return;
-    const timer = setTimeout(() => setState((s) => (s === "loading" ? "error" : s)), READY_TIMEOUT_MS);
+    const timer = loaded
+      ? setTimeout(() => setState((s) => (s === "loading" ? "ready" : s)), SILENT_MS)
+      : setTimeout(() => setState((s) => (s === "loading" ? "error" : s)), LOAD_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [state]);
+  }, [state, loaded]);
 
   // Abonnement aux evenements du lecteur (equivalent minimal de l'API IFrame, sans charger de script tiers).
-  const listen = () => {
+  const listen = useCallback(() => {
     const w = frame.current?.contentWindow;
     if (!w) return;
     w.postMessage(JSON.stringify({ event: "listening", id: "ttt-player", channel: "widget" }), ORIGIN);
     w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onError"], id: "ttt-player", channel: "widget" }), ORIGIN);
     w.postMessage(JSON.stringify({ event: "command", func: "addEventListener", args: ["onStateChange"], id: "ttt-player", channel: "widget" }), ORIGIN);
-  };
+  }, []);
+
+  // Poignee de main repetee jusqu'a la reponse du lecteur : envoyee une seule fois, elle peut arriver avant qu'il ecoute,
+  // et une video parfaitement lisible passait alors pour indisponible.
+  useEffect(() => {
+    if (state !== "loading" || !loaded) return;
+    listen();
+    const timer = setInterval(listen, 400);
+    return () => clearInterval(timer);
+  }, [state, loaded, listen]);
+
+  const start = () => { setLoaded(false); setState("loading"); };
+  // Video deja affichee puis choisie dans la liste : le lecteur reste monte, la demande de lecture arrive apres coup.
+  useEffect(() => { if (autoStart) setState((s) => (s === "idle" ? "loading" : s)); }, [autoStart]);
 
   if (state === "error") {
     return (
@@ -67,8 +86,8 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
           <span className="playbtn lg muted"><Icon name="info" size={28} /></span>
           <span className="player-note">{labels.unavailable}</span>
           <span className="player-actions">
-            <button type="button" className="btn sm" onClick={() => setState("loading")}>{labels.retry}</button>
-            <a className="btn ghost sm" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">{labels.openOnYoutube}</a>
+            <button type="button" className="btn sm" onClick={start}>{labels.retry}</button>
+            <a className="btn ghost sm" href={ytWatchUrl(youtubeId)} target="_blank" rel="noopener noreferrer">{labels.openOnYoutube}</a>
           </span>
         </div>
       </div>
@@ -78,7 +97,7 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
   return (
     <div className={`player${cover ? " has-cover" : ""}`}>
       {state === "idle" ? (
-        <button type="button" className="player-facade" onClick={() => setState("loading")} aria-label={`${labels.play} : ${title}`}>
+        <button type="button" className="player-facade" onClick={start} aria-label={`${labels.play} : ${title}`}>
           {poster}
           <span className="player-overlay">
             <span className="playbtn lg"><Icon name="play" size={30} /></span>
@@ -100,11 +119,11 @@ export default function VideoPlayer({ youtubeId, title, labels, poster, cover = 
           className={state === "ready" ? "is-ready" : undefined}
           ref={frame}
           title={title}
-          src={`${ORIGIN}/embed/${id}?autoplay=1${playlistId ? `&list=${encodeURIComponent(playlistId)}` : ""}&rel=0&modestbranding=1&enablejsapi=1&origin=${encodeURIComponent(typeof window === "undefined" ? "" : window.location.origin)}`}
+          src={ytEmbedUrl(youtubeId, { playlistId, origin: typeof window === "undefined" ? undefined : window.location.origin })}
           allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
           referrerPolicy="strict-origin-when-cross-origin"
-          onLoad={listen}
+          onLoad={() => setLoaded(true)}
         />
         </>
       )}
