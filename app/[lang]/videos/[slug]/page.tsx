@@ -5,6 +5,7 @@ import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
 import ShareButton from "@/components/media/ShareButton";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import YtImage from "@/components/media/YtImage";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -16,6 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 import type { ContentType } from "@/lib/types/content";
 import { formatDate, formatDurationLong, isoDuration } from "@/lib/utils/format";
 import { fmt } from "@/lib/utils/text";
+import { ytWatchUrl } from "@/lib/utils/youtube";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -75,6 +77,13 @@ export default async function DetailPage({ params }: P) {
           ]} />
           {c.youtubeId ? (
             <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: c.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
+          ) : c.videoUrl ? (
+            <div className="player"><video controls playsInline preload="metadata" src={c.videoUrl} poster={c.thumbnail} aria-label={c.title} /></div>
+          ) : c.audioUrl ? (
+            <div className="player">
+              {poster}
+              <audio className="player-audio" controls preload="metadata" src={c.audioUrl} aria-label={c.title} />
+            </div>
           ) : (
             <div className="player">
               {poster}
@@ -94,6 +103,7 @@ export default async function DetailPage({ params }: P) {
           <h1>{c.title}</h1>
           <div className="detail-actions">
             <ShareButton title={c.title} label={d.detail.share} copiedLabel={d.detail.shareCopied} failedLabel={d.detail.shareFailed} />
+            {c.youtubeId && !c.isDemo && <YoutubeLink href={ytWatchUrl(c.youtubeId)} label={d.detail.openOnYoutube} />}
             {c.isDemo && <span className="badge demo">{d.detail.demoBadge}</span>}
             {c.aiGenerated && <span className="badge ai">{d.detail.aiBadge}</span>}
           </div>
@@ -109,6 +119,7 @@ export default async function DetailPage({ params }: P) {
             <div><dt>{d.detail.published}</dt><dd>{formatDate(c.publishedAt, lang, "long")}</dd></div>
             {c.durationSeconds ? <div><dt>{d.detail.duration}</dt><dd>{formatDurationLong(c.durationSeconds)}</dd></div> : null}
             {speaker && <div><dt>{d.detail.speaker}</dt><dd><Link href={`/${lang}/preachings?speaker=${speaker.slug}#catalog`}>{speaker.name}</Link><small>{speaker.role}</small></dd></div>}
+            {!speaker && c.speakerName && <div><dt>{d.detail.speaker}</dt><dd>{c.speakerName}</dd></div>}
             {c.show && c.showTitle && <div><dt>{d.detail.show}</dt><dd><Link href={`/${lang}/shows/${c.show}`}>{c.showTitle}</Link></dd></div>}
             {serie && <div><dt>{d.detail.series}</dt><dd><Link href={`/${lang}/podcasts`}>{serie.title}</Link></dd></div>}
             <div><dt>{d.detail.originalLanguage}</dt><dd>{LOCALE_NAMES[c.language]}</dd></div>

@@ -29,8 +29,12 @@ export type LocalizedContent = {
   durationSeconds?: number;
   publishedAt: string;
   speaker?: string;
+  /** Nom libre de l'intervenant, quand il n'a pas de fiche (contenus de l'API). */
+  speakerName?: string;
   youtubeId?: string;
   audioUrl?: string;
+  /** Fichier video heberge par l'API (hors YouTube). Lien signe, a duree limitee. */
+  videoUrl?: string;
   series?: string;
   episode?: number;
   /** Emission Talk The Talk a laquelle appartient le contenu. */

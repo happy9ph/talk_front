@@ -2,11 +2,12 @@
 import "./clips.css";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import Icon from "@/components/ui/Icon";
 import type { Dict } from "@/lib/i18n";
 import type { Clip, Locale } from "@/lib/types/content";
 import { fmt } from "@/lib/utils/text";
-import { ytThumb } from "@/lib/utils/youtube";
+import { ytThumb, ytWatchUrl } from "@/lib/utils/youtube";
 
 const ORIGIN = "https://www.youtube-nocookie.com";
 const DOUBLE_TAP_MS = 280;
@@ -377,7 +378,8 @@ function ClipSlide({ clip, index, count, mode, hydrated, muted, paused, reduced,
           <div className="clip-error" role="status">
             <Icon name="info" size={26} />
             <p>{labels.unavailable}</p>
-            <a className="btn sm light" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">{labels.openOnYoutube}</a>
+            <button type="button" className="btn sm light" onClick={() => setError(false)}>{labels.retry}</button>
+            <YoutubeLink href={ytWatchUrl(clip.youtubeId)} label={labels.openOnYoutube} />
           </div>
         )}
 

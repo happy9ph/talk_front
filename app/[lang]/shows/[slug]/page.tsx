@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Thumb from "@/components/content/Thumb";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import YtImage from "@/components/media/YtImage";
 import ShowArt from "@/components/shows/ShowArt";
 import ShowHeader from "@/components/shows/ShowHeader";
@@ -50,9 +51,7 @@ export default async function ShowPage({ params }: P) {
       <p>{show.description}</p>
       <p className="sci-meta"><span className="chip sm">{show.category.name}</span> {meta}</p>
       {show.playlistId && (
-        <a className="btn sm ghost sci-yt" href={`https://www.youtube.com/playlist?list=${encodeURIComponent(show.playlistId)}`} target="_blank" rel="noopener noreferrer">
-          <Icon name="play" size={14} /> {d.shows.playlist} · {CHANNEL_NAME}
-        </a>
+        <YoutubeLink className="sci-yt" href={`https://www.youtube.com/playlist?list=${encodeURIComponent(show.playlistId)}`} label={`${d.shows.playlist} · YouTube`} />
       )}
       <p className="show-note">{d.shows.provisional}</p>
     </div>

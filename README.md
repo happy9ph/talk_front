@@ -3,8 +3,8 @@
 Frontend du média chrétien **Talk The Talk** (fondé par Viens et Vois Church).
 Next.js 15 (App Router) · React 19 · TypeScript · CSS natif (design system centralisé). Trois langues : `fr`, `en`, `sw`.
 
-> **Version de démonstration.** Le site fonctionne sans backend ni réseau, avec des données fictives centralisées
-> et clairement signalées (badges « Démo », `noindex`). Le raccordement à FastAPI fera l'objet d'une mission séparée.
+> Les contenus réels viennent de l'API Talk The Talk (`NEXT_PUBLIC_API_BASE_URL`). Sans elle, ou pour les rubriques encore vides,
+> le site affiche des données fictives clairement signalées (badges « Démo »).
 
 ## Démarrer
 
@@ -38,8 +38,8 @@ components/
 lib/
   types/content.ts     contrats de données (Content, Category, Speaker, PodcastSeries, Collection, Pagination...)
   mock/                DONNÉES DE DÉMONSTRATION (contenus, thèmes, intervenants, séries, config éditoriale de l'accueil)
-  services/            interface ContentService, implémentation mock, fonctions pures query.ts, point d'entrée index.ts
-  api/                 client HTTP prêt pour FastAPI (non utilisé) — voir docs/API_CONTRACTS.md
+  services/            interface ContentService, construction à partir d'une source (démo ou API), query.ts, point d'entrée index.ts
+  api/                 contenus réels lus sur l'API Talk The Talk (dépôt talk_back) — voir docs/API_CONTRACTS.md
   i18n.ts, seo.ts, config.ts, routes.ts, utils/
 dictionaries/          fr.json, en.json, sw.json (mêmes clés, vérifiées par les tests)
 ```
@@ -68,7 +68,7 @@ titres : SF Pro, Segoe UI, Roboto selon l’appareil, rien à télécharger), **
 
 ## Configuration (`.env.example`)
 
-`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL` (réservé, non utilisé),
+`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL` (adresse de l'API ; vide = démonstration),
 `NEXT_PUBLIC_DEMO_YOUTUBE_ID`, `NEXT_PUBLIC_CONTACT_EMAIL`. **Jamais de secret dans une variable `NEXT_PUBLIC_*`.**
 
 ## Sécurité des dépendances
