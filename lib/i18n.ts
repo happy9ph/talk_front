@@ -22,13 +22,13 @@ export const localeFromPath = (pathname: string): Locale =>
   LOCALES.find((l) => pathname === `/${l}` || pathname.startsWith(`/${l}/`)) ?? DEFAULT_LOCALE;
 
 // Sous-ensembles de dictionnaire transmis aux composants client : seules les cles utiles sont envoyees au navigateur.
-export type CardDict = { types: Dict["types"]; detail: Pick<Dict["detail"], "demoBadge" | "aiBadge">; podcasts: Pick<Dict["podcasts"], "episode"> };
+export type CardDict = { types: Dict["types"]; detail: Pick<Dict["detail"], "aiBadge"> };
 export type ExplorerDict = CardDict & { catalog: Dict["catalog"]; a11y: Pick<Dict["a11y"], "pagination"> };
 export type SearchDict = ExplorerDict & { search: Dict["search"]; nav: Pick<Dict["nav"], "videos"> };
 export type HeaderDict = { nav: Dict["nav"]; a11y: Pick<Dict["a11y"], "mainNav" | "menu" | "closeMenu" | "darkMode">; lang: Dict["lang"]; search: Pick<Dict["search"], "placeholder"> };
 
 export const explorerDict = (d: Dict): ExplorerDict => ({
-  types: d.types, detail: { demoBadge: d.detail.demoBadge, aiBadge: d.detail.aiBadge }, podcasts: { episode: d.podcasts.episode },
+  types: d.types, detail: { aiBadge: d.detail.aiBadge },
   catalog: d.catalog, a11y: { pagination: d.a11y.pagination },
 });
 export const searchDict = (d: Dict): SearchDict => ({ ...explorerDict(d), search: d.search, nav: { videos: d.nav.videos } });

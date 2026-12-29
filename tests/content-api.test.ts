@@ -17,12 +17,12 @@ const mockApi = (routes: Record<string, unknown>) =>
     const path = Object.keys(routes).find((p) => url.endsWith(p));
     return path ? Response.json(routes[path]) : new Response("", { status: 503 });
   }));
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
 
 describe("API -> contenus du site", () => {
   it("range une video dans son emission, avec un titre propre et un slug unique", () => {
     const c = videoToContent(video(), "do-it-anyway");
-    expect(c).toMatchObject({ slug: "the-renewal-of-intelligence-gtvLWngdXIg", show: "do-it-anyway", isDemo: false, publishedAt: "2026-03-02" });
+    expect(c).toMatchObject({ slug: "the-renewal-of-intelligence-gtvLWngdXIg", show: "do-it-anyway", publishedAt: "2026-03-02" });
     expect(c.title.fr).toBe("The Renewal of Intelligence");
   });
 
@@ -33,7 +33,7 @@ describe("API -> contenus du site", () => {
 
   it("un media audio devient un podcast ecoutable, la langue manquante reprend le francais", () => {
     const c = mediaToContent(media);
-    expect(c).toMatchObject({ type: "podcast", audioUrl: media.file_url, categories: ["prayer"], speakerName: "Pasteur Test" });
+    expect(c).toMatchObject({ type: "podcast", audioUrl: media.file_url, categories: ["prayer"], speaker: "Pasteur Test" });
     expect(c.title.en).toBe("Écouter Dieu");
   });
 
@@ -42,23 +42,28 @@ describe("API -> contenus du site", () => {
     expect(e.endsAt).toBe("2027-01-03T10:00:00.000Z");
   });
 
-  it("les contenus reels remplacent les demos du meme format seulement, sans les generiques", async () => {
-    mockApi({ "/youtube-latest?max_results=50": { items: [video(), video({ id: "logo", duration_seconds: 10 })] }, "&rubrique=do_it_anyway": { items: [video()] }, "/site/medias": [] });
-    vi.spyOn(console, "error").mockImplementation(() => {});
+  it("n'affiche que les contenus publies, sans les generiques ni rien d'invente", async () => {
+    mockApi({ "/youtube-latest?max_results=50": { items: [video(), video({ id: "logo", duration_seconds: 10 })] }, "/site/medias": [media], "/events": [] });
     const service = buildContentService(apiSource);
-    const videos = await service.listAll("fr", "video");
-    expect(videos.map((c) => [c.youtubeId, c.show])).toEqual([["gtvLWngdXIg", "do-it-anyway"]]);
-    expect((await service.listAll("fr", "preaching")).every((c) => c.isDemo)).toBe(true);
-    // Les demos ont des dates plus recentes, mais le contenu reel passe devant.
-    expect((await service.listAll("fr"))[0].isDemo).toBe(false);
-    expect((await service.getHome("fr")).hero[0].youtubeId).toBe("gtvLWngdXIg");
+    // Le classement par emission echoue (503) : les videos restent, l'emission connue du site aussi.
+    expect((await service.listAll("fr", "video")).map((c) => [c.youtubeId, c.show])).toEqual([["gtvLWngdXIg", "do-it-anyway"]]);
+    expect(await service.listAll("fr", "preaching")).toEqual([]);
+    expect(await service.listTypes()).toEqual(["video", "podcast"]);
+    expect(await service.listEvents("fr")).toEqual([]);
   });
 
-  it("API en panne : demos conservees, contenus et agenda", async () => {
+  it("API en panne en ligne : l'erreur remonte, la derniere page valide est gardee", async () => {
     mockApi({});
+    await expect(apiSource.contents()).rejects.toThrow("API 503");
+    await expect(apiSource.events()).rejects.toThrow("API 503");
+  });
+
+  it("API en panne pendant un build : videos officielles des emissions, agenda vide", async () => {
+    mockApi({});
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const service = buildContentService(apiSource);
-    expect((await service.listAll("fr", "video")).every((c) => c.isDemo)).toBe(true);
-    expect((await service.listEvents("fr")).length).toBeGreaterThan(0);
+    const items = await buildContentService(apiSource).listAll("fr");
+    expect(items.map((c) => c.youtubeId)).toEqual(["gtvLWngdXIg", "xGKadgEURZo", "KMVwUG03p7w"]);
+    expect(await apiSource.events()).toEqual([]);
   });
 });

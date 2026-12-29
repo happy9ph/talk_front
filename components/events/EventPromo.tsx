@@ -29,7 +29,7 @@ export default function EventPromo({ events, lang, d }: { events: ChurchEvent[];
         <div className="ev-promo-grid">
           <article className="ev-feature">
             <Link href={href} className="ev-feature-media" tabIndex={-1} aria-hidden="true">
-              <EventPoster e={lead} lang={lang} kindLabel={t.kinds[lead.kind]} demoLabel={d.detail.demoBadge} size="lg" />
+              <EventPoster e={lead} lang={lang} kindLabel={t.kinds[lead.kind]} size="lg" />
             </Link>
             <div className="ev-feature-body">
               <p className="ev-feature-k">{t.featured}</p>

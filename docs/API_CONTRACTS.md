@@ -12,8 +12,8 @@ Les appels partent du serveur Next.js uniquement (`lib/api/content-api.ts`), ave
 | `GET /api/v1/site/medias` | Médias publiés dans l'app : prédications, podcasts, vidéos |
 | `GET /api/v1/events` | Agenda |
 
-Dès qu'un format a un contenu réel, ses contenus de démonstration disparaissent ; pareil pour l'agenda. Si l'API ne répond
-pas, la page garde les démonstrations. Les émissions, thèmes et intervenants restent dans `lib/mock/taxonomy.ts`.
+Seuls les contenus publiés s'affichent. Si l'API ne répond pas, la dernière page valide reste en ligne. Les émissions et thèmes
+viennent de `lib/catalog/taxonomy.ts`.
 L'indexation reste une décision séparée : `NEXT_PUBLIC_ALLOW_INDEXING=true`.
 
 Le reste de ce document décrit les types de l'interface et des routes **proposées**, pas encore présentes dans l'API.
@@ -22,7 +22,7 @@ Le reste de ce document décrit les types de l'interface et des routes **propos�
 
 | Type | Champs principaux |
 |---|---|
-| `Content` | `id, slug, type, title, description, thumbnail?, categories[], language, subtitles[], durationSeconds?, publishedAt, speaker?, youtubeId?, audioUrl?, series?, episode?, bibleReference?, aiGenerated?, featured?, isDemo` |
+| `Content` | `id, slug, type, title, description, thumbnail?, categories[], language, subtitles[], durationSeconds?, publishedAt, speaker?, youtubeId?, audioUrl?, bibleReference?, aiGenerated?, featured?` |
 | `LocalizedContent` | idem, avec `title` et `description` en `{ fr, en, sw }` (si l'API renvoie toutes les langues) |
 | `Category` | `slug, name` (nom dans la langue demandée) |
 | `Speaker` | `slug, name, role` |
@@ -52,7 +52,6 @@ Le reste de ce document décrit les types de l'interface et des routes **propos�
 ## Règles
 
 - Aucune clé YouTube ni secret côté navigateur : seules des variables `NEXT_PUBLIC_*` non sensibles sont lues.
-- `isDemo` doit valoir `false` pour les contenus réels ; les données structurées `VideoObject` ne sont émises que dans ce cas.
 - `aiGenerated` doit être renseigné pour tout contenu utilisant des illustrations ou narrations générées par IA.
 - Un podcast sans `audioUrl` ni `youtubeId` affiche un message « audio pas encore disponible » (aucun flux simulé).
 
@@ -66,7 +65,7 @@ Le reste de ce document décrit les types de l'interface et des routes **propos�
   "title": "Culte du dimanche", "summary": "…", "description": "…",
   "startsAt": "2026-12-06T10:00:00+02:00", "endsAt": "2026-12-06T12:30:00+02:00",
   "recurrence": "weekly", "venue": { "name": "Viens et Vois Church", "address": null, "city": null },
-  "liveUrl": "https://…", "registerUrl": null, "image": null, "tone": 1, "featured": false, "isDemo": false
+  "liveUrl": "https://…", "registerUrl": null, "image": null, "tone": 1, "featured": false
 }
 ```
 

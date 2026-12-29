@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildClipFeed } from "@/lib/services/clips";
-import { mockContentService } from "@/lib/services/mock-content-service";
+import { contentService } from "@/lib/services";
 import { clipEpisodeHref, shortsPlaylistId, tidyClipTitle } from "@/lib/utils/clips";
 import type { Show } from "@/lib/types/content";
 
@@ -24,7 +24,7 @@ describe("fil d'extraits", () => {
   });
 
   it("n'utilise que des videos officielles des emissions", async () => {
-    const [clips, shows] = await Promise.all([mockContentService.listClips("fr"), mockContentService.getShows("fr")]);
+    const [clips, shows] = await Promise.all([contentService.listClips("fr"), contentService.getShows("fr")]);
     const official = new Set(shows.flatMap((s) => s.videos.map((v) => v.youtubeId)));
     expect(clips.length).toBeGreaterThan(0);
     for (const c of clips) {

@@ -16,7 +16,7 @@ type PlayerLabels = { play: string; note: string; unavailable: string; openOnYou
 type Links = { about: string; support: string; search: string; events: string; shows: string };
 type Labels = {
   region: string; intro: string; play: string; all: string; allText: string; shows: string; showsText: string; library: string; close: string;
-  watch: string; more: string; explore: string; langs: string; agenda: string; church: string;
+  watch: string; more: string; explore: string; langs: string; agenda: string; noEvent: string; church: string;
   about: string; support: string; search: string; events: string; menu: string; closeMenu: string; player: PlayerLabels;
 };
 
@@ -90,7 +90,8 @@ export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan
             {/* 2. Agenda, presente comme une liste de conversations (heure a droite, "Plus" en bas) */}
             <section className="w w-list" style={d(1)} aria-label={labels.agenda}>
               <div className="w-top"><h2 className="w-h">{labels.agenda}</h2><Link href={links.events} className="w-plus" aria-label={labels.events}>+</Link></div>
-              <ul className="wl-rows">
+              {agenda.length === 0 && <p className="wl-empty"><Icon name="calendar" size={22} />{labels.noEvent}</p>}
+              {agenda.length > 0 && <ul className="wl-rows">
                 {agenda.slice(0, 2).map((e, k) => (
                   <li key={e.href} style={{ "--i": k } as React.CSSProperties}>
                     <Link href={e.href} className="wl-row">
@@ -100,7 +101,7 @@ export default function VideoWall({ tiles, agenda, chips, links, allHref, slogan
                     </Link>
                   </li>
                 ))}
-              </ul>
+              </ul>}
               <Link href={links.events} className="w-more">{labels.more}</Link>
             </section>
 

@@ -23,12 +23,12 @@ export default async function ShowVideosPage({ params }: P) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const d = getDict(lang);
-  const [show, categories, speakers] = await Promise.all([contentService.getShow(lang, slug), contentService.getCategories(lang), contentService.getSpeakers(lang)]);
+  const [show, categories] = await Promise.all([contentService.getShow(lang, slug), contentService.getCategories(lang)]);
   if (!show) notFound();
   return (
     <>
       <ShowHeader show={show} lang={lang} d={d} current="videos" />
-      <CatalogSection tone="alt" title={d.shows.catalog} lang={lang} dict={d} items={show.episodes} categories={categories} speakers={speakers}
+      <CatalogSection tone="alt" title={d.shows.catalog} lang={lang} dict={d} items={show.episodes} categories={categories}
         filters={["type", "category", "language"]} />
     </>
   );

@@ -32,9 +32,10 @@ describe("referencement et partage", () => {
     expect(JSON.stringify(g)).toContain("/fr/search?q={search_term_string}");
   });
 
-  it("le sitemap exclut les contenus et evenements de demonstration", async () => {
+  it("le sitemap annonce les vraies videos et pas les rubriques vides", async () => {
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls.some((u) => u.includes("/videos/") && !u.endsWith("/videos"))).toBe(false);
+    expect(urls.some((u) => u.includes("gtvLWngdXIg"))).toBe(true);
+    expect(urls.some((u) => u.endsWith("/fr/preachings"))).toBe(false);
     expect(urls.some((u) => /\/events\/.+/.test(u))).toBe(false);
     expect(urls.some((u) => u.endsWith("/fr/shows/come-close-to-god"))).toBe(true);
   });

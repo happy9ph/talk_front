@@ -54,7 +54,6 @@
 .ev-pill { display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 500; color: var(--muted); }
 .ev-pill svg { color: var(--ardoise); }
 .ev-kind-txt + .ev-pill::before { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--rule, #c5ccd6); margin-right: 3px; }
-.ev-row .badge.demo, .ev-hero .badge.demo, .ev-weekly-card .badge.demo, .ev-float .badge.demo { background: var(--surface-2); color: var(--muted); backdrop-filter: none; }
 
 /* ---------- Ligne d'agenda ---------- */
 .ev-list, .ev-next { display: grid; gap: 12px; }
@@ -132,6 +131,7 @@
 .ev-filters a:hover { color: var(--fg-strong); border-color: var(--rule); }
 .ev-filters a[aria-current="page"] { background: var(--fg-strong); color: var(--on-ink); border-color: var(--fg-strong); }
 .ev-empty { display: flex; align-items: center; gap: 12px; padding: 28px; border: 1px dashed var(--rule); border-radius: 12px; color: var(--muted); }
+.ev-empty svg { flex: none; }
 
 .ev-weekly { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(14px, 2vw, 24px); }
 .ev-weekly-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: clamp(20px, 2.6vw, 30px); border-radius: 14px; color: #fff; overflow: hidden; isolation: isolate; min-height: 280px;
@@ -139,7 +139,6 @@
 .ev-weekly-card::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .12; background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .6) 0 1px, transparent 1px 14px); mask-image: linear-gradient(220deg, #000, transparent 60%); }
 .ev-weekly-card:hover { transform: translateY(-3px); box-shadow: 0 22px 44px rgba(15, 23, 36, .2); }
 .ev-weekly-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.ev-weekly-card .badge.demo { background: rgba(255, 255, 255, .16); color: #fff; }
 .ev-weekly-day { margin-top: 14px; font: 600 .82rem/1 var(--font-cond); text-transform: uppercase; letter-spacing: .18em; opacity: .8; }
 .ev-weekly-day::first-letter { text-transform: uppercase; }
 .ev-weekly-title { font: 700 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--font-sans); letter-spacing: -.022em; }

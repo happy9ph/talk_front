@@ -8,11 +8,11 @@ import Pagination from "@/components/ui/Pagination";
 import { EmptyState } from "@/components/ui/States";
 import type { Locale, SearchDict } from "@/lib/i18n";
 import { countByType, filterContents, queryContents } from "@/lib/services/query";
-import { CONTENT_TYPES, type Category, type Content, type ContentType, type Speaker } from "@/lib/types/content";
+import { CONTENT_TYPES, type Category, type Content, type ContentType } from "@/lib/types/content";
 import { fmt } from "@/lib/utils/text";
 
-// Recherche globale cote client sur les donnees disponibles. Le moteur sera remplace par l'endpoint /search du backend.
-export default function SearchView({ lang, dict, items, categories, speakers }: { lang: Locale; dict: SearchDict; items: Content[]; categories: Category[]; speakers: Speaker[] }) {
+// Recherche globale cote client sur les donnees disponibles.
+export default function SearchView({ lang, dict, items, categories }: { lang: Locale; dict: SearchDict; items: Content[]; categories: Category[] }) {
   const s = dict.search;
   const router = useRouter();
   const pathname = usePathname();
@@ -45,8 +45,7 @@ export default function SearchView({ lang, dict, items, categories, speakers }: 
   }, [q]);
 
   const catName = useMemo(() => Object.fromEntries(categories.map((c) => [c.slug, c.name])), [categories]);
-  const spkName = useMemo(() => Object.fromEntries(speakers.map((x) => [x.slug, x.name])), [speakers]);
-  const extra = (c: Content) => [...c.categories.map((k) => catName[k] ?? ""), c.speaker ? spkName[c.speaker] ?? "" : ""];
+  const extra = (c: Content) => c.categories.map((k) => catName[k] ?? "");
   const active = Boolean(urlQ.trim() || category);
   const matched = useMemo(() => (active ? filterContents(items, { q: urlQ, category }, extra) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -65,7 +64,7 @@ export default function SearchView({ lang, dict, items, categories, speakers }: 
       </form>
 
       <div className="chips" role="group" aria-label={dict.catalog.category}>
-        {categories.map((c) => (
+        {categories.filter((c) => items.some((i) => i.categories.includes(c.slug))).map((c) => (
           <button key={c.slug} type="button" className="chip" aria-pressed={category === c.slug} onClick={() => set({ category: category === c.slug ? undefined : c.slug })}>{c.name}</button>
         ))}
       </div>
@@ -87,7 +86,7 @@ export default function SearchView({ lang, dict, items, categories, speakers }: 
             ))}
           </div>
           <div className={`rows${isPending ? " is-pending" : ""}`}>
-            {res.items.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={dict} variant="row" speakerName={c.speaker ? spkName[c.speaker] : undefined} />)}
+            {res.items.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={dict} variant="row" />)}
           </div>
           <Pagination page={res.pagination.page} totalPages={res.pagination.totalPages} onChange={(p) => set({ page: p })}
             labels={{ previous: dict.catalog.previous, next: dict.catalog.next, page: dict.catalog.page, nav: dict.a11y.pagination }} />

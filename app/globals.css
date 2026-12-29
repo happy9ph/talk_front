@@ -96,9 +96,7 @@ main:focus { outline: none; }
 .badge { display: inline-flex; align-items: center; font: 600 .66rem/1.3 var(--font-cond); letter-spacing: .1em; text-transform: uppercase; padding: 3px 7px; border-radius: 2px; }
 /* Sur les videos : police systeme, casse normale (style WhatsApp/Facebook). */
 .thumb .badge { font: 600 .72rem/1.3 var(--font-sans); letter-spacing: 0; text-transform: none; padding: 3px 8px 4px; border-radius: 999px; }
-.badge.demo { background: rgba(15, 23, 36, .72); color: #fff; backdrop-filter: blur(4px); }
 .badge.ai { background: var(--warn-bg); color: var(--warn-text); }
-.detail-actions .badge.demo { background: var(--surface-2); color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: .9rem; font-weight: 500; cursor: pointer; }
 .chip.sm { min-height: 30px; padding: 0 12px; font-size: .82rem; }
@@ -110,7 +108,7 @@ main:focus { outline: none; }
 .notice.ai svg { flex: none; margin-top: 3px; }
 .dark .notice { background: rgba(169, 191, 220, .1); color: var(--on-dark); }
 
-/* ---------- Bandeau demo + en-tete ---------- */
+/* ---------- En-tete ---------- */
 .site-header { position: sticky; top: 0; z-index: 40; background: rgba(19, 29, 44, .97); backdrop-filter: saturate(140%) blur(8px); color: var(--on-dark); border-bottom: 1px solid #23324a; }
 .bar { display: flex; align-items: center; gap: 28px; height: var(--header-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; }
@@ -399,7 +397,6 @@ main:focus { outline: none; }
 .show-band .btn { background: var(--t3); border-color: var(--t3); color: var(--t1); }
 .show-band .btn:hover { background: var(--t2); border-color: var(--t2); color: var(--t1); }
 .show-band.tone-2 .btn, .show-band.tone-4 .btn { background: var(--btn); border-color: var(--btn); color: #fff; }
-.show-provisional { padding-top: 22px; padding-bottom: 40px; font-size: .84rem; color: var(--muted); }
 @media (max-width: 860px) { .sb-grid { grid-template-columns: 1fr; } .show-band.flip .sb-art { order: 0; justify-self: start; } .sb-art { max-width: 300px; } }
 .show-hero { background: var(--t1); color: var(--t3); padding: 24px 0 clamp(40px, 6vw, 72px); }
 .show-hero .breadcrumbs ol { color: inherit; opacity: .75; } .show-hero .breadcrumbs [aria-current] { color: inherit; }
@@ -505,8 +502,6 @@ main:focus { outline: none; }
 .player.is-error .thumb-badges { display: none; }
 @media (max-width: 600px) { .player.is-error .player-overlay { gap: 10px; padding: 14px; } .player.is-error .playbtn { display: none; } .player.is-error .player-note { font-size: .8rem; line-height: 1.4; } }
 @media (max-width: 560px) { .detail-stage .player { margin: 0 calc(-1 * var(--gutter)); border-radius: 0; } }
-.demo-note { display: flex; gap: 8px; align-items: flex-start; justify-content: center; text-align: left; color: var(--on-dark-muted); font-size: .84rem; max-width: 1120px; margin: 14px auto 0; }
-.demo-note svg { flex: none; margin-top: 3px; }
 .detail-body { display: grid; gap: 56px; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); padding-top: 44px; padding-bottom: 72px; max-width: 1180px; }
 .detail-main h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin-bottom: 16px; letter-spacing: -.02em; }
 .detail-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
@@ -645,7 +640,6 @@ main:focus { outline: none; }
 
 /* Video directe dans le hero : lecteur YouTube visible tout de suite */
 .hero-video .player { max-width: none; margin: 0; border-radius: var(--radius-sm); box-shadow: none; }
-.hero-demo { display: flex; gap: 6px; align-items: center; color: var(--on-dark-muted); font-size: .8rem; margin: -14px 0 22px; }
 
 /* ---------- Soutenir : moyens de don ---------- */
 .give-block { padding-top: clamp(48px, 6vw, 72px); }
@@ -937,7 +931,6 @@ span.thumb { display: block; }
 .cine-copy h2 a:hover { text-decoration: none; opacity: .92; }
 .cine-copy .hero-desc { color: #cfd8e5; font-size: clamp(1rem, 1.2vw, 1.12rem); margin-top: 20px; max-width: 44ch; }
 .cine-copy .hero-meta { margin: 16px 0 30px; }
-.cine-copy .hero-demo { margin: -16px 0 24px; }
 .cine-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
 .btn.lg { padding: 14px 26px; font-size: 1rem; }
 .cine-steps { display: inline-flex; align-items: center; gap: 8px; color: #fff; }
@@ -1025,7 +1018,6 @@ html.splash body { overflow: hidden; }
 .stream-title a:hover { text-decoration: none; opacity: .95; }
 .stream-sub { font: 500 clamp(1.05rem, 1.5vw, 1.3rem)/1.35 var(--font-serif); font-style: italic; color: #f1f4f8; max-width: 40ch; }
 .stream-desc { margin-top: 12px; color: #c7d0dd; font-size: 1.02rem; line-height: 1.6; max-width: 52ch; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.stream-copy .hero-demo { margin: 12px 0 0; }
 .stream-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
 .btn-light { background: #fff; color: #0a0d14; border-color: #fff; } .btn-light:hover { background: #e9eef5; color: #0a0d14; }
 .btn-glass { background: rgba(255, 255, 255, .14); color: #fff; border-color: transparent; backdrop-filter: blur(10px); } .btn-glass:hover { background: rgba(255, 255, 255, .24); color: #fff; }
