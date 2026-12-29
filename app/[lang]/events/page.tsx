@@ -38,14 +38,14 @@ export default async function EventsPage({ params, searchParams }: LangParams & 
     <>
       <PageHero variant="quiet" eyebrow={t.eyebrow} title={t.title} intro={t.subtitle} />
 
-      <div className="ev-filter-bar">
+      {kinds.length > 1 && <div className="ev-filter-bar">
         <div className="container">
           <nav className="ev-filters" aria-label={t.filterLabel}>
             <Link href={href()} aria-current={!kind ? "page" : undefined}>{t.filterAll}</Link>
             {kinds.map((x) => <Link key={x} href={href(x)} aria-current={kind === x ? "page" : undefined}>{t.kinds[x]}</Link>)}
           </nav>
         </div>
-      </div>
+      </div>}
 
       {!shown.length && (
         <section className="block"><div className="container"><p className="ev-empty"><Icon name="calendar" size={22} />{t.empty}</p></div></section>
@@ -62,7 +62,6 @@ export default async function EventsPage({ params, searchParams }: LangParams & 
                   <Link key={e.id} href={`/${lang}/events/${e.slug}`} className={`ev-weekly-card ev-tone-${e.tone % 6}`}>
                     <span className="ev-weekly-top">
                       <span className="ev-kind">{t.kinds[e.kind]}</span>
-                      {e.isDemo && <span className="badge demo">{d.detail.demoBadge}</span>}
                     </span>
                     <span className="ev-weekly-day">{t.everyWeekday.replace("{day}", weekdayLong(e.startsAt, lang))}</span>
                     <span className="ev-weekly-title">{e.title}</span>
@@ -95,7 +94,7 @@ export default async function EventsPage({ params, searchParams }: LangParams & 
               return (
                 <aside className="ev-side">
                   <Link href={`/${lang}/events/${f.slug}`} className="ev-side-card">
-                    <EventPoster e={f} lang={lang} kindLabel={t.kinds[f.kind]} demoLabel={d.detail.demoBadge} />
+                    <EventPoster e={f} lang={lang} kindLabel={t.kinds[f.kind]} />
                     <span className="ev-side-body">
                       <span className="ev-feature-k">{t.featured}</span>
                       <span className="ev-side-title">{f.title}</span>

@@ -83,6 +83,8 @@ a.w, button.w { cursor: pointer; text-decoration: none; }
 /* 2. Liste (agenda) */
 .wl-rows { margin: 0; padding: 0; list-style: none; display: grid; }
 .wl-rows li + li { border-top: 1px solid rgba(255, 255, 255, .1); }
+.wl-empty { display: flex; align-items: flex-start; gap: 12px; margin: auto 0; font-size: .92rem; line-height: 1.45; color: rgba(255, 255, 255, .72); }
+.wl-empty svg { flex: none; }
 .wl-row { display: flex; align-items: center; gap: 14px; padding: 10px 0; color: inherit; }
 .wl-av { flex: none; display: grid; place-items: center; align-content: center; width: 54px; height: 54px; border-radius: 50%; background: #e9eef6; color: #34507a; font: 600 .66rem/1 var(--font-cond); letter-spacing: .08em; text-transform: uppercase; }
 .wl-av b { display: block; font: 700 1.2rem/1 var(--font-sans); letter-spacing: 0; color: #0f1724; }

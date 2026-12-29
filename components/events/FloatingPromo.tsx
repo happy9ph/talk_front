@@ -7,8 +7,8 @@ import Icon from "@/components/ui/Icon";
 import type { Locale } from "@/lib/types/content";
 import { dateParts, daysUntil, timeOf } from "@/lib/utils/events";
 
-export type PromoItem = { slug: string; title: string; kind: string; startsAt: string; endsAt: string; place: string; tone: number; isDemo: boolean };
-export type PromoLabels = { label: string; dismiss: string; today: string; tomorrow: string; inDays: string; live: string; demo: string };
+export type PromoItem = { slug: string; title: string; kind: string; startsAt: string; endsAt: string; place: string; tone: number };
+export type PromoLabels = { label: string; dismiss: string; today: string; tomorrow: string; inDays: string; live: string };
 
 const KEY = "ttt_promo_closed";
 
@@ -64,7 +64,6 @@ export default function FloatingPromo({ lang, items, labels }: { lang: Locale; i
             <span className={started ? "ev-dot is-live" : "ev-dot"} aria-hidden="true" />
             <span className="ev-float-lab">{labels.label} ·</span> <strong>{when}</strong>
             <span className="ev-float-time">· {timeOf(item.startsAt, lang)}</span>
-            {item.isDemo && <span className="badge demo">{labels.demo}</span>}
           </span>
           <span className="ev-float-title">{item.title}</span>
           <span className="ev-float-info">{item.kind} · {timeOf(item.startsAt, lang)}{item.place ? ` · ${item.place}` : ""}</span>

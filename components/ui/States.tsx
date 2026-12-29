@@ -1,4 +1,6 @@
+import Link from "next/link";
 import Icon from "./Icon";
+import type { Dict, Locale } from "@/lib/i18n";
 
 export function EmptyState({ title, hint, action }: { title: string; hint?: string; action?: React.ReactNode }) {
   return (
@@ -8,6 +10,22 @@ export function EmptyState({ title, hint, action }: { title: string; hint?: stri
       {hint && <p className="state-hint">{hint}</p>}
       {action}
     </div>
+  );
+}
+
+/** Rubrique sans aucun contenu publie : on l'annonce clairement et on oriente vers les videos. */
+export function RubricEmpty({ lang, d, icon }: { lang: Locale; d: Dict; icon: "video" | "podcast" | "bible-story" }) {
+  return (
+    <section className="block">
+      <div className="container">
+        <div className="state empty">
+          <span className="state-icon"><Icon name={icon} size={26} /></span>
+          <h2 className="state-title">{d.catalog.soon}</h2>
+          <p className="state-hint">{d.catalog.soonHint}</p>
+          <Link className="btn" href={`/${lang}/videos`}><Icon name="play" size={16} /> {d.home.allVideos}</Link>
+        </div>
+      </div>
+    </section>
   );
 }
 

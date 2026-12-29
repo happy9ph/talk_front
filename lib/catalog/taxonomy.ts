@@ -1,10 +1,9 @@
-// DONNEES DE DEMONSTRATION. Themes, intervenants et series fictifs, en attendant les donnees validees du backend.
-// Les intervenants ne representent aucune personne reelle.
+// Catalogue editorial du site : themes et emissions officielles. Le backend ne les gere pas.
 import type { LocalizedText } from "@/lib/types/content";
 
 const t = (fr: string, en: string, sw: string, ny?: string): LocalizedText => ({ fr, en, sw, ...(ny ? { ny } : {}) });
 
-export const MOCK_CATEGORIES: { slug: string; name: LocalizedText }[] = [
+export const CATEGORIES: { slug: string; name: LocalizedText }[] = [
   { slug: "faith", name: t("Foi", "Faith", "Imani", "Chikhulupiriro") },
   { slug: "prayer", name: t("Prière", "Prayer", "Maombi", "Pemphero") },
   { slug: "hope", name: t("Espérance", "Hope", "Tumaini", "Chiyembekezo") },
@@ -15,46 +14,17 @@ export const MOCK_CATEGORIES: { slug: string; name: LocalizedText }[] = [
   { slug: "youth", name: t("Jeunesse", "Youth", "Vijana", "Achinyamata") },
 ];
 
-export const MOCK_SPEAKERS: { slug: string; name: string; role: LocalizedText }[] = [
-  { slug: "speaker-a", name: "Intervenant A", role: t("Pasteur invité (démo)", "Guest pastor (demo)", "Mchungaji mgeni (onyesho)") },
-  { slug: "speaker-b", name: "Intervenante B", role: t("Enseignante biblique (démo)", "Bible teacher (demo)", "Mwalimu wa Biblia (onyesho)") },
-  { slug: "speaker-c", name: "Intervenant C", role: t("Prédicateur invité (démo)", "Guest preacher (demo)", "Mhubiri mgeni (onyesho)") },
-  { slug: "speaker-d", name: "Intervenante D", role: t("Animatrice de podcast (démo)", "Podcast host (demo)", "Mtangazaji wa podikasti (onyesho)") },
-];
-
-export const MOCK_SERIES: { slug: string; title: LocalizedText; description: LocalizedText; tone: number }[] = [
-  {
-    slug: "faith-everyday",
-    title: t("La foi au quotidien", "Faith in Everyday Life", "Imani katika Maisha ya Kila Siku"),
-    description: t(
-      "Des conversations simples sur la manière de vivre sa foi au travail, en famille et dans la ville.",
-      "Simple conversations about living out faith at work, at home and in the city.",
-      "Mazungumzo rahisi kuhusu kuishi imani kazini, nyumbani na mjini.",
-    ),
-    tone: 4,
-  },
-  {
-    slug: "young-questions",
-    title: t("Questions de jeunes", "Young People Ask", "Maswali ya Vijana"),
-    description: t(
-      "Les questions que se posent les jeunes croyants, abordées sans détour et avec bienveillance.",
-      "The questions young believers ask, answered honestly and with care.",
-      "Maswali ambayo vijana waumini hujiuliza, yakijibiwa kwa uwazi na upendo.",
-    ),
-    tone: 5,
-  },
-];
-
-// Emissions officielles (noms fournis par Talk The Talk). Les accroches et descriptions sont PROVISOIRES, a valider.
+// Emissions officielles (noms fournis par Talk The Talk). Accroches et descriptions redigees pour le site, a valider par l'equipe.
 // playlistId / videos : donnees OFFICIELLES (chaine YouTube « Talk the talk Podcast VVCL », @TalkthetalkPodcastVVCL),
-// fournies par Talk The Talk le 5 decembre 2026 et verifiees via oEmbed. Ce ne sont pas des donnees de demonstration.
-export const MOCK_SHOWS: {
+// fournies par Talk The Talk le 5 decembre 2026 et verifiees via oEmbed.
+// Dates et durees : API YouTube. Ces videos servent aussi de repli si l'API du site ne repond pas.
+export const SHOWS: {
   slug: string; title: string; tagline: LocalizedText; description: LocalizedText; tone: number; category: string; schedule?: LocalizedText;
-  playlistId?: string; videos?: { youtubeId: string; title: string }[];
+  playlistId?: string; videos: { youtubeId: string; title: string; publishedAt: string; durationSeconds: number }[];
 }[] = [
   {
     slug: "come-close-to-god", title: "Come Close to God", tone: 1, category: "prayer",
-    playlistId: "PLPL-7jXiqStw", videos: [{ youtubeId: "KMVwUG03p7w", title: "Come Close to God with Sister Abigael" }],
+    playlistId: "PLPL-7jXiqStw", videos: [{ youtubeId: "KMVwUG03p7w", title: "Come Close to God with Sister Abigael", publishedAt: "2025-10-13", durationSeconds: 1088 }],
     tagline: t("Prière, adoration et intimité avec Dieu", "Prayer, worship and intimacy with God", "Maombi, kuabudu na ukaribu na Mungu", "Pemphero, kupembedza ndi kuyandikira Mulungu"),
     description: t(
       "Une émission pour apprendre à s'approcher de Dieu au quotidien, par la prière, l'adoration et la méditation de la Parole.",
@@ -65,7 +35,7 @@ export const MOCK_SHOWS: {
   },
   {
     slug: "do-it-anyway", title: "Do It Anyway", tone: 3, category: "hope",
-    playlistId: "PLO53BrQR1Tlg", videos: [{ youtubeId: "gtvLWngdXIg", title: "Do It Anyway: The Renewal of Intelligence with Bro Rodrigue" }],
+    playlistId: "PLO53BrQR1Tlg", videos: [{ youtubeId: "gtvLWngdXIg", title: "Do It Anyway: The Renewal of Intelligence with Bro Rodrigue", publishedAt: "2026-03-02", durationSeconds: 1756 }],
     tagline: t("Persévérer et avancer dans la foi", "Persevering and moving forward in faith", "Kuvumilia na kusonga mbele katika imani", "Kupirira ndi kupita patsogolo m'chikhulupiriro"),
     description: t(
       "Des messages et des témoignages pour continuer à faire le bien et à croire, même quand c'est difficile.",
@@ -76,7 +46,7 @@ export const MOCK_SHOWS: {
   },
   {
     slug: "bridging-the-gap", title: "Bridging the Gap", tone: 2, category: "family",
-    playlistId: "PLOAzAeTcvJkY", videos: [{ youtubeId: "xGKadgEURZo", title: "Bridging the Gap with Papa Francis" }],
+    playlistId: "PLOAzAeTcvJkY", videos: [{ youtubeId: "xGKadgEURZo", title: "Bridging the Gap with Papa Francis", publishedAt: "2025-12-01", durationSeconds: 1584 }],
     tagline: t("Relier les générations et les cultures", "Connecting generations and cultures", "Kuunganisha vizazi na tamaduni", "Kulumikiza mibadwo ndi zikhalidwe"),
     description: t(
       "Une émission qui crée des ponts entre générations, familles et cultures autour de la foi.",

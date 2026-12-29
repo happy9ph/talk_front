@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { filterContents, matchesQuery, normalize, paginate, queryContents, sortContents } from "@/lib/services/query";
 import type { Content } from "@/lib/types/content";
 
-const base = { tone: 0, categories: [] as string[], language: "fr" as const, isDemo: true };
+const base = { tone: 0, categories: [] as string[], language: "fr" as const };
 const items: Content[] = [
   { ...base, id: "1", slug: "a", type: "preaching", title: "La grâce", description: "Éphésiens 2", publishedAt: "2026-01-10", durationSeconds: 300, categories: ["grace"], speaker: "s1" },
   { ...base, id: "2", slug: "b", type: "teaching", title: "Prier", description: "Luc 11", publishedAt: "2026-03-01", durationSeconds: 100, language: "en" },

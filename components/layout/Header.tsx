@@ -9,10 +9,11 @@ import Logo from "@/components/ui/Logo";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import { SLOGAN } from "@/lib/config";
 import type { HeaderDict, Locale } from "@/lib/i18n";
+import type { ContentType } from "@/lib/types/content";
 
-// En-tete volontairement court : 4 entrees. Predications, enseignements et Bible Stories sont regroupes
+// En-tete volontairement court : 4 entrees au plus. Un format sans contenu publie (types) n'y figure pas. Predications, enseignements et Bible Stories sont regroupes
 // sous "Videos" (sous-navigation sur ces pages), le reste vit dans le menu mobile et le pied de page.
-export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict }) {
+export default function Header({ lang, dict, types }: { lang: Locale; dict: HeaderDict; types: ContentType[] }) {
   const pathname = usePathname() ?? `/${lang}`;
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -89,12 +90,15 @@ export default function Header({ lang, dict }: { lang: Locale; dict: HeaderDict 
   const links = [
     { href: p("/shows"), label: n.shows, active: under("/shows") },
     { href: p("/videos"), label: n.videos, active: under("/videos", "/preachings", "/teachings", "/bible-stories") },
-    { href: p("/podcasts"), label: n.podcasts, active: under("/podcasts") },
+    ...(types.includes("podcast") ? [{ href: p("/podcasts"), label: n.podcasts, active: under("/podcasts") }] : []),
     { href: p("/about"), label: n.about, active: under("/about") },
   ];
   const secondary = [
-    { href: p("/clips"), label: n.clips }, { href: p("/preachings"), label: n.preachings }, { href: p("/teachings"), label: n.teachings },
-    { href: p("/bible-stories"), label: n.bibleStories }, { href: p("/events"), label: n.events }, { href: p("/contact"), label: n.contact },
+    { href: p("/clips"), label: n.clips },
+    ...(types.includes("preaching") ? [{ href: p("/preachings"), label: n.preachings }] : []),
+    ...(types.includes("teaching") ? [{ href: p("/teachings"), label: n.teachings }] : []),
+    ...(types.includes("bible-story") ? [{ href: p("/bible-stories"), label: n.bibleStories }] : []),
+    { href: p("/events"), label: n.events }, { href: p("/contact"), label: n.contact },
   ];
 
   return (

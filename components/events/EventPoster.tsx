@@ -4,8 +4,8 @@ import { dateParts, isMultiDay } from "@/lib/utils/events";
 
 // Affiche d'un evenement. Avec une image fournie : photo assombrie + pastille de date.
 // Sans image : affiche typographique (grand quantieme, mois, type) dans la couleur de l'evenement, jamais une case vide.
-export default function EventPoster({ e, lang, kindLabel, demoLabel, size = "md", priority }: {
-  e: ChurchEvent; lang: Locale; kindLabel: string; demoLabel: string; size?: "sm" | "md" | "lg"; priority?: boolean;
+export default function EventPoster({ e, lang, kindLabel, size = "md", priority }: {
+  e: ChurchEvent; lang: Locale; kindLabel: string; size?: "sm" | "md" | "lg"; priority?: boolean;
 }) {
   const p = dateParts(e.startsAt, lang);
   const multi = isMultiDay(e);
@@ -27,7 +27,6 @@ export default function EventPoster({ e, lang, kindLabel, demoLabel, size = "md"
       )}
       <span className="ev-poster-top">
         <span className="ev-kind">{kindLabel}</span>
-        {e.isDemo && <span className="badge demo">{demoLabel}</span>}
       </span>
       {e.image && (
         <span className="ev-chip" aria-hidden="true"><b>{p.day}</b><small>{p.month}</small></span>

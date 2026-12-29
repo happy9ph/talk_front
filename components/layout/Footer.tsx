@@ -3,9 +3,13 @@ import SocialLinks from "@/components/ui/SocialLinks";
 import Logo from "@/components/ui/Logo";
 import { SLOGAN } from "@/lib/config";
 import type { Dict, Locale } from "@/lib/i18n";
+import { TYPE_SECTION } from "@/lib/routes";
+import type { ContentType } from "@/lib/types/content";
 
-export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
+export default function Footer({ lang, dict, types }: { lang: Locale; dict: Dict; types: ContentType[] }) {
   const n = dict.nav, f = dict.footer;
+  const formats = ([["preaching", n.preachings], ["teaching", n.teachings], ["podcast", n.podcasts], ["bible-story", n.bibleStories]] as const)
+    .filter(([t]) => types.includes(t)).map(([t, label]) => ({ href: `/${lang}/${TYPE_SECTION[t]}`, label }));
   const col = (title: string, items: { href: string; label: string }[]) => (
     <div>
       <h2>{title}</h2>
@@ -23,9 +27,8 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             <SocialLinks label={f.follow} className="footer-social" />
           </div>
           {col(f.explore, [
-            { href: `/${lang}/shows`, label: n.shows }, { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/preachings`, label: n.preachings },
-            { href: `/${lang}/teachings`, label: n.teachings }, { href: `/${lang}/podcasts`, label: n.podcasts },
-            { href: `/${lang}/bible-stories`, label: n.bibleStories }, { href: `/${lang}/search`, label: n.search },
+            { href: `/${lang}/shows`, label: n.shows }, { href: `/${lang}/videos`, label: n.videos }, { href: `/${lang}/clips`, label: n.clips },
+            ...formats, { href: `/${lang}/search`, label: n.search },
           ])}
           {col(f.organisation, [
             { href: `/${lang}/about`, label: n.about }, { href: `/${lang}/events`, label: n.events }, { href: `/${lang}/support`, label: n.support }, { href: `/${lang}/contact`, label: n.contact },

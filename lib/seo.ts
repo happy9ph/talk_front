@@ -15,7 +15,7 @@ export function pageAlternates(lang: Locale, path = ""): NonNullable<Metadata["a
 
 /**
  * Indexation par les moteurs de recherche. Verrou par defaut : c'est l'equipe qui decide de l'ouvrir, avec
- * NEXT_PUBLIC_ALLOW_INDEXING=true (meme avec l'API, il reste des contenus de demonstration dans certaines rubriques).
+ * NEXT_PUBLIC_ALLOW_INDEXING=true.
  * Les deploiements d'apercu Vercel ne sont jamais indexes.
  */
 export const INDEXABLE = process.env.NEXT_PUBLIC_IS_PRODUCTION !== "false" && process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";

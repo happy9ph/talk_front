@@ -9,7 +9,7 @@ import Icon from "@/components/ui/Icon";
 import type { ExplorerDict, Locale } from "@/lib/i18n";
 import { LOCALES, LOCALE_NAMES } from "@/lib/i18n";
 import { queryContents } from "@/lib/services/query";
-import { CONTENT_TYPES, SORTS, type Category, type Content, type ContentType, type SortKey, type Speaker } from "@/lib/types/content";
+import { CONTENT_TYPES, SORTS, type Category, type Content, type ContentType, type SortKey } from "@/lib/types/content";
 import { fmt } from "@/lib/utils/text";
 
 export type ExplorerFilter = "type" | "category" | "language" | "speaker";
@@ -17,8 +17,8 @@ export type ExplorerFilter = "type" | "category" | "language" | "speaker";
 // Catalogue interactif : recherche locale, filtres, tri et pagination sur les contenus recus.
 // L'etat est synchronise avec l'URL (?q=&category=&page=...) : partageable, conserve par le selecteur de langue et le bouton retour.
 // Raccordement backend : la page pourra fournir les items depuis l'API ; la logique de requete reste celle de lib/services/query.
-export default function ContentExplorer({ lang, dict, items, categories, speakers = [], filters, variant = "default", pageSize = 12, headingId }: {
-  lang: Locale; dict: ExplorerDict; items: Content[]; categories: Category[]; speakers?: Speaker[];
+export default function ContentExplorer({ lang, dict, items, categories, filters, variant = "default", pageSize = 12, headingId }: {
+  lang: Locale; dict: ExplorerDict; items: Content[]; categories: Category[];
   filters: ExplorerFilter[]; variant?: CardVariant; pageSize?: number; headingId?: string;
 }) {
   const c = dict.catalog;
@@ -32,14 +32,14 @@ export default function ContentExplorer({ lang, dict, items, categories, speaker
   const types = useMemo(() => CONTENT_TYPES.filter((t) => items.some((i) => i.type === t)), [items]);
   const langs = useMemo(() => LOCALES.filter((l) => items.some((i) => i.language === l)), [items]);
   const usedCats = useMemo(() => categories.filter((k) => items.some((i) => i.categories.includes(k.slug))), [categories, items]);
-  const usedSpeakers = useMemo(() => speakers.filter((s) => items.some((i) => i.speaker === s.slug)), [speakers, items]);
+  const usedSpeakers = useMemo(() => [...new Set(items.flatMap((i) => i.speaker ?? []))].sort(), [items]);
   const pick = <T extends string>(key: string, allowed: readonly T[]) => { const v = sp.get(key); return v && (allowed as readonly string[]).includes(v) ? (v as T) : undefined; };
   const state = {
     q: sp.get("q") ?? "",
     type: filters.includes("type") ? pick<ContentType>("type", types) : undefined,
     category: filters.includes("category") ? pick("category", usedCats.map((x) => x.slug)) : undefined,
     language: filters.includes("language") ? pick<Locale>("language", langs) : undefined,
-    speaker: filters.includes("speaker") ? pick("speaker", usedSpeakers.map((x) => x.slug)) : undefined,
+    speaker: filters.includes("speaker") ? pick("speaker", usedSpeakers) : undefined,
     sort: pick<SortKey>("sort", SORTS) ?? "recent",
     page: Math.max(1, Number(sp.get("page")) || 1),
   };
@@ -68,11 +68,10 @@ export default function ContentExplorer({ lang, dict, items, categories, speaker
   }, [q]);
 
   const catName = useMemo(() => Object.fromEntries(categories.map((k) => [k.slug, k.name])), [categories]);
-  const speakerName = useMemo(() => Object.fromEntries(speakers.map((s) => [s.slug, s.name])), [speakers]);
   const result = useMemo(
-    () => queryContents(items, { ...state, pageSize }, lang, (it) => [...it.categories.map((k) => catName[k] ?? ""), it.speaker ? speakerName[it.speaker] ?? "" : ""]),
+    () => queryContents(items, { ...state, pageSize }, lang, (it) => it.categories.map((k) => catName[k] ?? "")),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [items, state.q, state.type, state.category, state.language, state.speaker, state.sort, state.page, pageSize, lang, catName, speakerName],
+    [items, state.q, state.type, state.category, state.language, state.speaker, state.sort, state.page, pageSize, lang, catName],
   );
   const filtered = Boolean(state.q || state.type || state.category || state.language || state.speaker || state.sort !== "recent");
   const total = result.pagination.total;
@@ -95,7 +94,7 @@ export default function ContentExplorer({ lang, dict, items, categories, speaker
         )}
         {filters.includes("speaker") && usedSpeakers.length > 1 && (
           <Select id={`${headingId}-spk`} label={c.speaker} value={state.speaker ?? ""} onChange={(v) => update({ speaker: v || undefined })}
-            options={[["", c.allSpeakers], ...usedSpeakers.map((s) => [s.slug, s.name] as [string, string])]} />
+            options={[["", c.allSpeakers], ...usedSpeakers.map((s) => [s, s] as [string, string])]} />
         )}
         {filters.includes("language") && langs.length > 1 && (
           <Select id={`${headingId}-lang`} label={c.language} value={state.language ?? ""} onChange={(v) => update({ language: v || undefined })}
@@ -122,7 +121,7 @@ export default function ContentExplorer({ lang, dict, items, categories, speaker
             <SkeletonCards count={Math.min(8, Math.max(4, result.items.length))} />
           ) : (
             <div className={`${variant === "row" ? "rows" : variant === "story" ? "stories" : "cards"}${isPending ? " is-pending" : ""}`}>
-              {result.items.map((it) => <ContentCard key={it.id} c={it} lang={lang} dict={dict} variant={variant} speakerName={it.speaker ? speakerName[it.speaker] : undefined} />)}
+              {result.items.map((it) => <ContentCard key={it.id} c={it} lang={lang} dict={dict} variant={variant} />)}
             </div>
           )}
           <Pagination page={result.pagination.page} totalPages={result.pagination.totalPages} onChange={(p) => update({ page: p }, true)}

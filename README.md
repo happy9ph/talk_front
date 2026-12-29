@@ -3,8 +3,8 @@
 Frontend du média chrétien **Talk The Talk** (fondé par Viens et Vois Church).
 Next.js 15 (App Router) · React 19 · TypeScript · CSS natif (design system centralisé). Trois langues : `fr`, `en`, `sw`.
 
-> Les contenus réels viennent de l'API Talk The Talk (`NEXT_PUBLIC_API_BASE_URL`). Sans elle, ou pour les rubriques encore vides,
-> le site affiche des données fictives clairement signalées (badges « Démo »).
+> Les contenus réels viennent de l'API Talk The Talk (`NEXT_PUBLIC_API_BASE_URL`). Sans elle,
+> le site n'affiche que les vidéos officielles des émissions.
 
 ## Démarrer
 
@@ -30,21 +30,20 @@ components/
   layout/              Header, Footer
   navigation/          LanguageSwitcher, SearchBar
   content/             ContentCard (3 variantes), Thumb, ContentExplorer, CatalogSection, PageHero, LegalPage
-  media/               VideoPlayer (façade YouTube), HeroCarousel, ShareButton
-  sections/            ContentRail, Rail, FeaturedContent, SupportBanner
+  media/               VideoPlayer (façade YouTube), VideoWall, ShareButton
+  sections/            Rail, FeaturedContent, SupportBanner
   search/              SearchView
-  forms/               ContactForm
   ui/                  Icon, SectionHeading, Breadcrumbs, Pagination, States (Empty/Loading/Error), Logo
 lib/
-  types/content.ts     contrats de données (Content, Category, Speaker, PodcastSeries, Collection, Pagination...)
-  mock/                DONNÉES DE DÉMONSTRATION (contenus, thèmes, intervenants, séries, config éditoriale de l'accueil)
-  services/            interface ContentService, construction à partir d'une source (démo ou API), query.ts, point d'entrée index.ts
+  types/content.ts     contrats de données (Content, Category, Show, Pagination...)
+  catalog/             thèmes, émissions officielles et extraits choisis
+  services/            interface ContentService, construction à partir d'une source, query.ts, point d'entrée index.ts
   api/                 contenus réels lus sur l'API Talk The Talk (dépôt talk_back) — voir docs/API_CONTRACTS.md
   i18n.ts, seo.ts, config.ts, routes.ts, utils/
 dictionaries/          fr.json, en.json, sw.json (mêmes clés, vérifiées par les tests)
 ```
 
-- **Pages → services → données** : les pages n'importent jamais `lib/mock` ; elles passent par `contentService`.
+- **Pages → services → données** : les pages n'importent jamais `lib/catalog` ; elles passent par `contentService`.
   Remplacer la source de données ne demande pas de réécrire les pages (voir `docs/API_CONTRACTS.md`).
 - **État d'interface dans l'URL** : recherche, filtres, tri et page (`?q=&category=&page=`) sont partageables
   et conservés par le sélecteur de langue.
@@ -62,22 +61,25 @@ titres : SF Pro, Segoe UI, Roboto selon l’appareil, rien à télécharger), **
   et Bible Stories sont regroupés sous Vidéos (sous-navigation `components/navigation/FormatNav.tsx`).
 - Chaque rubrique a son ambiance (`PageHero variant`) : Vidéos clair, Prédications nuit, Enseignements papier et serif,
   Podcasts bleu profond, Bible Stories sable, À propos éditorial.
-- Chaque émission a sa couleur, reprise par ses épisodes. Les vignettes de démonstration sont des cartons typographiques
-  locaux (aucune image tierce), à remplacer par les miniatures et affiches officielles.
+- Chaque émission a sa couleur, reprise par ses épisodes. Un contenu sans miniature reçoit un carton typographique local.
 - Pas de rotation automatique ni d'animation décorative ; `prefers-reduced-motion` respecté.
 
 ## Configuration (`.env.example`)
 
-`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL` (adresse de l'API ; vide = démonstration),
-`NEXT_PUBLIC_DEMO_YOUTUBE_ID`, `NEXT_PUBLIC_CONTACT_EMAIL`. **Jamais de secret dans une variable `NEXT_PUBLIC_*`.**
+`NEXT_PUBLIC_APP_NAME`, `NEXT_PUBLIC_DEFAULT_LOCALE`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_BASE_URL` (adresse de l'API ; vide = vidéos officielles seulement),
+`NEXT_PUBLIC_CONTACT_EMAIL`. **Jamais de secret dans une variable `NEXT_PUBLIC_*`.**
 
 ## Sécurité des dépendances
 
 `npm audit --omit=dev` : 0 vulnérabilité. L'alerte PostCSS embarquée par Next.js est corrigée par un `overrides` ciblé (`postcss ^8.5.34`, même version majeure) ; les alertes restantes concernent Vitest, outil de test non déployé. Détail, impact et versions corrigées : [docs/SECURITY_AUDIT.md](docs/SECURITY_AUDIT.md).
 
-## Mode démonstration
+## Contenus affichés
 
-Tant que `DATA_SOURCE` vaut `mock` : chaque page porte `<meta name="robots" content="noindex, follow">`, `robots.txt` n'annonce aucun sitemap, aucun JSON-LD n'est émis pour les contenus fictifs et chaque contenu fictif porte un badge « Démo » (le bandeau global a été retiré à la demande du propriétaire). Si la vidéo YouTube de test ne se charge pas (erreur ou délai de 12 s), le lecteur affiche un état explicatif avec « Réessayer » et « Ouvrir sur YouTube ».
+Le site n'affiche que des contenus réels : vidéos de la chaîne YouTube et contenus publiés dans l'app. Une rubrique vide disparaît
+de l'accueil et des menus ; sa page annonce « Bientôt disponible ». Si l'API ne répond pas, la dernière page valide reste en ligne.
+Pendant un build, le site part des vidéos officielles de `lib/catalog/taxonomy.ts`.
+
+L'ouverture aux moteurs de recherche se décide avec `NEXT_PUBLIC_ALLOW_INDEXING=true`.
 
 ## Hors périmètre de cette version
 
@@ -86,6 +88,5 @@ Live TV / émissions / grille de programmation.
 
 ## À valider
 
-- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili et du nyanja (chinyanja, ajouté en 4e langue ; contenus de démonstration en anglais pour cette langue) par des locuteurs natifs.
+- Palette exacte, langue par défaut, textes juridiques (provisoires), relecture du kiswahili et du nyanja (chinyanja, ajouté en 4e langue) par des locuteurs natifs.
 - Moyens de soutien autorisés, coordonnées de contact officielles, présentation de l'équipe.
-- Vidéo YouTube de démonstration (`NEXT_PUBLIC_DEMO_YOUTUBE_ID`).

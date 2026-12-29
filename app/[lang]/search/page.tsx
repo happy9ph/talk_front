@@ -14,14 +14,14 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 export default async function SearchPage({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
-  const [items, categories, speakers] = await Promise.all([contentService.listAll(lang), contentService.getCategories(lang), contentService.getSpeakers(lang)]);
+  const [items, categories] = await Promise.all([contentService.listAll(lang), contentService.getCategories(lang)]);
   return (
     <>
       <PageHero title={d.search.title} intro={d.search.intro} />
       <section className="block">
         <div className="container narrow">
           <Suspense fallback={<LoadingState label={d.a11y.loading} count={3} />}>
-            <SearchView lang={lang} dict={searchDict(d)} items={items} categories={categories} speakers={speakers} />
+            <SearchView lang={lang} dict={searchDict(d)} items={items} categories={categories} />
           </Suspense>
         </div>
       </section>

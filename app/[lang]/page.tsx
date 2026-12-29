@@ -9,11 +9,12 @@ import Rail from "@/components/sections/Rail";
 import { CHURCH_CITY, SLOGAN } from "@/lib/config";
 import Icon from "@/components/ui/Icon";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { contentHref } from "@/lib/routes";
+import { contentHref, sectionHref } from "@/lib/routes";
 import { contentService } from "@/lib/services";
 import { getClipFeed } from "@/lib/services/clips";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 import { formatDurationLong } from "@/lib/utils/format";
+import type { ContentType } from "@/lib/types/content";
 import { dateParts, timeOf } from "@/lib/utils/events";
 
 // Dates des rendez-vous (section evenements) recalculees toutes les heures.
@@ -29,20 +30,21 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
   const h = d.home;
-  const [home, all, series, speakers, shows, events, clips] = await Promise.all([
-    contentService.getHome(lang), contentService.listAll(lang), contentService.getPodcastSeries(lang), contentService.getSpeakers(lang), contentService.getShows(lang),
+  const [all, shows, events, clips] = await Promise.all([
+    contentService.listAll(lang), contentService.getShows(lang),
     contentService.listEvents(lang), getClipFeed(lang),
   ]);
-  const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
-  const byType = (t: string, n = 8) => all.filter((c) => c.type === t).slice(0, n);
+  const byType = (t: ContentType, n = 8) => all.filter((c) => c.type === t).slice(0, n);
+  // Une rubrique n'apparait que si elle a au moins un contenu publie.
+  const preachings = byType("preaching"), teachings = byType("teaching", 3), podcasts = byType("podcast", 3), stories = byType("bible-story");
+  const has = (t: ContentType) => all.some((c) => c.type === t);
   // Mur video : une tuile par emission officielle (vraie miniature YouTube).
   const tiles: WallTile[] = shows.filter((s) => s.videos.length).map((s) => ({
     key: s.slug, title: s.title, kicker: s.tagline, sub: s.videos[0].title, tone: s.tone, youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId, href: `/${lang}/shows/${s.slug}`,
   }));
   // Magazine : les autres videos (une a la une, trois a cote).
   const others = all.filter((c) => c.type !== "podcast");
-  const lead = home.hero[0] ?? others[0];
-  const mag = { lead, side: others.filter((c) => c.slug !== lead?.slug).slice(0, 3) };
+  const mag = { lead: others[0], side: others.slice(1, 4) };
   // Agenda du hero (deux prochains rendez-vous) : textes formates ici, cote serveur.
   const agenda: WallEvent[] = events.slice(0, 2).map((e) => ({
     title: e.title, summary: e.summary, href: `/${lang}/events/${e.slug}`, ...dateParts(e.startsAt, lang), time: timeOf(e.startsAt, lang),
@@ -56,9 +58,9 @@ export default async function Home({ params }: LangParams) {
       <section className="home-hero home-wall">
         <VideoWall tiles={tiles} slogan={["Do what", "you say."]} allHref={`/${lang}/videos`} agenda={agenda}
           links={{ about: `/${lang}/about`, support: `/${lang}/support`, search: `/${lang}/search`, events: `/${lang}/events`, shows: `/${lang}/shows` }}
-          chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows }, { href: `/${lang}/preachings`, label: d.nav.preachings },
-            { href: `/${lang}/teachings`, label: d.nav.teachings }, { href: `/${lang}/podcasts`, label: d.nav.podcasts }, { href: `/${lang}/bible-stories`, label: d.nav.bibleStories }]}
-          labels={{ region: d.a11y.carousel, intro: h.wallIntro, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, showsText: d.shows.intro, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, more: d.nav.more, explore: h.wallExplore, langs: h.heroLangs, agenda: d.nav.events, church: `Viens et Vois Church · ${CHURCH_CITY}`, about: d.nav.about, support: d.nav.support, search: d.nav.search, events: d.nav.events, menu: d.a11y.menu, closeMenu: d.a11y.closeMenu, player: playerLabels }} />
+          chips={[{ href: `/${lang}/videos`, label: d.nav.all }, { href: `/${lang}/clips`, label: d.nav.clips }, { href: `/${lang}/shows`, label: d.nav.shows },
+            ...([["preaching", d.nav.preachings], ["teaching", d.nav.teachings], ["podcast", d.nav.podcasts], ["bible-story", d.nav.bibleStories]] as const).filter(([t]) => has(t)).map(([t, label]) => ({ href: sectionHref(lang, t), label }))]}
+          labels={{ region: d.a11y.carousel, intro: h.wallIntro, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, showsText: d.shows.intro, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, more: d.nav.more, explore: h.wallExplore, langs: h.heroLangs, agenda: d.nav.events, noEvent: d.events.empty, church: `Viens et Vois Church · ${CHURCH_CITY}`, about: d.nav.about, support: d.nav.support, search: d.nav.search, events: d.nav.events, menu: d.a11y.menu, closeMenu: d.a11y.closeMenu, player: playerLabels }} />
       </section>
 
       <ClipShelf clips={clips} lang={lang} d={d} />
@@ -72,7 +74,7 @@ export default async function Home({ params }: LangParams) {
             <div className="mag-grid">
               <Link href={contentHref(lang, mag.lead.slug)} className="mag-lead">
                 <span className="mag-media">
-                  <Thumb c={mag.lead} typeLabel={d.types[mag.lead.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} variant="hero" />
+                  <Thumb c={mag.lead} typeLabel={d.types[mag.lead.type]} aiLabel={d.detail.aiBadge} variant="hero" />
                   <span className="playbtn lg"><Icon name="play" size={28} /></span>
                 </span>
                 <span className="mag-k">{mag.lead.showTitle ?? d.types[mag.lead.type]}</span>
@@ -82,11 +84,11 @@ export default async function Home({ params }: LangParams) {
               <div className="mag-side">
                 {mag.side.map((c) => (
                   <Link key={c.id} href={contentHref(lang, c.slug)} className="mag-item">
-                    <span className="mag-thumb"><Thumb c={c} typeLabel={d.types[c.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} /></span>
+                    <span className="mag-thumb"><Thumb c={c} typeLabel={d.types[c.type]} aiLabel={d.detail.aiBadge} /></span>
                     <span>
                       <span className="mag-k">{c.showTitle ?? d.types[c.type]}</span>
                       <span className="mag-h">{c.title}</span>
-                      <small>{[c.speaker ? spk[c.speaker] : c.bibleReference, formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · ")}</small>
+                      <small>{[c.speaker ?? c.bibleReference, formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · ")}</small>
                     </span>
                   </Link>
                 ))}
@@ -96,45 +98,46 @@ export default async function Home({ params }: LangParams) {
         </section>
       )}
 
-      <section className="block">
-        <div className="container">
-          <SectionHeading title={h.preachings} text={h.preachingsText} href={`/${lang}/preachings`} linkLabel={h.seeAll} />
-          <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
-            {byType("preaching").map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} speakerName={c.speaker ? spk[c.speaker] : undefined} />)}
-          </Rail>
-        </div>
-      </section>
-
-      <section className="block alt">
-        <div className="container duo">
-          <div>
-            <SectionHeading title={h.teachings} text={h.teachingsText} href={`/${lang}/teachings`} linkLabel={h.seeAll} />
-            <div className="rows">{byType("teaching", 3).map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="row" speakerName={c.speaker ? spk[c.speaker] : undefined} />)}</div>
+      {preachings.length > 0 && (
+        <section className="block">
+          <div className="container">
+            <SectionHeading title={h.preachings} text={h.preachingsText} href={`/${lang}/preachings`} linkLabel={h.seeAll} />
+            <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
+              {preachings.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} />)}
+            </Rail>
           </div>
-          <div className="listen">
-            <SectionHeading title={h.podcasts} text={h.podcastsText} href={`/${lang}/podcasts`} linkLabel={h.seeAll} />
-            {series.map((s) => (
-              <div key={s.slug} className="mini-series">
-                <h3>{s.title}</h3>
-                <ol className="episode-list">
-                  {s.episodes.slice(0, 3).map((e) => (
-                    <li key={e.id}><Link href={contentHref(lang, e.slug)}><span className="ep-n">{e.episode}</span><span>{e.title}</span><small>{formatDurationLong(e.durationSeconds)}</small></Link></li>
-                  ))}
-                </ol>
+        </section>
+      )}
+
+      {(teachings.length > 0 || podcasts.length > 0) && (
+        <section className="block alt">
+          <div className={`container${teachings.length && podcasts.length ? " duo" : ""}`}>
+            {teachings.length > 0 && (
+              <div>
+                <SectionHeading title={h.teachings} text={h.teachingsText} href={`/${lang}/teachings`} linkLabel={h.seeAll} />
+                <div className="rows">{teachings.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="row" />)}</div>
               </div>
-            ))}
+            )}
+            {podcasts.length > 0 && (
+              <div className="listen">
+                <SectionHeading title={h.podcasts} text={h.podcastsText} href={`/${lang}/podcasts`} linkLabel={h.seeAll} />
+                <div className="rows">{podcasts.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="row" />)}</div>
+              </div>
+            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="block stories-band">
-        <div className="container">
-          <SectionHeading title={h.bibleStories} text={h.bibleStoriesText} href={`/${lang}/bible-stories`} linkLabel={h.seeAll} />
-          <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
-            {byType("bible-story").map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="story" />)}
-          </Rail>
-        </div>
-      </section>
+      {stories.length > 0 && (
+        <section className="block stories-band">
+          <div className="container">
+            <SectionHeading title={h.bibleStories} text={h.bibleStoriesText} href={`/${lang}/bible-stories`} linkLabel={h.seeAll} />
+            <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
+              {stories.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="story" />)}
+            </Rail>
+          </div>
+        </section>
+      )}
 
       <section className="block mission">
         <div className="container mission-grid">
