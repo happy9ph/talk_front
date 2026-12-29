@@ -12,13 +12,13 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 
 export default async function VideosPage({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
-  const [items, categories, speakers] = await Promise.all([contentService.listAll(lang), contentService.getCategories(lang), contentService.getSpeakers(lang)]);
+  const [items, categories] = await Promise.all([contentService.listAll(lang), contentService.getCategories(lang)]);
   return (
     <>
       <PageHero variant="catalog" title={d.videos.title} intro={d.videos.intro}>
         <FormatNav lang={lang} d={d} current="videos" />
       </PageHero>
-      <CatalogSection title={d.catalog.filters} lang={lang} dict={d} items={items} categories={categories} speakers={speakers}
+      <CatalogSection title={d.catalog.filters} lang={lang} dict={d} items={items} categories={categories}
         filters={["type", "category", "language"]} />
     </>
   );

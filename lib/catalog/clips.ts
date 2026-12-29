@@ -7,7 +7,7 @@ import type { LocalizedClip } from "@/lib/types/content";
 // Ne jamais inventer d'identifiant : chaque video doit exister sur la chaine officielle.
 // Le fil complete automatiquement cette liste avec les Shorts de la chaine (YOUTUBE_CHANNEL_ID)
 // et les dernieres videos des playlists des emissions (voir lib/services/clips.ts).
-export const MOCK_CLIPS: LocalizedClip[] = [
+export const CLIPS: LocalizedClip[] = [
   { id: "cctg-abigael", youtubeId: "KMVwUG03p7w", format: "episode", show: "come-close-to-god", officialTitle: "Come Close to God with Sister Abigael" },
   { id: "dia-rodrigue", youtubeId: "gtvLWngdXIg", format: "episode", show: "do-it-anyway", officialTitle: "Do It Anyway: The Renewal of Intelligence with Bro Rodrigue" },
   { id: "btg-francis", youtubeId: "xGKadgEURZo", format: "episode", show: "bridging-the-gap", officialTitle: "Bridging the Gap with Papa Francis" },

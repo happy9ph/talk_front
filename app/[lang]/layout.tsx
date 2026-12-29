@@ -16,6 +16,7 @@ import { APP_NAME, SITE_URL, SLOGAN } from "@/lib/config";
 import { LOCALES, getDict, headerDict, isLocale } from "@/lib/i18n";
 import { contentService } from "@/lib/services";
 import { pageMetadata, siteJsonLd } from "@/lib/seo";
+import type { ContentType } from "@/lib/types/content";
 
 // Typographie : 3 polices au maximum, comme WhatsApp et Facebook.
 // 1. Texte et titres : la police systeme de chaque appareil (SF Pro sur iPhone/Mac, Segoe UI sur Windows, Roboto sur Android),
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: { default: `${APP_NAME} — ${SLOGAN}`, template: `%s · ${APP_NAME}` },
     applicationName: APP_NAME,
     ...pageMetadata(lang, "", undefined, d.meta.description),
-    // Verrou d'indexation (demonstration, apercus) : gere par pageMetadata, repris par chaque page.
+    // Verrou d'indexation : gere par pageMetadata, repris par chaque page.
   };
 }
 
@@ -46,8 +47,9 @@ export default async function RootLayout({ children, params }: { children: React
   const d = getDict(lang);
   const t = d.events;
   // Carte flottante : les prochains rendez-vous (le composant choisit cote client le premier pas encore termine).
-  const promo = (await contentService.listEvents(lang)).slice(0, 4).map((e) => ({
-    slug: e.slug, title: e.title, kind: t.kinds[e.kind], startsAt: e.startsAt, endsAt: e.endsAt, tone: e.tone, isDemo: e.isDemo,
+  const [events, types] = await Promise.all([contentService.listEvents(lang).catch(() => []), contentService.listTypes().catch((): ContentType[] => ["video"])]);
+  const promo = events.slice(0, 4).map((e) => ({
+    slug: e.slug, title: e.title, kind: t.kinds[e.kind], startsAt: e.startsAt, endsAt: e.endsAt, tone: e.tone,
     place: e.venue ? (e.liveUrl ? t.onsiteOnline : e.venue.name) : t.online,
   }));
   return (
@@ -58,10 +60,10 @@ export default async function RootLayout({ children, params }: { children: React
         <Splash />
         <Motion />
         <a className="skip" href="#main">{d.a11y.skip}</a>
-        <Header lang={lang} dict={headerDict(d)} />
+        <Header lang={lang} types={types} dict={headerDict(d)} />
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer lang={lang} dict={d} />
-        <FloatingPromo lang={lang} items={promo} labels={{ label: t.floatingLabel, dismiss: t.dismiss, today: t.today, tomorrow: t.tomorrow, inDays: t.inDays, live: t.live, demo: d.detail.demoBadge }} />
+        <Footer lang={lang} types={types} dict={d} />
+        <FloatingPromo lang={lang} items={promo} labels={{ label: t.floatingLabel, dismiss: t.dismiss, today: t.today, tomorrow: t.tomorrow, inDays: t.inDays, live: t.live }} />
         {/* Mesure d'audience Vercel : sans cookie ni donnee personnelle stockee, active seulement une fois deployee sur Vercel. */}
         <Analytics />
         <SpeedInsights />

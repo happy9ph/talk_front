@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Thumb from "@/components/content/Thumb";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import YtImage from "@/components/media/YtImage";
 import ShowArt from "@/components/shows/ShowArt";
 import ShowHeader from "@/components/shows/ShowHeader";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 // Accueil d'une emission : videos de la playlist officielle a gauche, lecteur + fiche de l'emission a droite.
-// Sans playlist (ni video officielle), on garde l'ancien affichage : episodes (de demonstration) et lecteur.
+// Sans playlist (ni video officielle), on garde l'ancien affichage : episodes et lecteur.
 export default async function ShowPage({ params }: P) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
@@ -50,11 +51,8 @@ export default async function ShowPage({ params }: P) {
       <p>{show.description}</p>
       <p className="sci-meta"><span className="chip sm">{show.category.name}</span> {meta}</p>
       {show.playlistId && (
-        <a className="btn sm ghost sci-yt" href={`https://www.youtube.com/playlist?list=${encodeURIComponent(show.playlistId)}`} target="_blank" rel="noopener noreferrer">
-          <Icon name="play" size={14} /> {d.shows.playlist} · {CHANNEL_NAME}
-        </a>
+        <YoutubeLink className="sci-yt" href={`https://www.youtube.com/playlist?list=${encodeURIComponent(show.playlistId)}`} label={`${d.shows.playlist} · YouTube`} />
       )}
-      <p className="show-note">{d.shows.provisional}</p>
     </div>
   );
   if (videos.length) {
@@ -76,8 +74,7 @@ export default async function ShowPage({ params }: P) {
     );
   }
   const latest = show.episodes.slice(0, 6);
-  const demoLead = show.episodes.find((e) => e.youtubeId);
-  const lead = demoLead && { youtubeId: demoLead.youtubeId!, title: demoLead.title, isDemo: demoLead.isDemo };
+  const lead = show.episodes.find((e) => e.youtubeId);
   return (
     <>
       <ShowHeader show={show} lang={lang} d={d} current="home" />
@@ -90,7 +87,7 @@ export default async function ShowPage({ params }: P) {
                 {latest.map((e) => (
                   <li key={e.id}>
                     <Link href={contentHref(lang, e.slug)} className="ep">
-                      <span className="ep-thumb"><Thumb c={e} typeLabel={d.types[e.type]} demoLabel={d.detail.demoBadge} aiLabel={d.detail.aiBadge} /></span>
+                      <span className="ep-thumb"><Thumb c={e} typeLabel={d.types[e.type]} aiLabel={d.detail.aiBadge} /></span>
                       <span className="ep-text">
                         <strong>{e.title}</strong>
                         <small>{d.types[e.type]} · {formatDate(e.publishedAt, lang)}{e.durationSeconds ? ` · ${formatDuration(e.durationSeconds)}` : ""}</small>
@@ -110,10 +107,9 @@ export default async function ShowPage({ params }: P) {
               {lead?.youtubeId ? (
                 <VideoPlayer youtubeId={lead.youtubeId} cover title={lead.title}
                   poster={<span className="thumb"><YtImage id={lead.youtubeId} priority /></span>}
-                  labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: lead.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
+                  labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
               ) : <ShowArt title={show.title} kicker={d.detail.show} tone={show.tone} image={show.image} ratio="wide" />}
             </div>
-            {lead?.isDemo && <p className="sci-demo"><Icon name="info" size={14} /> {d.detail.demoVideo}</p>}
             {info(fmt(d.shows.episodes, { count: show.episodes.length }))}
           </aside>
         </div>

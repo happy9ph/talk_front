@@ -1,25 +1,28 @@
-# Contrats frontend pour la future API (proposition)
+# API et données du site
 
-> Ces routes sont des **propositions** issues des besoins de l'interface. Elles ne correspondent pas à des endpoints
-> backend confirmés et **ne sont appelées nulle part** dans cette version : le site fonctionne avec les services de
-> démonstration (`lib/services/mock-content-service.ts`).
+## Ce qui est branché
 
-## Principe de raccordement
+`NEXT_PUBLIC_API_BASE_URL` (sans `/api/v1`) active l'API du dépôt privé `talk_back`. Vide : données de démonstration.
+Les appels partent du serveur Next.js uniquement (`lib/api/content-api.ts`), avec un cache de 15 minutes.
 
-Les pages n'importent que `contentService` (`lib/services/index.ts`), qui implémente l'interface `ContentService`
-(`lib/services/content-service.ts`). Pour brancher FastAPI :
+| Route de l'API | Utilisation |
+|---|---|
+| `GET /api/v1/youtube-latest?max_results=50` | Vidéos de la chaîne (5 minutes et plus : les génériques et annonces sont écartés) |
+| `GET /api/v1/youtube-latest?rubrique=…` | Rattache chaque vidéo à son émission |
+| `GET /api/v1/site/medias` | Médias publiés dans l'app : prédications, podcasts, vidéos |
+| `GET /api/v1/events` | Agenda |
 
-1. Implémenter `ContentService` dans `lib/api/content-api.ts` avec `apiGet()` (déjà prêt).
-2. Dans `lib/services/index.ts`, choisir cette implémentation quand `NEXT_PUBLIC_API_BASE_URL` est défini et passer `DATA_SOURCE` à `"api"`
-   (le `noindex` disparaît alors automatiquement).
-3. Aucune page ni composant n'a besoin d'être réécrit. Les catalogues filtrent aujourd'hui côté client avec
-   `lib/services/query.ts` ; avec un gros volume, la page pourra appeler `contentService.list()` avec les paramètres d'URL.
+Seuls les contenus publiés s'affichent. Si l'API ne répond pas, la dernière page valide reste en ligne. Les émissions et thèmes
+viennent de `lib/catalog/taxonomy.ts`.
+L'indexation reste une décision séparée : `NEXT_PUBLIC_ALLOW_INDEXING=true`.
+
+Le reste de ce document décrit les types de l'interface et des routes **proposées**, pas encore présentes dans l'API.
 
 ## Types échangés (`lib/types/content.ts`)
 
 | Type | Champs principaux |
 |---|---|
-| `Content` | `id, slug, type, title, description, thumbnail?, categories[], language, subtitles[], durationSeconds?, publishedAt, speaker?, youtubeId?, audioUrl?, series?, episode?, bibleReference?, aiGenerated?, featured?, isDemo` |
+| `Content` | `id, slug, type, title, description, thumbnail?, categories[], language, subtitles[], durationSeconds?, publishedAt, speaker?, youtubeId?, audioUrl?, bibleReference?, aiGenerated?, featured?` |
 | `LocalizedContent` | idem, avec `title` et `description` en `{ fr, en, sw }` (si l'API renvoie toutes les langues) |
 | `Category` | `slug, name` (nom dans la langue demandée) |
 | `Speaker` | `slug, name, role` |
@@ -49,7 +52,6 @@ Les pages n'importent que `contentService` (`lib/services/index.ts`), qui implé
 ## Règles
 
 - Aucune clé YouTube ni secret côté navigateur : seules des variables `NEXT_PUBLIC_*` non sensibles sont lues.
-- `isDemo` doit valoir `false` pour les contenus réels ; les données structurées `VideoObject` ne sont émises que dans ce cas.
 - `aiGenerated` doit être renseigné pour tout contenu utilisant des illustrations ou narrations générées par IA.
 - Un podcast sans `audioUrl` ni `youtubeId` affiche un message « audio pas encore disponible » (aucun flux simulé).
 
@@ -63,7 +65,7 @@ Les pages n'importent que `contentService` (`lib/services/index.ts`), qui implé
   "title": "Culte du dimanche", "summary": "…", "description": "…",
   "startsAt": "2026-12-06T10:00:00+02:00", "endsAt": "2026-12-06T12:30:00+02:00",
   "recurrence": "weekly", "venue": { "name": "Viens et Vois Church", "address": null, "city": null },
-  "liveUrl": "https://…", "registerUrl": null, "image": null, "tone": 1, "featured": false, "isDemo": false
+  "liveUrl": "https://…", "registerUrl": null, "image": null, "tone": 1, "featured": false
 }
 ```
 

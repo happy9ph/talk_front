@@ -1,5 +1,5 @@
 // Fonctions pures de recherche, filtrage, tri et pagination sur une liste de contenus resolus.
-// Utilisees par le service de demonstration et par les catalogues cote client. Sans dependance au reseau.
+// Utilisees par les catalogues cote client. Sans dependance au reseau.
 import type { Content, ContentQuery, ContentType, Paginated, SortKey } from "@/lib/types/content";
 
 export const DEFAULT_PAGE_SIZE = 12;
@@ -10,7 +10,7 @@ export const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "
 export function matchesQuery(c: Content, q: string, extra: string[] = []): boolean {
   const terms = normalize(q).split(/\s+/).filter(Boolean);
   if (!terms.length) return true;
-  const haystack = normalize([c.title, c.description, c.bibleReference ?? "", ...extra].join(" "));
+  const haystack = normalize([c.title, c.description, c.bibleReference ?? "", c.speaker ?? "", ...extra].join(" "));
   return terms.every((term) => haystack.includes(term));
 }
 
@@ -20,7 +20,6 @@ export function filterContents(items: Content[], q: ContentQuery, searchExtra?: 
     (!q.category || c.categories.includes(q.category)) &&
     (!q.language || c.language === q.language) &&
     (!q.speaker || c.speaker === q.speaker) &&
-    (!q.series || c.series === q.series) &&
     (!q.show || c.show === q.show) &&
     (!q.q || matchesQuery(c, q.q, searchExtra?.(c))),
   );

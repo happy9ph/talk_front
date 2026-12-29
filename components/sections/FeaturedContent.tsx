@@ -7,13 +7,13 @@ import type { Content } from "@/lib/types/content";
 import { formatDate, formatDurationLong } from "@/lib/utils/format";
 
 // Mise en avant editoriale d'un contenu (grand format, espace sombre).
-export default function FeaturedContent({ c, lang, dict, eyebrow, speakerName }: { c: Content; lang: Locale; dict: Dict; eyebrow: string; speakerName?: string }) {
-  const meta = [dict.types[c.type], speakerName, formatDate(c.publishedAt, lang, "long"), formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · ");
+export default function FeaturedContent({ c, lang, dict, eyebrow }: { c: Content; lang: Locale; dict: Dict; eyebrow: string }) {
+  const meta = [dict.types[c.type], c.speaker, formatDate(c.publishedAt, lang, "long"), formatDurationLong(c.durationSeconds)].filter(Boolean).join(" · ");
   return (
     <section className="block dark featured">
       <div className="container featured-grid">
         <Link href={contentHref(lang, c.slug)} className="featured-media" aria-hidden="true" tabIndex={-1}>
-          <Thumb c={c} typeLabel={dict.types[c.type]} demoLabel={dict.detail.demoBadge} aiLabel={dict.detail.aiBadge} />
+          <Thumb c={c} typeLabel={dict.types[c.type]} aiLabel={dict.detail.aiBadge} />
           <span className="playbtn lg"><Icon name="play" size={28} /></span>
         </Link>
         <div className="featured-text">

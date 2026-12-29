@@ -1,5 +1,5 @@
 // Contrats de donnees frontend. Ces types decrivent ce que l'interface consomme, independamment de la source
-// (donnees de demonstration aujourd'hui, API FastAPI demain). Voir docs/API_CONTRACTS.md.
+// (API Talk The Talk). Voir docs/API_CONTRACTS.md.
 
 export const LOCALES = ["fr", "en", "sw", "ny"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -28,25 +28,23 @@ export type LocalizedContent = {
   subtitles?: Locale[];
   durationSeconds?: number;
   publishedAt: string;
+  /** Nom de l'intervenant. */
   speaker?: string;
   youtubeId?: string;
   audioUrl?: string;
-  series?: string;
-  episode?: number;
+  /** Fichier video heberge par l'API (hors YouTube). Lien signe, a duree limitee. */
+  videoUrl?: string;
   /** Emission Talk The Talk a laquelle appartient le contenu. */
   show?: string;
   bibleReference?: string;
   aiGenerated?: boolean;
   featured?: boolean;
-  /** true pour toute donnee fictive : l'interface l'affiche clairement. */
-  isDemo: boolean;
 };
 
 /** Contenu resolu dans la langue d'affichage : c'est ce que recoivent les composants. */
 export type Content = Omit<LocalizedContent, "title" | "description"> & { title: string; description: string; showTitle?: string };
 
 export type Category = { slug: string; name: string };
-export type Speaker = { slug: string; name: string; role: string; isDemo: boolean };
 /** Emission. `schedule` (horaire de diffusion) et `image`/`logo` restent vides tant que l'equipe ne les a pas fournis. */
 export type Show = {
   slug: string; title: string; tagline: string; description: string; tone: number; category: Category;
@@ -55,8 +53,6 @@ export type Show = {
   playlistId?: string; videos: OfficialVideo[];
 };
 export type OfficialVideo = { youtubeId: string; title: string; publishedAt?: string };
-export type PodcastSeries = { slug: string; title: string; description: string; tone: number; episodes: Content[] };
-export type Collection = { slug: string; title: string; description: string; items: Content[] };
 
 export const SORTS = ["recent", "oldest", "title", "duration"] as const;
 export type SortKey = (typeof SORTS)[number];
@@ -67,7 +63,6 @@ export type ContentQuery = {
   category?: string;
   language?: Locale;
   speaker?: string;
-  series?: string;
   show?: string;
   sort?: SortKey;
   page?: number;
@@ -76,7 +71,6 @@ export type ContentQuery = {
 
 export type Pagination = { page: number; pageSize: number; total: number; totalPages: number };
 export type Paginated<T> = { items: T[]; pagination: Pagination };
-export type SearchResult = Paginated<Content> & { query: string; countsByType: Partial<Record<ContentType, number>> };
 
 /* ---------- Evenements (cultes, prieres, conferences, enregistrements en public) ---------- */
 export const EVENT_KINDS = ["worship", "prayer", "conference", "youth", "live"] as const;
@@ -108,7 +102,6 @@ export type LocalizedChurchEvent = {
   /** Variante graphique de l'affiche de remplacement (0-5). */
   tone: number;
   featured?: boolean;
-  isDemo: boolean;
 };
 
 /** Evenement resolu dans la langue d'affichage. */

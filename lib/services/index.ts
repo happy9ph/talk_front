@@ -1,9 +1,8 @@
-// Point d'entree unique des services frontend. Les pages importent `contentService` d'ici et jamais lib/mock directement.
-// Raccordement backend (mission ulterieure) : implementer ContentService dans lib/api/content-api.ts puis le selectionner
-// ici quand API_BASE_URL est defini. Tant que ce n'est pas fait, le site utilise exclusivement les donnees de demonstration.
-import type { ContentService } from "./content-service";
-import { mockContentService } from "./mock-content-service";
+// Point d'entree unique des services frontend : les pages importent `contentService` d'ici.
+// NEXT_PUBLIC_API_BASE_URL renseigne : contenus publies sur l'API Talk The Talk. Vide : seules les videos officielles des emissions.
+import { apiSource, officialSource } from "@/lib/api/content-api";
+import { API_BASE_URL } from "@/lib/config";
+import { buildContentService } from "./build-content-service";
 
-export const contentService: ContentService = mockContentService;
-export const DATA_SOURCE: "mock" | "api" = "mock";
-export type { ContentService, HomeData } from "./content-service";
+export const contentService = buildContentService(API_BASE_URL ? apiSource : officialSource);
+export type { ContentService } from "./content-service";

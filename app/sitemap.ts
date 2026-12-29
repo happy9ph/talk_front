@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n";
-import { STATIC_PATHS } from "@/lib/routes";
+import { STATIC_PATHS, TYPE_SECTION } from "@/lib/routes";
 import { contentService } from "@/lib/services";
+import { CONTENT_TYPES } from "@/lib/types/content";
 
-// Une entree par page et par langue, avec les alternates hreflang. Contenus fournis par le service (demo aujourd'hui, API demain).
-// Les contenus et evenements de demonstration sont exclus (ils portent aussi un noindex).
+// Une entree par page et par langue, avec les alternates hreflang. Les rubriques encore vides sont exclues.
 const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
   LOCALES.map((l) => ({
     url: `${SITE_URL}/${l}${path}`,
@@ -14,10 +14,11 @@ const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
   }));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [items, events] = await Promise.all([contentService.listAll(DEFAULT_LOCALE), contentService.listEvents(DEFAULT_LOCALE)]);
+  const [items, types, events] = await Promise.all([contentService.listAll(DEFAULT_LOCALE), contentService.listTypes(), contentService.listEvents(DEFAULT_LOCALE)]);
+  const empty = CONTENT_TYPES.filter((t) => t !== "video" && !types.includes(t)).map((t) => `/${TYPE_SECTION[t]}`);
   return [
-    ...STATIC_PATHS.filter((p) => p !== "/search").flatMap((p) => entry(p)),
-    ...items.filter((c) => !c.isDemo).flatMap((c) => entry(`/videos/${c.slug}`, c.publishedAt)),
-    ...events.filter((e) => !e.isDemo).flatMap((e) => entry(`/events/${e.slug}`)),
+    ...STATIC_PATHS.filter((p) => p !== "/search" && !empty.includes(p)).flatMap((p) => entry(p)),
+    ...items.flatMap((c) => entry(`/videos/${c.slug}`, c.publishedAt)),
+    ...events.flatMap((e) => entry(`/events/${e.slug}`)),
   ];
 }

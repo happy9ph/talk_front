@@ -5,6 +5,7 @@ import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
 import ShareButton from "@/components/media/ShareButton";
 import VideoPlayer from "@/components/media/VideoPlayer";
+import YoutubeLink from "@/components/media/YoutubeLink";
 import YtImage from "@/components/media/YtImage";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -15,7 +16,7 @@ import { contentService } from "@/lib/services";
 import { pageMetadata } from "@/lib/seo";
 import type { ContentType } from "@/lib/types/content";
 import { formatDate, formatDurationLong, isoDuration } from "@/lib/utils/format";
-import { fmt } from "@/lib/utils/text";
+import { ytWatchUrl } from "@/lib/utils/youtube";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
 
@@ -31,8 +32,6 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!c) return {};
   return pageMetadata(lang, `/videos/${slug}`, c.title, c.description.slice(0, 160), {
     openGraph: { type: c.youtubeId ? "video.other" : "article", ...(c.thumbnail ? { images: [c.thumbnail] } : {}) },
-    // Contenu de demonstration : jamais indexe, meme une fois le site ouvert aux moteurs.
-    ...(c.isDemo ? { robots: { index: false, follow: true } } : {}),
   });
 }
 
@@ -46,20 +45,13 @@ export default async function DetailPage({ params }: P) {
   const d = getDict(lang);
   const c = await contentService.getBySlug(lang, slug);
   if (!c) notFound();
-  const [related, speakers, categories, series] = await Promise.all([
-    contentService.getRelated(lang, c, 4), contentService.getSpeakers(lang), contentService.getCategories(lang),
-    c.series ? contentService.getPodcastSeries(lang) : Promise.resolve([]),
-  ]);
-  const speaker = speakers.find((s) => s.slug === c.speaker);
-  const serie = series.find((s) => s.slug === c.series);
+  const [related, categories] = await Promise.all([contentService.getRelated(lang, c, 4), contentService.getCategories(lang)]);
   const cats = categories.filter((k) => c.categories.includes(k.slug));
   const section = NAV_KEY[c.type];
   const typeLabel = d.types[c.type];
-  const spk = Object.fromEntries(speakers.map((s) => [s.slug, s.name]));
   const poster = <Thumb c={c} typeLabel={typeLabel} showDuration={false} priority variant="hero" />;
 
-  // Donnees structurees : uniquement pour un contenu reel (jamais pour les donnees de demonstration).
-  const jsonLd = !c.isDemo && c.youtubeId ? {
+  const jsonLd = c.youtubeId ? {
     "@context": "https://schema.org", "@type": "VideoObject", name: c.title, description: c.description,
     uploadDate: c.publishedAt, duration: isoDuration(c.durationSeconds), inLanguage: c.language,
     thumbnailUrl: c.thumbnail ? [c.thumbnail] : undefined, embedUrl: `https://www.youtube-nocookie.com/embed/${c.youtubeId}`,
@@ -74,7 +66,14 @@ export default async function DetailPage({ params }: P) {
             { href: `/${lang}`, label: d.nav.home }, { href: `/${lang}/${TYPE_SECTION[c.type]}`, label: d.nav[section] }, { label: c.title },
           ]} />
           {c.youtubeId ? (
-            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: c.isDemo ? d.detail.demoUnavailable : d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
+            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
+          ) : c.videoUrl ? (
+            <div className="player"><video controls playsInline preload="metadata" src={c.videoUrl} poster={c.thumbnail} aria-label={c.title} /></div>
+          ) : c.audioUrl ? (
+            <div className="player">
+              {poster}
+              <audio className="player-audio" controls preload="metadata" src={c.audioUrl} aria-label={c.title} />
+            </div>
           ) : (
             <div className="player">
               {poster}
@@ -84,17 +83,16 @@ export default async function DetailPage({ params }: P) {
               </div>
             </div>
           )}
-          {c.isDemo && c.youtubeId && <p className="demo-note"><Icon name="info" size={16} /> {d.detail.demoVideo}</p>}
         </div>
       </div>
 
       <div className="container detail-body">
         <div className="detail-main">
-          <p className="eyebrow">{typeLabel}{serie ? ` · ${serie.title} · ${fmt(d.podcasts.episode, { n: c.episode ?? 1 })}` : ""}</p>
+          <p className="eyebrow">{typeLabel}</p>
           <h1>{c.title}</h1>
           <div className="detail-actions">
             <ShareButton title={c.title} label={d.detail.share} copiedLabel={d.detail.shareCopied} failedLabel={d.detail.shareFailed} />
-            {c.isDemo && <span className="badge demo">{d.detail.demoBadge}</span>}
+            {c.youtubeId && <YoutubeLink href={ytWatchUrl(c.youtubeId)} label={d.detail.openOnYoutube} />}
             {c.aiGenerated && <span className="badge ai">{d.detail.aiBadge}</span>}
           </div>
           {c.aiGenerated && <p className="notice ai" role="note"><Icon name="sparkle" size={16} /> {d.detail.aiNotice}</p>}
@@ -108,9 +106,8 @@ export default async function DetailPage({ params }: P) {
           <dl>
             <div><dt>{d.detail.published}</dt><dd>{formatDate(c.publishedAt, lang, "long")}</dd></div>
             {c.durationSeconds ? <div><dt>{d.detail.duration}</dt><dd>{formatDurationLong(c.durationSeconds)}</dd></div> : null}
-            {speaker && <div><dt>{d.detail.speaker}</dt><dd><Link href={`/${lang}/preachings?speaker=${speaker.slug}#catalog`}>{speaker.name}</Link><small>{speaker.role}</small></dd></div>}
+            {c.speaker && <div><dt>{d.detail.speaker}</dt><dd>{c.speaker}</dd></div>}
             {c.show && c.showTitle && <div><dt>{d.detail.show}</dt><dd><Link href={`/${lang}/shows/${c.show}`}>{c.showTitle}</Link></dd></div>}
-            {serie && <div><dt>{d.detail.series}</dt><dd><Link href={`/${lang}/podcasts`}>{serie.title}</Link></dd></div>}
             <div><dt>{d.detail.originalLanguage}</dt><dd>{LOCALE_NAMES[c.language]}</dd></div>
             {c.subtitles?.length ? <div><dt>{d.detail.subtitles}</dt><dd>{c.subtitles.map((l) => LOCALE_NAMES[l]).join(", ")}</dd></div> : null}
             {cats.length > 0 && (
@@ -124,7 +121,7 @@ export default async function DetailPage({ params }: P) {
         <section className="block alt" aria-labelledby="related-title">
           <div className="container">
             <div className="section-heading"><div><h2 id="related-title">{d.detail.related}</h2></div></div>
-            <div className="cards">{related.map((r) => <ContentCard key={r.id} c={r} lang={lang} dict={d} speakerName={r.speaker ? spk[r.speaker] : undefined} />)}</div>
+            <div className="cards">{related.map((r) => <ContentCard key={r.id} c={r} lang={lang} dict={d} />)}</div>
           </div>
         </section>
       )}

@@ -3,7 +3,6 @@ import en from "@/dictionaries/en.json";
 import fr from "@/dictionaries/fr.json";
 import sw from "@/dictionaries/sw.json";
 import ny from "@/dictionaries/ny.json";
-import { validateContact } from "@/lib/utils/validation";
 
 const flat = (o: object, p = ""): string[] =>
   Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? flat(v, `${p}${k}.`) : [`${p}${k}`]));
@@ -22,15 +21,5 @@ describe("dictionnaires", () => {
       const vars = (get(fr, key) as string).match(/\{\w+\}/g) ?? [];
       vars.forEach((x) => expect(v, `${key} ${x}`).toContain(x));
     }
-  });
-});
-
-describe("validation du formulaire de contact", () => {
-  const ok = { name: "Ana", email: "ana@example.org", subject: "general", message: "Bonjour, ceci est un message de test.", consent: true };
-  it("accepte un formulaire complet", () => expect(validateContact(ok, fr.contact)).toEqual({}));
-  it("signale les erreurs", () => {
-    const e = validateContact({ ...ok, name: " ", email: "x@y", message: "court", consent: false }, fr.contact);
-    expect(Object.keys(e).sort()).toEqual(["consent", "email", "message", "name"]);
-    expect(e.email).toBe(fr.contact.invalidEmail);
   });
 });

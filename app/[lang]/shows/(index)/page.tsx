@@ -22,7 +22,6 @@ export default async function ShowsPage({ params }: LangParams) {
         <ShowsExplorer lang={lang} t={{ find: t.find, findLabel: t.findLabel, all: t.all, tabsLabel: t.tabsLabel, none: t.none, reset: t.reset, kicker: d.detail.show, watch: t.watchShow, latest: t.latestVideo }}
           shows={shows.map((s) => ({ slug: s.slug, title: s.title, tagline: s.tagline, tone: s.tone, image: s.image, category: s.category,
             youtubeId: s.videos[0]?.youtubeId, latest: s.videos[0] ? tidyClipTitle(s.videos[0].title, s.title) : undefined }))} />
-        <p className="show-provisional">{t.provisional}</p>
       </div>
     </section>
   );

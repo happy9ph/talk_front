@@ -76,7 +76,6 @@ html[data-theme="dark"] .notice.ai, html[data-theme="dark"] .give-pending { back
 html[data-theme="dark"] .ai-callout { background: rgba(176, 138, 62, .1); color: var(--warn-text); }
 html[data-theme="dark"] .ai-callout svg { color: #d6ac5c; }
 html[data-theme="dark"] .badge.ai { background: var(--warn-bg); color: var(--warn-text); }
-html[data-theme="dark"] .detail-actions .badge.demo { background: var(--surface-2); color: var(--muted); }
 html[data-theme="dark"] .rail-btn { background: var(--surface-2); border-color: var(--border); color: var(--text); }
 html[data-theme="dark"] .rail-btn:hover, html[data-theme="dark"] .pg-num[aria-current="page"] { background: var(--fg-strong); border-color: var(--fg-strong); color: var(--on-ink); }
 html[data-theme="dark"] :is(.pg-btn, .pg-num) { background: var(--surface-2); }

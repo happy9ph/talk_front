@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!m) return {};
   const { slug } = await params;
   const e = await contentService.getEvent(m.lang, slug);
-  return e ? pageMetadata(m.lang, `/events/${slug}`, e.title, e.summary, { kicker: m.d.events.kinds[e.kind], ...(e.isDemo ? { robots: { index: false, follow: true } } : {}) }) : {};
+  return e ? pageMetadata(m.lang, `/events/${slug}`, e.title, e.summary, { kicker: m.d.events.kinds[e.kind] }) : {};
 }
 
 export default async function EventPage({ params }: Params) {
@@ -36,10 +36,9 @@ export default async function EventPage({ params }: Params) {
   const t = d.events;
   const others = (await contentService.listEvents(lang)).filter((x) => x.id !== e.id).slice(0, 3);
   const pageUrl = `${SITE_URL}/${lang}/events/${e.slug}`;
-  // Donnees structurees : uniquement pour un evenement reel (jamais pour les donnees de demonstration).
   const online = e.liveUrl ? { "@type": "VirtualLocation", url: e.liveUrl } : null;
   const place = e.venue ? { "@type": "Place", name: e.venue.name, address: { "@type": "PostalAddress", ...(e.venue.address ? { streetAddress: e.venue.address } : {}), addressLocality: e.venue.city ?? undefined, addressCountry: "ZM" } } : null;
-  const jsonLd = e.isDemo ? null : {
+  const jsonLd = {
     "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.summary, url: pageUrl,
     startDate: e.startsAt, endDate: e.endsAt, eventStatus: "https://schema.org/EventScheduled", inLanguage: lang,
     eventAttendanceMode: `https://schema.org/${place && online ? "Mixed" : place ? "Offline" : "Online"}EventAttendanceMode`,
@@ -51,7 +50,7 @@ export default async function EventPage({ params }: Params) {
 
   return (
     <>
-      {jsonLd && <JsonLd data={jsonLd} />}
+      <JsonLd data={jsonLd} />
       <section className="ev-hero">
         <div className="container">
           <Breadcrumbs label={d.a11y.breadcrumb} items={[{ href: `/${lang}`, label: d.nav.home }, { href: `/${lang}/events`, label: t.title }, { label: e.title }]} />
@@ -60,7 +59,6 @@ export default async function EventPage({ params }: Params) {
               <p className="ev-hero-meta">
                 <span className="ev-kind-txt">{t.kinds[e.kind]}</span>
                 {e.recurrence === "weekly" && <span className="ev-pill">{t.weekly}</span>}
-                {e.isDemo && <span className="badge demo">{d.detail.demoBadge}</span>}
               </p>
               <h1>{e.title}</h1>
               <p className="lede">{e.summary}</p>
@@ -84,7 +82,7 @@ export default async function EventPage({ params }: Params) {
               <p className="ev-tz"><Icon name="info" size={15} />{t.timezoneNote}</p>
             </div>
             <div className="ev-hero-poster">
-              <EventPoster e={e} lang={lang} kindLabel={t.kinds[e.kind]} demoLabel={d.detail.demoBadge} size="lg" priority />
+              <EventPoster e={e} lang={lang} kindLabel={t.kinds[e.kind]} size="lg" priority />
             </div>
           </div>
         </div>

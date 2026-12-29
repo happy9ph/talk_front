@@ -3,6 +3,7 @@ import CatalogSection from "@/components/content/CatalogSection";
 import FormatNav from "@/components/navigation/FormatNav";
 import PageHero from "@/components/content/PageHero";
 import Icon from "@/components/ui/Icon";
+import { RubricEmpty } from "@/components/ui/States";
 import { contentService } from "@/lib/services";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
 
@@ -18,10 +19,12 @@ export default async function BibleStoriesPage({ params }: LangParams) {
     <>
       <PageHero variant="stories" title={d.bibleStories.title} intro={d.bibleStories.intro}>
         <FormatNav lang={lang} d={d} current="bible-stories" />
-        <p className="ai-callout" role="note"><Icon name="sparkle" size={18} /> <span>{d.bibleStories.aiNotice}</span></p>
+        {items.some((c) => c.aiGenerated) && <p className="ai-callout" role="note"><Icon name="sparkle" size={18} /> <span>{d.bibleStories.aiNotice}</span></p>}
       </PageHero>
-      <CatalogSection title={d.bibleStories.catalog} lang={lang} dict={d} items={items} categories={categories}
-        filters={["category", "language"]} variant="story" />
+      {items.length ? (
+        <CatalogSection title={d.bibleStories.catalog} lang={lang} dict={d} items={items} categories={categories}
+          filters={["category", "language"]} variant="story" />
+      ) : <RubricEmpty lang={lang} d={d} icon="bible-story" />}
     </>
   );
 }
