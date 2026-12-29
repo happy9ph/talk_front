@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/content/PageHero";
+import DonateForm from "@/components/support/DonateForm";
 import GiveMethods, { type GiveDict } from "@/components/support/GiveMethods";
 import Icon, { type IconName } from "@/components/ui/Icon";
 import { metaLang, pageMetadata, resolveLang, type LangParams } from "@/lib/seo";
-import { SUPPORT_DETAILS, hasSupportDetails } from "@/lib/support";
+import { DONATIONS_ONLINE, SUPPORT_DETAILS, hasSupportDetails } from "@/lib/support";
 
 export async function generateMetadata({ params }: LangParams): Promise<Metadata> {
   const m = await metaLang(params);
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 }
 
 // Page de soutien : moyens de don (Mobile Money, virement, carte/PayPal, sur place).
-// Aucun paiement n'est traite sur ce site : les coordonnees viennent de lib/support.ts et restent « A communiquer » tant qu'elles sont vides.
+// Don en ligne (DONATIONS_ONLINE) : fenetre du prestataire, verifie par l'API. Aucune donnee de carte ne passe par ce site ; sinon les coordonnees viennent de lib/support.ts et restent « A communiquer » tant qu'elles sont vides.
 export default async function SupportPage({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
   const s = d.support;
@@ -29,9 +30,12 @@ export default async function SupportPage({ params }: LangParams) {
       <section className="block give-block" id="give" aria-labelledby="give-title">
         <div className="container">
           <div className="section-heading"><div><h2 id="give-title">{s.giveTitle}</h2><p>{s.giveIntro}</p></div></div>
-          {!ready && <p className="notice give-pending" role="note"><Icon name="info" size={18} /> <span>{s.pendingDetails}</span></p>}
+          {!ready && !DONATIONS_ONLINE && <p className="notice give-pending" role="note"><Icon name="info" size={18} /> <span>{s.pendingDetails}</span></p>}
           <div className="give-layout">
-            <GiveMethods t={s as unknown as GiveDict} details={SUPPORT_DETAILS} />
+            <div className="give-main">
+              {DONATIONS_ONLINE && <DonateForm t={d.donate} />}
+              {(ready || !DONATIONS_ONLINE) && <GiveMethods t={s as unknown as GiveDict} details={SUPPORT_DETAILS} />}
+            </div>
             <aside className="trust">
               <span className="trust-icon"><Icon name="shield" size={22} /></span>
               <h3>{s.securityTitle}</h3>
