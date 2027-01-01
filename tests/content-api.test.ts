@@ -1,6 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { apiSource, eventToChurchEvent, mediaToContent, videoToContent, type ApiMedia, type ApiVideo } from "@/lib/api/content-api";
+import { apiSource, eventToChurchEvent, mediaToContent, resolveFile, videoToContent, type ApiFeedItem, type ApiMedia, type ApiVideo } from "@/lib/api/content-api";
 import { buildContentService } from "@/lib/services/build-content-service";
+
+// Lu au chargement de lib/config.
+vi.hoisted(() => { process.env.NEXT_PUBLIC_API_BASE_URL = "https://api.test"; });
 
 const video = (over: Partial<ApiVideo> = {}): ApiVideo => ({
   id: "gtvLWngdXIg", title: "DO IT ANYWAY: THE RENEWAL OF INTELLIGENCE", description: "", thumbnail_url: "https://i.ytimg.com/vi/gtvLWngdXIg/hqdefault.jpg",
@@ -33,7 +36,7 @@ describe("API -> contenus du site", () => {
 
   it("un media audio devient un podcast ecoutable, la langue manquante reprend le francais", () => {
     const c = mediaToContent(media);
-    expect(c).toMatchObject({ type: "podcast", audioUrl: media.file_url, categories: ["prayer"], speaker: "Pasteur Test" });
+    expect(c).toMatchObject({ type: "podcast", audioUrl: `/api/media/media/${media.id}/file`, categories: ["prayer"], speaker: "Pasteur Test" });
     expect(c.title.en).toBe("Écouter Dieu");
   });
 
@@ -43,7 +46,7 @@ describe("API -> contenus du site", () => {
   });
 
   it("n'affiche que les contenus publies, sans les generiques ni rien d'invente", async () => {
-    mockApi({ "/youtube-latest?max_results=50": { items: [video(), video({ id: "logo", duration_seconds: 10 })] }, "/site/medias": [media], "/events": [] });
+    mockApi({ "/youtube-latest?max_results=50": { items: [video(), video({ id: "logo", duration_seconds: 10 })] }, "/site/medias": [media], "/site/feed": [], "/site/stories": [], "/events": [] });
     const service = buildContentService(apiSource);
     // Le classement par emission echoue (503) : les videos restent, l'emission connue du site aussi.
     expect((await service.listAll("fr", "video")).map((c) => [c.youtubeId, c.show])).toEqual([["gtvLWngdXIg", "do-it-anyway"]]);
@@ -65,5 +68,48 @@ describe("API -> contenus du site", () => {
     const items = await buildContentService(apiSource).listAll("fr");
     expect(items.map((c) => c.youtubeId)).toEqual(["gtvLWngdXIg", "xGKadgEURZo", "KMVwUG03p7w"]);
     expect(await apiSource.events()).toEqual([]);
+  });
+});
+
+const feedItem = (over: Partial<ApiFeedItem>): ApiFeedItem => ({
+  id: "post_1", kind: "event_promo", title: "Annonce", description: null, author_name: null, video_url: null, youtube_id: null, tiktok_id: null,
+  facebook_url: null, thumbnail_url: null, duration_seconds: null, aspect_ratio: null, event_id: null, published_at: "2027-01-01T08:00:00Z", expires_at: null, ...over,
+});
+
+describe("publications de l'app", () => {
+  const exhortation = feedItem({ id: "post_2", kind: "pastor_status", author_name: "Pasteur Test", video_url: "https://s3.example/v.mp4", published_at: "2027-01-01T09:00:00Z", expires_at: "2027-01-02T09:00:00Z" });
+
+  it("une exhortation disparait a l'heure dite, l'annonce reste, sans doublon dans le catalogue", async () => {
+    mockApi({
+      "/youtube-latest?max_results=50": { items: [video(), video({ id: "abcdefghijk" })] }, "/site/medias": [], "/site/stories": [], "/events": [],
+      "/site/feed": [feedItem({ youtube_id: "abcdefghijk" }), exhortation, feedItem({ id: "yt_lmnopqrstuv", kind: "child_story", title: "Noah", youtube_id: "lmnopqrstuv", author_name: "Autre chaine" })],
+    });
+    const service = buildContentService(apiSource);
+    expect((await service.listNews(new Date("2027-01-02T08:00:00Z"))).map((n) => [n.id, n.kind])).toEqual([["post_2", "exhortation"], ["post_1", "announcement"]]);
+    expect((await service.listNews(new Date("2027-01-02T10:00:00Z"))).map((n) => n.id)).toEqual(["post_1"]);
+    expect((await service.listAll("fr", "video")).map((c) => c.youtubeId)).toEqual(["gtvLWngdXIg"]);
+    expect(await service.listAll("fr", "bible-story")).toMatchObject([{ slug: "noah-lmnopqrstuv", channelName: "Autre chaine" }]);
+    // Les Bible Stories restent dans leur section.
+    expect((await service.listAll("fr")).map((c) => c.type)).toEqual(["video"]);
+    expect(await service.getRelated("fr", (await service.listAll("fr"))[0])).toEqual([]);
+  });
+
+  it("une API sans ces routes n'empeche pas le site de s'afficher", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => (url.includes("/site/") && !url.endsWith("medias") ? new Response("", { status: 404 }) : Response.json(url.includes("youtube") ? { items: [video()] } : []))));
+    expect(await apiSource.contents()).toHaveLength(1);
+    expect(await apiSource.news()).toEqual([]);
+  });
+
+  it("redemande un lien de fichier perime, refuse une exhortation terminee", async () => {
+    const signed = (date: string) => `https://s3.example/v.mp4?X-Amz-Date=${date}&X-Amz-Expires=21600`;
+    vi.useFakeTimers({ now: new Date("2027-01-01T20:00:00Z") });
+    const replies = [signed("20270101T090000Z"), signed("20270101T200000Z")];
+    vi.stubGlobal("fetch", vi.fn(async (_: string, init: RequestInit) => Response.json([{ ...exhortation, video_url: replies[init.cache === "no-store" ? 1 : 0] }])));
+    expect(await resolveFile("feed", "post_2", "video")).toBe(replies[1]);
+    vi.setSystemTime(new Date("2027-01-02T09:00:01Z"));
+    expect(await resolveFile("feed", "post_2", "video")).toBeNull();
+    expect(await resolveFile("feed", "post_2", "constructor")).toBeNull();
+    expect(await resolveFile("toString", "post_2", "video")).toBeNull();
+    vi.useRealTimers();
   });
 });

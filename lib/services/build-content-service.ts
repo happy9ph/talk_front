@@ -2,7 +2,7 @@
 // Les emissions et themes viennent de lib/catalog : le backend ne les gere pas.
 import { CLIPS } from "@/lib/catalog/clips";
 import { CATEGORIES, SHOWS } from "@/lib/catalog/taxonomy";
-import { CONTENT_TYPES, type ChurchEvent, type Content, type ContentType, type Locale, type LocalizedChurchEvent, type LocalizedContent, type LocalizedText, type Show } from "@/lib/types/content";
+import { CONTENT_TYPES, type ChurchEvent, type Content, type ContentType, type Locale, type LocalizedChurchEvent, type LocalizedContent, type LocalizedText, type NewsItem, type Show } from "@/lib/types/content";
 import type { ContentService } from "./content-service";
 import { clipEpisodeHref } from "@/lib/utils/clips";
 import { ytThumb } from "@/lib/utils/youtube";
@@ -20,6 +20,7 @@ const resolve = (c: LocalizedContent, l: Locale): Content => {
 export type ContentSource = {
   contents(): Promise<LocalizedContent[]>;
   events(now?: Date): Promise<LocalizedChurchEvent[]>;
+  news(): Promise<NewsItem[]>;
 };
 
 const resolveAll = (contents: LocalizedContent[], l: Locale) => sortContents(contents.map((c) => resolve(c, l)));
@@ -40,7 +41,7 @@ export function buildContentService(source: ContentSource): ContentService {
   return {
     async listAll(l, type?: ContentType) {
       const items = await all(l);
-      return type ? items.filter((c) => c.type === type) : items;
+      return items.filter((c) => (type ? c.type === type : c.type !== "bible-story"));
     },
     async listTypes() {
       const used = new Set((await source.contents()).map((c) => c.type));
@@ -50,7 +51,7 @@ export function buildContentService(source: ContentSource): ContentService {
       return (await all(l)).find((c) => c.slug === slug) ?? null;
     },
     async getRelated(l, content, limit = 4) {
-      const others = (await all(l)).filter((c) => c.id !== content.id);
+      const others = (await all(l)).filter((c) => c.id !== content.id && (c.type === "bible-story") === (content.type === "bible-story"));
       const score = (c: Content) =>
         (c.type === content.type ? 2 : 0) +
         c.categories.filter((x) => content.categories.includes(x)).length;
@@ -82,6 +83,11 @@ export function buildContentService(source: ContentSource): ContentService {
     },
     async listEventSlugs() {
       return (await source.events()).map((e) => e.slug);
+    },
+    async listNews(now = new Date()) {
+      return (await source.news())
+        .filter((n) => !n.expiresAt || new Date(n.expiresAt) > now)
+        .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     },
     async listClips(l) {
       return CLIPS.map((c) => {

@@ -2,7 +2,7 @@
 
 ## Ce qui est branché
 
-`NEXT_PUBLIC_API_BASE_URL` (sans `/api/v1`) active l'API du dépôt privé `talk_back`. Vide : données de démonstration.
+`NEXT_PUBLIC_API_BASE_URL` (sans `/api/v1`) active l'API du dépôt privé `talk_back`. Vide : vidéos officielles des émissions seulement.
 Les appels partent du serveur Next.js uniquement (`lib/api/content-api.ts`), avec un cache de 15 minutes.
 
 | Route de l'API | Utilisation |
@@ -10,7 +10,13 @@ Les appels partent du serveur Next.js uniquement (`lib/api/content-api.ts`), ave
 | `GET /api/v1/youtube-latest?max_results=50` | Vidéos de la chaîne (5 minutes et plus : les génériques et annonces sont écartés) |
 | `GET /api/v1/youtube-latest?rubrique=…` | Rattache chaque vidéo à son émission |
 | `GET /api/v1/site/medias` | Médias publiés dans l'app : prédications, podcasts, vidéos |
-| `GET /api/v1/events` | Agenda |
+| `GET /api/v1/site/feed` | Annonces et exhortations en cours (accueil, page de l'événement lié), vidéos Bible Stories |
+| `GET /api/v1/site/stories` | Histoires pour enfants à lire (Bible Stories) |
+| `GET /api/v1/events` | Agenda et affiches |
+
+Les fichiers du stockage ont des liens signés de quelques heures : les pages pointent vers `/api/media/{feed,media,event}/{id}/{video,file,image}`,
+qui redirige vers un lien encore valable. Une exhortation terminée disparaît de l'accueil et son fichier répond 404.
+Les Bible Stories ne s'affichent que dans leur section. Opportunités, commentaires, j'aime, livres et plans de lecture restent dans l'app.
 
 Seuls les contenus publiés s'affichent. Si l'API ne répond pas, la dernière page valide reste en ligne. Les émissions et thèmes
 viennent de `lib/catalog/taxonomy.ts`.

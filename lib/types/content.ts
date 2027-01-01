@@ -34,11 +34,39 @@ export type LocalizedContent = {
   audioUrl?: string;
   /** Fichier video heberge par l'API (hors YouTube). Lien signe, a duree limitee. */
   videoUrl?: string;
+  tiktokId?: string;
+  facebookUrl?: string;
+  /** Largeur / hauteur de la video, si connue. */
+  aspectRatio?: number;
+  /** Chaine YouTube d'origine, quand ce n'est pas la chaine officielle. */
+  channelName?: string;
+  /** Histoire pour enfants a lire (texte valide par l'equipe). */
+  story?: Story;
   /** Emission Talk The Talk a laquelle appartient le contenu. */
   show?: string;
   bibleReference?: string;
   aiGenerated?: boolean;
   featured?: boolean;
+};
+
+export type Story = { verseText: string; pages: string[]; lesson: string; questions: string[]; prayer: string; ageGroup: string };
+
+/** Annonce ou exhortation publiee dans l'app. Une exhortation disparait a `expiresAt`. */
+export type NewsItem = {
+  id: string;
+  kind: "announcement" | "exhortation";
+  title: string;
+  description: string;
+  author?: string;
+  thumbnail?: string;
+  youtubeId?: string;
+  tiktokId?: string;
+  facebookUrl?: string;
+  videoUrl?: string;
+  aspectRatio?: number;
+  eventId?: string;
+  publishedAt: string;
+  expiresAt?: string;
 };
 
 /** Contenu resolu dans la langue d'affichage : c'est ce que recoivent les composants. */
@@ -73,7 +101,7 @@ export type Pagination = { page: number; pageSize: number; total: number; totalP
 export type Paginated<T> = { items: T[]; pagination: Pagination };
 
 /* ---------- Evenements (cultes, prieres, conferences, enregistrements en public) ---------- */
-export const EVENT_KINDS = ["worship", "prayer", "conference", "youth", "live"] as const;
+export const EVENT_KINDS = ["worship", "prayer", "conference", "youth", "live", "event"] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
 /** Lieu d'un evenement. Adresse et ville restent vides (null) tant que l'equipe ne les a pas communiquees. */

@@ -8,7 +8,7 @@ const t = (s: string): LocalizedText => ({ fr: s, en: `${s} (en)`, sw: s });
 const event = (slug: string, startsAt: string, endsAt: string, over: Partial<LocalizedChurchEvent> = {}): LocalizedChurchEvent =>
   ({ id: slug, slug, kind: "worship", tone: 0, title: t(slug), summary: t(slug), description: t(slug), startsAt, endsAt, ...over });
 const service = buildContentService({
-  contents: async () => [],
+  contents: async () => [], news: async () => [],
   events: async () => [
     event("conference", "2027-01-20T08:00:00Z", "2027-01-22T16:00:00Z", { kind: "conference" }),
     event("culte", "2027-01-17T07:00:00Z", "2027-01-17T10:00:00Z", { recurrence: "weekly" }),

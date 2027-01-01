@@ -71,6 +71,23 @@
     "alsoTitle": "More to watch",
     "alsoText": "The latest episodes and testimonies from the channel."
   },
+  "news": {
+    "title": "Happening now",
+    "text": "Church announcements and today's exhortations.",
+    "announcement": "Announcement",
+    "exhortation": "Exhortation",
+    "hoursLeft": "{n} h left",
+    "endingSoon": "Ending soon",
+    "eventLink": "See the event",
+    "unavailable": "This video is no longer available."
+  },
+  "story": {
+    "lesson": "What we learn",
+    "questions": "Let's talk about it",
+    "prayer": "Prayer",
+    "age": "Ages {age}",
+    "aiNotice": "Story written with the help of AI, from the verse quoted. It does not replace the Bible text."
+  },
   "catalog": {
     "searchPlaceholder": "Search a title, theme or passage…",
     "searchLabel": "Search this catalogue",
@@ -191,7 +208,8 @@
     "videoUnavailable": "This video is not available right now.",
     "openOnYoutube": "Open on YouTube",
     "retry": "Try again",
-    "loadingVideo": "Loading video…"
+    "loadingVideo": "Loading video…",
+    "channel": "Channel"
   },
   "search": {
     "title": "Search",
@@ -439,7 +457,8 @@
       "prayer": "Prayer",
       "conference": "Conference",
       "youth": "Youth",
-      "live": "Live recording"
+      "live": "Live recording",
+      "event": "Event"
     }
   },
   "clips": {

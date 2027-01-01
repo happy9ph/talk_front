@@ -1,0 +1,20 @@
+/* Annonces et exhortations : memes vignettes que les extraits. */
+.news-item { flex: 0 0 var(--cc-w); scroll-snap-align: start; }
+.news-item .clip-card { display: block; width: 100%; padding: 0; border: 0; font: inherit; text-align: left; cursor: pointer; }
+.news-item .cc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.news-item .cc-k i { background: var(--ardoise-light); }
+.news-item .is-exhortation .cc-k i { background: #e0b566; }
+.news-item small { font-size: .78rem; color: rgba(255, 255, 255, .78); }
+.news-shelf .sm-cap p small { display: block; font-weight: 400; color: #c3cddb; }
+.news-shelf .sm-cap .news-desc { flex-basis: 100%; font-weight: 400; font-size: .92rem; color: #c3cddb; white-space: pre-line; overflow-wrap: anywhere; max-height: 4.5em; overflow-y: auto; }
+
+/* Histoire a lire */
+.story { max-width: 66ch; font-size: 1.14rem; line-height: 1.75; }
+.story blockquote { margin: 0 0 28px; padding: 4px 0 4px 20px; border-left: 3px solid var(--ardoise); font-family: var(--font-serif); font-style: italic; }
+.story blockquote cite { display: block; margin-top: 6px; font-size: .92rem; color: var(--muted); }
+.story p { margin-bottom: 14px; }
+.story h2 { font-size: 1.25rem; margin: 32px 0 10px; }
+.story li { margin-bottom: 6px; }
+
+/* Video verticale dans la page de detail */
+.detail-clip { max-width: min(420px, calc((100svh - 220px) * 9 / 16)); min-width: 260px; margin: 0 auto; }

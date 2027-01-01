@@ -3,6 +3,7 @@ import Link from "next/link";
 import ClipShelf from "@/components/clips/ClipShelf";
 import ContentCard from "@/components/content/ContentCard";
 import EventPromo from "@/components/events/EventPromo";
+import NewsShelf from "@/components/news/NewsShelf";
 import Thumb from "@/components/content/Thumb";
 import VideoWall, { type WallEvent, type WallTile } from "@/components/media/VideoWall";
 import Rail from "@/components/sections/Rail";
@@ -30,14 +31,14 @@ export async function generateMetadata({ params }: LangParams): Promise<Metadata
 export default async function Home({ params }: LangParams) {
   const { lang, d } = await resolveLang(params);
   const h = d.home;
-  const [all, shows, events, clips] = await Promise.all([
-    contentService.listAll(lang), contentService.getShows(lang),
-    contentService.listEvents(lang), getClipFeed(lang),
+  const [all, stories, shows, events, clips, news] = await Promise.all([
+    contentService.listAll(lang), contentService.listAll(lang, "bible-story"), contentService.getShows(lang),
+    contentService.listEvents(lang), getClipFeed(lang), contentService.listNews(),
   ]);
   const byType = (t: ContentType, n = 8) => all.filter((c) => c.type === t).slice(0, n);
   // Une rubrique n'apparait que si elle a au moins un contenu publie.
-  const preachings = byType("preaching"), teachings = byType("teaching", 3), podcasts = byType("podcast", 3), stories = byType("bible-story");
-  const has = (t: ContentType) => all.some((c) => c.type === t);
+  const preachings = byType("preaching"), teachings = byType("teaching", 3), podcasts = byType("podcast", 3);
+  const has = (t: ContentType) => [...all, ...stories].some((c) => c.type === t);
   // Mur video : une tuile par emission officielle (vraie miniature YouTube).
   const tiles: WallTile[] = shows.filter((s) => s.videos.length).map((s) => ({
     key: s.slug, title: s.title, kicker: s.tagline, sub: s.videos[0].title, tone: s.tone, youtubeId: s.videos[0].youtubeId, playlistId: s.playlistId, href: `/${lang}/shows/${s.slug}`,
@@ -62,6 +63,9 @@ export default async function Home({ params }: LangParams) {
             ...([["preaching", d.nav.preachings], ["teaching", d.nav.teachings], ["podcast", d.nav.podcasts], ["bible-story", d.nav.bibleStories]] as const).filter(([t]) => has(t)).map(([t, label]) => ({ href: sectionHref(lang, t), label }))]}
           labels={{ region: d.a11y.carousel, intro: h.wallIntro, play: d.detail.play, all: h.allVideos, allText: h.allVideosText, shows: d.nav.shows, showsText: d.shows.intro, library: h.wallLibrary, close: d.a11y.close, watch: h.heroWatch, more: d.nav.more, explore: h.wallExplore, langs: h.heroLangs, agenda: d.nav.events, noEvent: d.events.empty, church: `Viens et Vois Church · ${CHURCH_CITY}`, about: d.nav.about, support: d.nav.support, search: d.nav.search, events: d.nav.events, menu: d.a11y.menu, closeMenu: d.a11y.closeMenu, player: playerLabels }} />
       </section>
+
+      <NewsShelf labels={{ news: d.news, player: playerLabels, close: d.a11y.close, prev: d.a11y.scrollLeft, next: d.a11y.scrollRight }}
+        items={news.map((n) => ({ ...n, eventHref: (() => { const e = events.find((x) => x.id === n.eventId); return e && `/${lang}/events/${e.slug}`; })() }))} />
 
       <ClipShelf clips={clips} lang={lang} d={d} />
 
@@ -133,7 +137,7 @@ export default async function Home({ params }: LangParams) {
           <div className="container">
             <SectionHeading title={h.bibleStories} text={h.bibleStoriesText} href={`/${lang}/bible-stories`} linkLabel={h.seeAll} />
             <Rail prev={d.a11y.scrollLeft} next={d.a11y.scrollRight}>
-              {stories.map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="story" />)}
+              {stories.slice(0, 8).map((c) => <ContentCard key={c.id} c={c} lang={lang} dict={d} variant="story" />)}
             </Rail>
           </div>
         </section>
