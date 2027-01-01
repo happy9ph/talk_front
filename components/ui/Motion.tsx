@@ -33,7 +33,7 @@ export default function Motion() {
         el.classList.add("is-in");
         io.unobserve(el);
       }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }, { rootMargin: "0px", threshold: 0.01 });
     // Au premier passage, ce qui est deja a l'ecran reste tel quel (affiche des le rendu serveur, sans attendre ce script :
     // pas de clignotement ni de retard d'affichage). Seuls les blocs plus bas sont masques puis reveles au defilement.
     // Les blocs ajoutes ensuite (filtres, onglets) sont tous animes. observe() est idempotent : on peut rebalayer sans risque.
@@ -42,7 +42,9 @@ export default function Motion() {
       const vh = window.innerHeight;
       document.querySelectorAll<HTMLElement>(REVEAL_SELECTOR).forEach((el) => {
         if (el.classList.contains("is-in") || el.classList.contains("rv-skip")) return;
-        if (first && el.getBoundingClientRect().top < vh) { el.classList.add("rv-skip"); return; }
+        // Navigation interne : l'observateur de la page precedente a pu deja masquer ce bloc (rv-wait) avant que cet effet
+        // ne demarre. Il faut alors le reveler, jamais le « laisser tel quel » : il resterait invisible pour toujours.
+        if (first && !el.classList.contains("rv-wait") && el.getBoundingClientRect().top < vh) { el.classList.add("rv-skip"); return; }
         el.classList.add("rv-wait");
         io.observe(el);
       });

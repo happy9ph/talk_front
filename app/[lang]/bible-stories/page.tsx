@@ -23,7 +23,7 @@ export default async function BibleStoriesPage({ params }: LangParams) {
       </PageHero>
       {items.length ? (
         <CatalogSection title={d.bibleStories.catalog} lang={lang} dict={d} items={items} categories={categories}
-          filters={["category", "language"]} variant="story" />
+          filters={["category", "language"]} variant="story" hideTitle />
       ) : <RubricEmpty lang={lang} d={d} icon="bible-story" />}
     </>
   );
