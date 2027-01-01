@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ContentCard from "@/components/content/ContentCard";
 import Thumb from "@/components/content/Thumb";
+import "@/components/news/news.css";
+import ClipPlayer from "@/components/media/ClipPlayer";
 import ShareButton from "@/components/media/ShareButton";
 import VideoPlayer from "@/components/media/VideoPlayer";
 import YoutubeLink from "@/components/media/YoutubeLink";
@@ -49,6 +51,7 @@ export default async function DetailPage({ params }: P) {
   const cats = categories.filter((k) => c.categories.includes(k.slug));
   const section = NAV_KEY[c.type];
   const typeLabel = d.types[c.type];
+  const playerLabels = { play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo };
   const poster = <Thumb c={c} typeLabel={typeLabel} showDuration={false} priority variant="hero" />;
 
   const jsonLd = c.youtubeId ? {
@@ -66,8 +69,10 @@ export default async function DetailPage({ params }: P) {
             { href: `/${lang}`, label: d.nav.home }, { href: `/${lang}/${TYPE_SECTION[c.type]}`, label: d.nav[section] }, { label: c.title },
           ]} />
           {c.youtubeId ? (
-            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} />
-          ) : c.videoUrl ? (
+            <VideoPlayer cover youtubeId={c.youtubeId} title={c.title} poster={<span className="thumb"><YtImage id={c.youtubeId} priority /></span>} labels={playerLabels} />
+          ) : c.tiktokId || c.facebookUrl || (c.videoUrl && c.type === "bible-story") ? (
+            <div className="detail-clip"><ClipPlayer video={c} labels={playerLabels} unavailable={d.news.unavailable} /></div>
+          ) : c.story ? null : c.videoUrl ? (
             <div className="player"><video controls playsInline preload="metadata" src={c.videoUrl} poster={c.thumbnail} aria-label={c.title} /></div>
           ) : c.audioUrl ? (
             <div className="player">
@@ -95,10 +100,19 @@ export default async function DetailPage({ params }: P) {
             {c.youtubeId && <YoutubeLink href={ytWatchUrl(c.youtubeId)} label={d.detail.openOnYoutube} />}
             {c.aiGenerated && <span className="badge ai">{d.detail.aiBadge}</span>}
           </div>
-          {c.aiGenerated && <p className="notice ai" role="note"><Icon name="sparkle" size={16} /> {d.detail.aiNotice}</p>}
+          {c.aiGenerated && <p className="notice ai" role="note"><Icon name="sparkle" size={16} /> {c.story ? d.story.aiNotice : d.detail.aiNotice}</p>}
           <h2 className="sr-only">{d.detail.about}</h2>
           <p className="detail-desc">{c.description}</p>
-          {c.bibleReference && <p className="scripture"><Icon name="bible-story" size={18} /> <span><strong>{d.detail.reference} :</strong> {c.bibleReference}</span></p>}
+          {c.story && (
+            <div className="story" lang={c.language}>
+              <blockquote>{c.story.verseText}<cite>{c.bibleReference}</cite></blockquote>
+              {c.story.pages.map((text, i) => <p key={i}>{text}</p>)}
+              <h2>{d.story.lesson}</h2><p>{c.story.lesson}</p>
+              {c.story.questions.length > 0 && <><h2>{d.story.questions}</h2><ul>{c.story.questions.map((q) => <li key={q}>{q}</li>)}</ul></>}
+              <h2>{d.story.prayer}</h2><p>{c.story.prayer}</p>
+            </div>
+          )}
+          {c.bibleReference && !c.story && <p className="scripture"><Icon name="bible-story" size={18} /> <span><strong>{d.detail.reference} :</strong> {c.bibleReference}</span></p>}
           <Link href={sectionHref(lang, c.type)} className="back-link"><Icon name="chevronLeft" size={16} /> {d.detail.back} · {d.nav[section]}</Link>
         </div>
 
@@ -107,8 +121,11 @@ export default async function DetailPage({ params }: P) {
             <div><dt>{d.detail.published}</dt><dd>{formatDate(c.publishedAt, lang, "long")}</dd></div>
             {c.durationSeconds ? <div><dt>{d.detail.duration}</dt><dd>{formatDurationLong(c.durationSeconds)}</dd></div> : null}
             {c.speaker && <div><dt>{d.detail.speaker}</dt><dd>{c.speaker}</dd></div>}
+            {c.channelName && <div><dt>{d.detail.channel}</dt><dd>{c.channelName}</dd></div>}
+            {c.story && <div><dt>{d.bibleStories.title}</dt><dd>{d.story.age.replace("{age}", c.story.ageGroup)}</dd></div>}
             {c.show && c.showTitle && <div><dt>{d.detail.show}</dt><dd><Link href={`/${lang}/shows/${c.show}`}>{c.showTitle}</Link></dd></div>}
-            <div><dt>{d.detail.originalLanguage}</dt><dd>{LOCALE_NAMES[c.language]}</dd></div>
+            {/* Le backend ne connait pas la langue des videos Bible Stories. */}
+            {(c.type !== "bible-story" || c.story) && <div><dt>{d.detail.originalLanguage}</dt><dd>{LOCALE_NAMES[c.language]}</dd></div>}
             {c.subtitles?.length ? <div><dt>{d.detail.subtitles}</dt><dd>{c.subtitles.map((l) => LOCALE_NAMES[l]).join(", ")}</dd></div> : null}
             {cats.length > 0 && (
               <div><dt>{d.detail.category}</dt><dd className="chips">{cats.map((k) => <Link key={k.slug} className="chip sm" href={`/${lang}/search?category=${k.slug}`}>{k.name}</Link>)}</dd></div>

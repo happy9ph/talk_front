@@ -191,7 +191,8 @@
     "videoUnavailable": "Video hii haipatikani kwa sasa.",
     "openOnYoutube": "Fungua kwenye YouTube",
     "retry": "Jaribu tena",
-    "loadingVideo": "Inapakia video…"
+    "loadingVideo": "Inapakia video…",
+    "channel": "Chaneli"
   },
   "search": {
     "title": "Tafuta",
@@ -439,7 +440,8 @@
       "prayer": "Maombi",
       "conference": "Kongamano",
       "youth": "Vijana",
-      "live": "Mbele ya hadhira"
+      "live": "Mbele ya hadhira",
+      "event": "Tukio"
     }
   },
   "clips": {
@@ -482,5 +484,22 @@
     "shortcuts": "Njia za mkato: ↑ ↓ kusogea, M kwa sauti, Space kusitisha, L kupenda",
     "newBadge": "Mpya",
     "homeOpenText": "Mfululizo wote, skrini nzima"
+  },
+  "news": {
+    "title": "Kwa sasa",
+    "text": "Matangazo ya kanisa na mawaidha ya leo.",
+    "announcement": "Tangazo",
+    "exhortation": "Mawaidha",
+    "hoursLeft": "Saa {n} zimebaki",
+    "endingSoon": "Inaisha hivi karibuni",
+    "eventLink": "Tazama tukio",
+    "unavailable": "Video hii haipatikani tena."
+  },
+  "story": {
+    "lesson": "Tunachojifunza",
+    "questions": "Tuzungumze pamoja",
+    "prayer": "Sala",
+    "age": "Umri {age}",
+    "aiNotice": "Hadithi iliyoandikwa kwa msaada wa AI, kutokana na mstari ulionukuliwa. Haichukui nafasi ya maandiko ya Biblia."
   }
 }

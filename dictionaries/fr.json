@@ -191,7 +191,8 @@
     "videoUnavailable": "Cette vidéo n'est pas disponible pour le moment.",
     "openOnYoutube": "Ouvrir sur YouTube",
     "retry": "Réessayer",
-    "loadingVideo": "Chargement de la vidéo…"
+    "loadingVideo": "Chargement de la vidéo…",
+    "channel": "Chaîne"
   },
   "search": {
     "title": "Recherche",
@@ -439,7 +440,8 @@
       "prayer": "Prière",
       "conference": "Conférence",
       "youth": "Jeunesse",
-      "live": "En public"
+      "live": "En public",
+      "event": "Événement"
     }
   },
   "clips": {
@@ -482,5 +484,22 @@
     "shortcuts": "Raccourcis : ↑ ↓ pour naviguer, M pour le son, Espace pour la pause, L pour aimer",
     "newBadge": "Nouveau",
     "homeOpenText": "Tout le fil, en plein écran"
+  },
+  "news": {
+    "title": "En ce moment",
+    "text": "Les annonces de l'église et les exhortations du jour.",
+    "announcement": "Annonce",
+    "exhortation": "Exhortation",
+    "hoursLeft": "Encore {n} h",
+    "endingSoon": "Bientôt terminé",
+    "eventLink": "Voir l'événement",
+    "unavailable": "Cette vidéo n'est plus disponible."
+  },
+  "story": {
+    "lesson": "Ce que l'on retient",
+    "questions": "Pour en parler ensemble",
+    "prayer": "Prière",
+    "age": "{age} ans",
+    "aiNotice": "Histoire écrite avec l'aide de l'IA, à partir du verset cité. Elle ne remplace pas le texte biblique."
   }
 }

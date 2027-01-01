@@ -191,7 +191,8 @@
     "videoUnavailable": "Vidiyoyi sikupezeka pakadali pano.",
     "openOnYoutube": "Tsegulani pa YouTube",
     "retry": "Yesaninso",
-    "loadingVideo": "Kanema ikutsegula…"
+    "loadingVideo": "Kanema ikutsegula…",
+    "channel": "Tchanelo"
   },
   "search": {
     "title": "Sakani",
@@ -439,7 +440,8 @@
       "prayer": "Pemphero",
       "conference": "Msonkhano",
       "youth": "Achinyamata",
-      "live": "Pamaso pa anthu"
+      "live": "Pamaso pa anthu",
+      "event": "Chochitika"
     }
   },
   "clips": {
@@ -482,5 +484,22 @@
     "shortcuts": "Njira zachidule: ↑ ↓ kusuntha, M mawu, Space kuimitsa, L kukonda",
     "newBadge": "Chatsopano",
     "homeOpenText": "Zonse, pa sikirini yonse"
+  },
+  "news": {
+    "title": "Pakali pano",
+    "text": "Zilengezo za mpingo ndi mawu olimbikitsa a lero.",
+    "announcement": "Chilengezo",
+    "exhortation": "Mawu olimbikitsa",
+    "hoursLeft": "Kwatsala maola {n}",
+    "endingSoon": "Zatsala pang'ono kutha",
+    "eventLink": "Onani chochitika",
+    "unavailable": "Kanemayu sakupezekanso."
+  },
+  "story": {
+    "lesson": "Zomwe tikuphunzira",
+    "questions": "Tikambirane limodzi",
+    "prayer": "Pemphero",
+    "age": "Zaka {age}",
+    "aiNotice": "Nkhani yolembedwa mothandizidwa ndi AI, kuchokera pa vesi lotchulidwa. Silowa m'malo mwa mawu a m'Baibulo."
   }
 }

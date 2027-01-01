@@ -254,3 +254,5 @@
   .ev-row, .ev-row-go, .ev-weekly-card, .ev-poster img, .ev-float-go, .ev-weekly-next svg, .ev-art, .ev-feature { transition: none; }
   .ev-row:hover, .ev-weekly-card:hover { transform: none; }
 }
+.ev-video { max-width: 420px; margin-top: 24px; }
+.ev-video:has(.has-cover iframe, .yt-max, .yt) { max-width: none; }

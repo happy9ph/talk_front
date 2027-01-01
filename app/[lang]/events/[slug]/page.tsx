@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import EventPoster from "@/components/events/EventPoster";
 import EventRow from "@/components/events/EventRow";
+import ClipPlayer from "@/components/media/ClipPlayer";
 import ShareButton from "@/components/media/ShareButton";
 import JsonLd from "@/components/seo/JsonLd";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -34,6 +35,7 @@ export default async function EventPage({ params }: Params) {
   const e = await contentService.getEvent(lang, slug);
   if (!e) notFound();
   const t = d.events;
+  const video = (await contentService.listNews()).find((n) => n.eventId === e.id);
   const others = (await contentService.listEvents(lang)).filter((x) => x.id !== e.id).slice(0, 3);
   const pageUrl = `${SITE_URL}/${lang}/events/${e.slug}`;
   const online = e.liveUrl ? { "@type": "VirtualLocation", url: e.liveUrl } : null;
@@ -42,9 +44,9 @@ export default async function EventPage({ params }: Params) {
     "@context": "https://schema.org", "@type": "Event", name: e.title, description: e.summary, url: pageUrl,
     startDate: e.startsAt, endDate: e.endsAt, eventStatus: "https://schema.org/EventScheduled", inLanguage: lang,
     eventAttendanceMode: `https://schema.org/${place && online ? "Mixed" : place ? "Offline" : "Online"}EventAttendanceMode`,
-    location: [place, online].filter(Boolean), ...(e.image ? { image: [e.image] } : {}),
+    location: [place, online].filter(Boolean), ...(e.image ? { image: [new URL(e.image, SITE_URL).href] } : {}),
     organizer: { "@type": "Organization", name: APP_NAME, url: SITE_URL },
-    isAccessibleForFree: !e.registerUrl,
+    ...(e.kind !== "event" ? { isAccessibleForFree: !e.registerUrl } : {}),
   };
   const when = isMultiDay(e) ? whenLabel(e, lang) : `${longDate(e.startsAt, lang)}`;
 
@@ -65,7 +67,7 @@ export default async function EventPage({ params }: Params) {
               <ul className="ev-facts lg">
                 <li><Icon name="calendar" size={19} /><span><small>{t.when}</small>{when}{!isMultiDay(e) && <> · {whenLabel(e, lang)}</>}</span></li>
                 <li><Icon name="pin" size={19} /><span><small>{t.where}</small>{e.venue ? <>{e.venue.name}<em>{[e.venue.address, e.venue.city].filter(Boolean).join(", ") || t.venueTbc}</em></> : t.online}</span></li>
-                <li><Icon name="users" size={19} /><span><small>{t.join}</small>{e.venue && e.liveUrl ? t.onsiteOnline : e.venue ? t.free : t.online}</span></li>
+                {e.kind !== "event" && <li><Icon name="users" size={19} /><span><small>{t.join}</small>{e.venue && e.liveUrl ? t.onsiteOnline : e.venue ? t.free : t.online}</span></li>}
               </ul>
               <div className="ev-actions">
                 {e.registerUrl && <a className="btn" href={e.registerUrl} target="_blank" rel="noopener noreferrer">{t.register}</a>}
@@ -93,6 +95,8 @@ export default async function EventPage({ params }: Params) {
           <div className="ev-about">
             <h2>{t.about}</h2>
             <p>{e.description}</p>
+            {video && <div className="ev-video"><ClipPlayer video={video} unavailable={d.news.unavailable}
+              labels={{ play: d.detail.play, note: d.detail.playerNote, unavailable: d.detail.videoUnavailable, openOnYoutube: d.detail.openOnYoutube, retry: d.detail.retry, loading: d.detail.loadingVideo }} /></div>}
           </div>
           {others.length > 0 && (
             <aside>

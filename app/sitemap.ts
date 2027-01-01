@@ -14,11 +14,11 @@ const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap =>
   }));
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [items, types, events] = await Promise.all([contentService.listAll(DEFAULT_LOCALE), contentService.listTypes(), contentService.listEvents(DEFAULT_LOCALE)]);
+  const [items, stories, types, events] = await Promise.all([contentService.listAll(DEFAULT_LOCALE), contentService.listAll(DEFAULT_LOCALE, "bible-story"), contentService.listTypes(), contentService.listEvents(DEFAULT_LOCALE)]);
   const empty = CONTENT_TYPES.filter((t) => t !== "video" && !types.includes(t)).map((t) => `/${TYPE_SECTION[t]}`);
   return [
     ...STATIC_PATHS.filter((p) => p !== "/search" && !empty.includes(p)).flatMap((p) => entry(p)),
-    ...items.flatMap((c) => entry(`/videos/${c.slug}`, c.publishedAt)),
+    ...[...items, ...stories].flatMap((c) => entry(`/videos/${c.slug}`, c.publishedAt)),
     ...events.flatMap((e) => entry(`/events/${e.slug}`)),
   ];
 }
