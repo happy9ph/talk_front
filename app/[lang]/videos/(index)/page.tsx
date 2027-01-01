@@ -19,7 +19,7 @@ export default async function VideosPage({ params }: LangParams) {
         <FormatNav lang={lang} d={d} current="videos" />
       </PageHero>
       <CatalogSection title={d.catalog.filters} lang={lang} dict={d} items={items} categories={categories}
-        filters={["type", "category", "language"]} />
+        filters={["type", "category", "language"]} hideTitle />
     </>
   );
 }
